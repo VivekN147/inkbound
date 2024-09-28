@@ -1,1 +1,1 @@
-# stick-story
+# inkbound
