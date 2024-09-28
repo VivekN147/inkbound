@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using PrimeTween;
 
 public class ManualControl : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class ManualControl : MonoBehaviour
     {
         // Get the Rigidbody2D component attached to the player object
         rb = GetComponent<Rigidbody2D>();
+        // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
 
     void Update()
