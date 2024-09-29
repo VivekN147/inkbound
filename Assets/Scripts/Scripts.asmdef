@@ -2,7 +2,8 @@
     "name": "Scripts",
     "rootNamespace": "",
     "references": [
-        "GUID:80ecb87cae9c44d19824e70ea7229748"
+        "GUID:80ecb87cae9c44d19824e70ea7229748",
+        "GUID:60311f18f463fb64b8cb4d4e43b71d15"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
