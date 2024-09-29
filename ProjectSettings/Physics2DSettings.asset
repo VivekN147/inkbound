@@ -4,7 +4,7 @@
 Physics2DSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 6
-  m_Gravity: {x: 0, y: -54}
+  m_Gravity: {x: 0, y: -90}
   m_DefaultMaterial: {fileID: 6200000, guid: 453de6675875eac4e8423bc6e18e2a70, type: 2}
   m_VelocityIterations: 8
   m_PositionIterations: 3
