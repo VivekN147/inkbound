@@ -70,4 +70,9 @@ public class Player : MonoBehaviour
         // Apply velocity to the Rigidbody2D based on the input and speed
         rb.velocity = new Vector2(moveRight ? speed : -speed, rb.velocity.y);
     }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        moveRight = !moveRight;
+    }
 }
