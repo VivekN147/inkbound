@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using PrimeTween;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 public class Word : MonoBehaviour
 {
@@ -154,7 +155,6 @@ public class Word : MonoBehaviour
     // Starts a timer to destroy the word object after a delay
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
-        Debug.Log("Word destroy called");
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
         Sequence.Create()
                 .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
@@ -164,6 +164,20 @@ public class Word : MonoBehaviour
 
     private void DoWordEffect(GameObject player) {
         print("doing word effect for " + category);
+        switch (category)
+        {
+            case WordCategory.Jump:
+                Debug.Log("TODO call player jump func");
+                break;
+            case WordCategory.Fast:
+                Debug.Log("TODO call player fast");
+                break;
+            case WordCategory.Slow:
+                Debug.Log("TODO call player slow");
+                break;
+            default:
+                break;
+        }
     }
 
     /// <summary>
