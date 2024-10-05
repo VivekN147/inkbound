@@ -1,0 +1,6 @@
+{
+  "Jump": ["leap", "hop", "vault", "jump"],
+  "Fast": ["speed", "quick", "dash", "fast"],
+  "Slow": ["crawl", "drag", "plod", "slow"],
+  "Normal": ["run", "walk", "jog", "test", "word", "skibidi"]
+}
