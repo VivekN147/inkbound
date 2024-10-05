@@ -8,13 +8,11 @@ using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 public class ManualControl : MonoBehaviour
 {
     [SerializeField] private float speed = 5f; // Speed of movement
-    [SerializeField] private float jumpVelocity = 200f;
-    [SerializeField] private float gravity = 20f;
+    [SerializeField] private float jumpVelocity = 20f;
     [SerializeField] private bool manualControl = true;
     
 
     private bool moveRight = true;
-    private float yVelocity = 0;
 
     private Rigidbody2D rb;
 
@@ -27,7 +25,7 @@ public class ManualControl : MonoBehaviour
 
     void Jump()
     {
-        yVelocity = jumpVelocity;
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
     }
     
     bool IsGrounded()
@@ -56,17 +54,8 @@ public class ManualControl : MonoBehaviour
             }
         }
 
-        if (IsGrounded())
-        {
-            yVelocity = 0;
-        }
-        else
-        {
-            yVelocity = Math.Clamp(yVelocity-gravity*Time.deltaTime, -jumpVelocity, jumpVelocity);
-        }
-        
         // Apply velocity to the Rigidbody2D based on the input and speed
-        rb.velocity = new Vector2(moveRight ? speed : -speed, yVelocity);
+        rb.velocity = new Vector2(moveRight ? speed : -speed, rb.velocity.y);
     }
 }
 

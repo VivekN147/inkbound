@@ -521,8 +521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 30
-  jumpVelocity: 200
-  gravity: 20
+  jumpVelocity: 20
   manualControl: 1
 --- !u!1001 &3595790499940064527
 PrefabInstance:
