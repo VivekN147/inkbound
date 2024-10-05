@@ -39,6 +39,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Art
+    uniqueID: 1987746525
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
