@@ -517,11 +517,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1975436011}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f49f3020057e45b7f2188423f09c5, type: 3}
+  m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 30
-  jumpVelocity: 20
+  jumpVelocity: 50
   manualControl: 1
 --- !u!1001 &3595790499940064527
 PrefabInstance:
