@@ -73,7 +73,7 @@ public class Player : MonoBehaviour
                 moveRight = false;
             }
             
-            bool jumping = Input.GetKeyDown("space") || Input.GetKeyDown(KeyCode.UpArrow);
+            bool jumping = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow);
             if (jumping)
             {
                 Jump();
