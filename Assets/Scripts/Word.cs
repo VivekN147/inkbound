@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using PrimeTween;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 public class Word : MonoBehaviour
 {
@@ -84,6 +85,10 @@ public class Word : MonoBehaviour
         hitbox.offset = new Vector2(x, y);
     }
 
+    public int GetLength() {
+        return currentText.Length;
+    }
+
     // This method checks both the normal word bank and the special categories
     public bool ValidateWord()
     {
@@ -131,16 +136,20 @@ public class Word : MonoBehaviour
         return false;
     }
 
-    public void Solidify()
+
+
+    public bool Solidify()
     {
         if (ValidateWord())
         {
             Debug.Log($"{currentText} is a valid word in category {category}!");
             hitbox.isTrigger = false;
+            return true;
         }
         else
         {
             Dissolve();
+            return false;
         }
 
     }
@@ -154,16 +163,29 @@ public class Word : MonoBehaviour
     // Starts a timer to destroy the word object after a delay
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
-        Debug.Log("Word destroy called");
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
         Sequence.Create()
                 .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
                 .Group(Tween.Alpha(textMeshPro, endValue: 0.0f, ease:Ease.InOutCubic, duration: delay))
-                .OnComplete(target: this, target => Destroy(target));
+                .OnComplete(target: gameObject, target => Destroy(target));
     }
 
-    private void DoWordEffect(GameObject player) {
+    private void DoWordEffect() {
         print("doing word effect for " + category);
+        switch (category)
+        {
+            case WordCategory.Jump:
+                Debug.Log("TODO call player jump func");
+                break;
+            case WordCategory.Fast:
+                Debug.Log("TODO call player fast");
+                break;
+            case WordCategory.Slow:
+                Debug.Log("TODO call player slow");
+                break;
+            default:
+                break;
+        }
     }
 
     /// <summary>
@@ -176,7 +198,7 @@ public class Word : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player"))
         {
-            DoWordEffect(other.gameObject);
+            DoWordEffect();
         }
     }
 
