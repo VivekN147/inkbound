@@ -45,11 +45,6 @@ public class Player : MonoBehaviour
     {
         rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
     }
-    
-    bool IsGrounded()
-    {
-        return Physics.Raycast(transform.position, -Vector3.up, 0.1f);
-    }
 
     void Update()
     {
