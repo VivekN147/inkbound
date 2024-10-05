@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Tilemaps;
+using System.Text.RegularExpressions;
 
 public class WordMonitor : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class WordMonitor : MonoBehaviour
     public string wordPrefabAddress; // Prefab with a Word component (TMP_Text attached)
     private GameObject wordPrefab;
     private Word currentWord; // Stores the currently active word being typed
+    private int currentTileLength = 0;
+    private Vector3 tileCenter;
+    [SerializeField] private int worldXBound;
 
     private void Awake()
     {
@@ -60,6 +64,7 @@ public class WordMonitor : MonoBehaviour
 
     void SelectTile()
     {
+        currentTileLength = 0;
         // Convert mouse position to world position
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         worldPos.z = 0; // Ensure z is 0 since it's a 2D game
@@ -68,7 +73,7 @@ public class WordMonitor : MonoBehaviour
         Vector3Int tilePosition = tilemap.WorldToCell(worldPos);
 
         // Get the center of the selected tile
-        Vector3 tileCenter = tilemap.GetCellCenterWorld(tilePosition);
+        tileCenter = tilemap.GetCellCenterWorld(tilePosition);
 
         // Spawn a new Word object at the tile's center
         if (currentWord != null)
@@ -87,19 +92,21 @@ public class WordMonitor : MonoBehaviour
     {
         foreach (char c in Input.inputString)
         {
-            if (c == '\b') // Handle backspace
-            {
-                currentWord.Backspace();
-            }
-            else if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
+            if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
             {
                 currentWord.Solidify(); // Finalize the word input
                 currentWord = null;
             }
-            else
+            else if (c != '\b')
             {
                 // Add character to the current text
-                currentWord.AddCharacter(c);
+                if (tileCenter.x + (8 * currentTileLength) <= worldXBound)
+                {
+                    if (c >= 'a' && c <= 'z') {
+                    currentWord.AddCharacter(c);
+                    currentTileLength++;
+                    }
+                }
             }
         }
     }
