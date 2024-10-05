@@ -11,8 +11,6 @@ public class Player : MonoBehaviour
     [SerializeField] private float jumpVelocity = 20f;
     [SerializeField] private bool manualControl = true;
 
-    private Vector2 startPosition;
-
     private bool moveRight = true;
 
     private Rigidbody2D rb;
@@ -38,7 +36,6 @@ public class Player : MonoBehaviour
     
     void Start()
     {
-        startPosition = transform.position;
         // Get the Rigidbody2D component attached to the player object
         rb = GetComponent<Rigidbody2D>();
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
@@ -47,11 +44,6 @@ public class Player : MonoBehaviour
     void Jump()
     {
         rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
-    }
-
-    void Respawn()
-    {
-        transform.position = startPosition;
     }
     
     bool IsGrounded()
