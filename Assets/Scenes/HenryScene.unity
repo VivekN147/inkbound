@@ -152,7 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wordPrefabAddress: Assets/Prefabs/Word.prefab
-  SPRITE_NAME: tileset_0
+  TYPABLE_SPRITE_NAME: tileset_0
+  UNTYPABLE_SPRITE_NAME: tileset_1
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
@@ -162,10 +163,11 @@ Transform:
   m_GameObject: {fileID: 426969632}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 71.36275, y: -73.30164, z: 0.72854894}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1537713363}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1144150380
@@ -213,6 +215,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1537713362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1537713363}
+  - component: {fileID: 1537713364}
+  m_Layer: 0
+  m_Name: typing-cursor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1537713363
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537713362}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -182, y: -9.4, z: -0.72854894}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 426969634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1537713364
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537713362}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300000, guid: 01292a75c18d9574c98987938080106d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 8, y: 8}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &1818177495
 GameObject:
   m_ObjectHideFlags: 0
@@ -36277,6 +36363,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1367177202, guid: 56435c059382b764f95cc1a6236cd9a2, type: 3}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_Data.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_Data.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_Data.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_Data.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_TileColorArray.Array.data[2].m_Data.a
       value: 1
       objectReference: {fileID: 0}
@@ -36345,8 +36447,12 @@ PrefabInstance:
       value: 166
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
+      propertyPath: m_TileColorArray.Array.data[1].m_RefCount
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_TileColorArray.Array.data[2].m_RefCount
-      value: 1150
+      value: 1131
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[10].second.m_TileIndex
@@ -46950,27 +47056,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[311].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[312].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[313].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[314].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[315].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[316].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[317].second.m_TileColorIndex
@@ -46998,35 +47104,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[322].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[323].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[324].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[325].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[326].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[327].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[328].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[329].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[32].second.m_TileSpriteIndex
@@ -47034,23 +47140,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[330].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[331].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[332].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[333].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[334].second.m_TileColorIndex
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Tiles.Array.data[335].second.m_TileColorIndex
