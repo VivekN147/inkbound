@@ -20,7 +20,7 @@ public class DeathLayer : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Player death");
+            // This functionality was implemented in Player.cs
         }
     }
 }

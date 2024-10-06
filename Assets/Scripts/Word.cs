@@ -3,6 +3,7 @@ using TMPro;
 using PrimeTween;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using System;
 
 public class Word : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class Word : MonoBehaviour
     private const float destructionDelay = 0.5f;
     private const int TILE_SIZE = 8;
     private Player player;
+    public bool dissolving = false;
+
     public enum WordCategory
     {
         Normal,
@@ -23,6 +26,8 @@ public class Word : MonoBehaviour
 
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
+    public static event Action<WordCategory> OnWordCollide;
+
 
     public void Awake()
     {
@@ -144,6 +149,8 @@ public class Word : MonoBehaviour
         {
             Debug.Log($"{currentText} is a valid word in category {category}!");
             hitbox.isTrigger = false;
+            AddCharacter(' ');
+            ResizeHitbox(currentText);
             return true;
         }
         else
@@ -156,6 +163,8 @@ public class Word : MonoBehaviour
 
     public void Dissolve()
     {
+        dissolving = true;
+
         Debug.Log($"{currentText} is not a valid word.");
         DestroyAfterDelay(destructionDelay);
     }
@@ -170,24 +179,6 @@ public class Word : MonoBehaviour
                 .OnComplete(target: gameObject, target => Destroy(target));
     }
 
-    private void DoWordEffect() {
-        print("doing word effect for " + category);
-        switch (category)
-        {
-            case WordCategory.Jump:
-                Debug.Log("TODO call player jump func");
-                break;
-            case WordCategory.Fast:
-                Debug.Log("TODO call player fast");
-                break;
-            case WordCategory.Slow:
-                Debug.Log("TODO call player slow");
-                break;
-            default:
-                break;
-        }
-    }
-
     /// <summary>
     /// Sent when an incoming collider makes contact with this object's
     /// collider (2D physics only).
@@ -198,7 +189,7 @@ public class Word : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player"))
         {
-            DoWordEffect();
+            OnWordCollide?.Invoke(category);
         }
     }
 
@@ -211,7 +202,7 @@ public class Word : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            Dissolve();
+            Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
         }
     }
 }
