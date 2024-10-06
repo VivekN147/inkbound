@@ -97,10 +97,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
-  m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 30
+  baseSpeed: 25
   jumpVelocity: 50
   manualControl: 1
 --- !u!50 &2442919642985207037
@@ -173,5 +172,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 8, y: 16}
-  m_EdgeRadius: 0
+  m_Size: {x: 7, y: 15}
+  m_EdgeRadius: 0.5

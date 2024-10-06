@@ -14,6 +14,8 @@ public class Word : MonoBehaviour
     private const float destructionDelay = 0.5f;
     private const int TILE_SIZE = 8;
     private Player player;
+    public bool dissolving = false;
+
     public enum WordCategory
     {
         Normal,
@@ -147,6 +149,8 @@ public class Word : MonoBehaviour
         {
             Debug.Log($"{currentText} is a valid word in category {category}!");
             hitbox.isTrigger = false;
+            AddCharacter(' ');
+            ResizeHitbox(currentText);
             return true;
         }
         else
@@ -159,6 +163,8 @@ public class Word : MonoBehaviour
 
     public void Dissolve()
     {
+        dissolving = true;
+
         Debug.Log($"{currentText} is not a valid word.");
         DestroyAfterDelay(destructionDelay);
     }
@@ -196,7 +202,7 @@ public class Word : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            Dissolve();
+            Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
         }
     }
 }

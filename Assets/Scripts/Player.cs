@@ -4,12 +4,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using PrimeTween;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField]  private float baseSpeed = 25f; // Speed of movement
+    [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private bool manualControl = true;
+    [SerializeField] private bool canReloadScene = true;
+    [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
 
     private float speedModifier = 1.0f;
 
@@ -41,6 +44,7 @@ public class Player : MonoBehaviour
     {
         // Get the Rigidbody2D component attached to the player object
         rb = GetComponent<Rigidbody2D>();
+        startPosition = transform.position;
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
 
@@ -52,6 +56,13 @@ public class Player : MonoBehaviour
     void OnDisable()
     {
         Word.OnWordCollide -= HandleWordCategory;
+    }
+
+    // Method to reload the current scene
+    public void ReloadCurrentScene()
+    {
+        // Get the active scene and reload it
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void HandleWordCategory(Word.WordCategory category)
@@ -89,7 +100,7 @@ public class Player : MonoBehaviour
             MAX_SPEED, 
             duration: 1.0f, 
             onValueChange: newVal => {speedModifier = newVal; Debug.Log(newVal);},
-            ease: Ease.InOutSine
+            ease: Ease.OutCubic
             )
         .Chain(
             Tween.Delay(SPEED_DURATION)
@@ -136,6 +147,10 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
+        {
+            ReloadCurrentScene();
+        }
         var speed = baseSpeed * speedModifier;
         if (manualControl) {
             // Get input for horizontal movement (A = -1, D = 1, no input = 0)
@@ -162,6 +177,9 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        moveRight = !moveRight;
+        // moveRight = !moveRight;
+        if (other.CompareTag("DeathLayer")) {
+            Respawn();
+        }
     }
 }

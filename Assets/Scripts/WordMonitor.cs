@@ -5,11 +5,12 @@ using UnityEngine.Tilemaps;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class WordMonitor : MonoBehaviour
 {
     private Tilemap tilemap; // Reference to the Tilemap
-    public string wordPrefabAddress; // Prefab with a Word component (TMP_Text attached)
+    public string wordPrefabAddress; 
     public string typableSpriteName = "tileset_0";
     public string untypableSpriteName = "tileset_1";
     private Vector3 tileSizeOffset = new Vector3(-4, 4, 0);
@@ -89,6 +90,7 @@ public class WordMonitor : MonoBehaviour
         return null;
     }
 
+    
     private void OnAssetLoaded(AsyncOperationHandle<GameObject> handle)
     {
         if (handle.Status == AsyncOperationStatus.Succeeded)
@@ -224,11 +226,16 @@ public class WordMonitor : MonoBehaviour
         {
             if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
             {
-                bool solidified = currentWord.Solidify(); // Finalize the word input
-                if (solidified) {
-                    MakeTilesUntypable();
+                // Is currentWord nonnull and not dissolving? if so, solidify
+                if (currentWord != null ? !currentWord.dissolving : false) {
+                    bool solidified = currentWord.Solidify(); // Finalize the word input
+                    currentWord = null;
+                    
+                    if (solidified) {
+                        MakeTilesUntypable();
+                        SelectTile();
+                    }
                 }
-                currentWord = null;
             }
             else if (c == '\b')
             {
