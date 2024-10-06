@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 1380075222187739511}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -140, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -96,10 +96,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1380075222187739511}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206f49f3020057e45b7f2188423f09c5, type: 3}
+  m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 32
+  speed: 5
+  jumpVelocity: 20
+  manualControl: 1
 --- !u!50 &2442919642985207037
 Rigidbody2D:
   serializedVersion: 4

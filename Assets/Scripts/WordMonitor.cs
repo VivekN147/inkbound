@@ -10,8 +10,10 @@ public class WordMonitor : MonoBehaviour
 {
     private Tilemap tilemap; // Reference to the Tilemap
     public string wordPrefabAddress; // Prefab with a Word component (TMP_Text attached)
-    public string TYPABLE_SPRITE_NAME = "tileset_0";
-    public string UNTYPABLE_SPRITE_NAME = "tileset_1";
+    public string typableSpriteName = "tileset_0";
+    public string untypableSpriteName = "tileset_1";
+    private Vector3 tileSizeOffset = new Vector3(-4, 4, 0);
+
     private GameObject typingCursor;
     private GameObject wordPrefab;
     private Word currentWord; // Stores the currently active word being typed
@@ -155,13 +157,11 @@ public class WordMonitor : MonoBehaviour
         Vector3 tileCenter = tilemap.GetCellCenterWorld(currentTilePos);
 
         
-        
         // Instantiate the prefab and assign it as the new current word
-        GameObject newTextObject = Instantiate(wordPrefab, tileCenter, Quaternion.identity);
+        GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
         currentWord = newTextObject.GetComponent<Word>();
         currentWord.UpdateText("");
         MoveTypingCursor();
-        filledTiles.Add(currentTilePos);
     }
 
     void MoveCurrentTile(int xAdjust, int yAdjust = 0) 
@@ -173,11 +173,11 @@ public class WordMonitor : MonoBehaviour
         } else {
             currentTileTypable = true;
             currentTile = tile;
-            if (xAdjust < 0) {
-                filledTiles.Remove(currentTilePos);
-            } else {
-                filledTiles.Add(currentTilePos);
-            }
+            // if (xAdjust < 0) {
+            //     filledTiles.Remove(currentTilePos);
+            // } else {
+            //     filledTiles.Add(currentTilePos);
+            // }
             currentTilePos = pos;
             currentTile.color = Color.green;
             MoveTypingCursor();
@@ -194,7 +194,7 @@ public class WordMonitor : MonoBehaviour
         if (!(tile.sprite != null)) {
             return false;
         } 
-        if (!(tile.sprite.name == TYPABLE_SPRITE_NAME)) {
+        if (!(tile.sprite.name == typableSpriteName)) {
             return false;
         } 
         return true;
@@ -240,11 +240,14 @@ public class WordMonitor : MonoBehaviour
                     }
                 }
                 currentWord.Backspace();
+                filledTiles.Remove(currentTilePos);
+
             } 
             else if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' ) 
             {
                 if (IsCurrentTileTypable()) {
                     currentWord.AddCharacter(c);
+                    filledTiles.Add(currentTilePos);
                 }
                 MoveCurrentTile(1);                    
             }
