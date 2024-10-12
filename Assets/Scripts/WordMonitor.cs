@@ -114,16 +114,16 @@ public class WordMonitor : MonoBehaviour
             SelectTile(true);
         }
         if (Input.GetKeyDown(KeyCode.LeftArrow)) {
-            MoveCurrentTile(-1);
+            MoveCurrentTile(-1, 0, true);
             SelectTile();
         } else if (Input.GetKeyDown(KeyCode.RightArrow)) {
-            MoveCurrentTile(1);
+            MoveCurrentTile(1, 0, true);
             SelectTile();
         } else if (Input.GetKeyDown(KeyCode.UpArrow)) {
-            MoveCurrentTile(0, 1);
+            MoveCurrentTile(0, 1, true);
             SelectTile();
         } else if (Input.GetKeyDown(KeyCode.DownArrow)) {
-            MoveCurrentTile(0, -1);
+            MoveCurrentTile(0, -1, true);
             SelectTile();
         }
 
@@ -169,12 +169,16 @@ public class WordMonitor : MonoBehaviour
         MoveTypingCursor();
     }
 
-    void MoveCurrentTile(int xAdjust, int yAdjust = 0) 
+    void MoveCurrentTile(int xAdjust, int yAdjust = 0, bool arrowKeyMovement = false) 
     {
         var pos = currentTilePos + new Vector3Int(xAdjust, yAdjust, 0);
         var tile = tilemap.GetTile(pos) as Tile;
-        if (tile == null || !IsTileTypable(tile)){
+        if (tile == null || !IsTileTypable(tile)) {
             currentTileTypable = false;
+            if (arrowKeyMovement)
+            {
+                SearchFreeTile(xAdjust, yAdjust);
+            }
         } else {
             currentTileTypable = true;
             currentTile = tile;
@@ -188,6 +192,29 @@ public class WordMonitor : MonoBehaviour
             MoveTypingCursor();
         }
         
+    }
+
+    void SearchFreeTile(int xAdjust, int yAdjust = 0)
+    {
+        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, yAdjust, 0);
+        while (tilemap.HasTile(nextTilePos))
+        {
+            var nextTile = tilemap.GetTile(nextTilePos) as Tile;
+            if (IsTileTypable(nextTile))
+            {
+                currentTileTypable = true;
+                currentTile = nextTile;
+
+                currentTilePos = nextTilePos;
+                currentTile.color = Color.green;
+                MoveTypingCursor();
+                break;
+            }
+            else
+            {
+                nextTilePos = nextTilePos + new Vector3Int(xAdjust, yAdjust, 0);
+            }
+        }
     }
 
 
@@ -225,7 +252,6 @@ public class WordMonitor : MonoBehaviour
 
     void ListenForInput()
     {
-        Debug.Log(Input.inputString.Length + ", " + Input.inputString);
         foreach (char c in Input.inputString)
         {
             if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
@@ -242,7 +268,20 @@ public class WordMonitor : MonoBehaviour
                         SelectTile();
                     }
                     else {
-                        MoveCurrentTile(-(filledTiles.Count));
+                        string hashsetElements = "";
+                        foreach (var value in filledTiles)
+                        {
+                            hashsetElements += hashsetElements + ", " + (value);
+                        }
+                        Debug.Log(filledTiles.Count + ", " + hashsetElements);
+                        if (!currentTileTypable)
+                        {
+                            MoveCurrentTile(-(filledTiles.Count) + 1);
+                        }
+                        else
+                        {
+                            MoveCurrentTile(-(filledTiles.Count));
+                        }
                     }
                 }
             }
