@@ -17,6 +17,8 @@ MonoBehaviour:
   description: Use this as the basic template for creating a level.
   preview: {fileID: 1570545803731813031}
   dependencies:
+  - dependency: {fileID: 5784762775453832343, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 5068441539713647060, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 01292a75c18d9574c98987938080106d, type: 3}
