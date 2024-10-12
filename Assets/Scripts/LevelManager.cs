@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,8 @@ public class LevelManager : MonoBehaviour
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
     
-    public static LevelManager Instance {get; private set;} 
+    public static LevelManager Instance {get; private set;}
+    public static event Action<LevelManager> OnLevelRestart;
 
     private void Awake()
     {
@@ -62,6 +64,7 @@ public class LevelManager : MonoBehaviour
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
+        OnLevelRestart?.Invoke(Instance);
     }
 
     public void ToggleNextLevel()

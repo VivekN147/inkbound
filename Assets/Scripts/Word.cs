@@ -4,6 +4,7 @@ using PrimeTween;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System;
+using log4net.Core;
 
 public class Word : MonoBehaviour
 {
@@ -35,7 +36,16 @@ public class Word : MonoBehaviour
         hitbox = GetComponent<BoxCollider2D>();
         player = Player.Instance;
         Refresh();
+    }
+    
+    void OnEnable(){
+        LevelManager.OnLevelRestart += DissolveEvent;
         
+    }
+
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= DissolveEvent;
     }
 
     public void Backspace()
@@ -161,6 +171,15 @@ public class Word : MonoBehaviour
 
     }
 
+    public void DissolveEvent(LevelManager levelManager)
+    {
+        if (gameObject != null)
+        {
+            dissolving = true;
+
+            DestroyAfterDelay(destructionDelay);
+        }
+    }
     public void Dissolve()
     {
         dissolving = true;

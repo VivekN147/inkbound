@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5958c272442926f438ab4140dc91c4b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dissolving: 0
   category: 0
 --- !u!23 &9214599973691490296
 MeshRenderer:
