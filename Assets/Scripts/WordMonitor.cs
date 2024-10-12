@@ -236,6 +236,7 @@ public class WordMonitor : MonoBehaviour
                     currentWord = null;
                     
                     if (solidified) {
+                        filledTiles.Add(currentTilePos);
                         MakeTilesUntypable();
                         MoveCurrentTile(1);
                         SelectTile();
