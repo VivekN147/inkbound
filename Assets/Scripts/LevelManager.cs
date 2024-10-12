@@ -1,3 +1,5 @@
+using PrimeTween;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,9 +8,11 @@ public class LevelManager : MonoBehaviour
 
     // Referenced GameObject components:
     public GameObject pauseScreen;
+    public Transform sceneCamera;
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
+    [SerializeField] private float camTranslationSpeed = 0.1f;
     
 
     private void Awake()
@@ -46,6 +50,20 @@ public class LevelManager : MonoBehaviour
         {
             this.RestartLevel();
         }
+    }
+
+    /// <summary>
+    /// newCamPosition : Vector3
+    ///     Represents the new camera position for the camera within the level
+    /// </summary>
+    /// <param name="newCamPosition"></param>
+    public void CameraTransition(Vector3 newCamPosition)
+    {
+        // Pull the current position of the camera
+        Vector3 currentPosition = sceneCamera.position;
+
+        // Translates the camera with Tween
+        Tween.PositionX(sceneCamera, newCamPosition.x, duration: 1, ease: Ease.Linear);
     }
 
     public void RestartLevel()
