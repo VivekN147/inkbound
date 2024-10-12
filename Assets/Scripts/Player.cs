@@ -13,7 +13,6 @@ public class Player : MonoBehaviour
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
-    [SerializeField] private LevelManager levelManager;
 
     private float speedModifier = 1.0f;
 
@@ -180,7 +179,7 @@ public class Player : MonoBehaviour
     {
         // moveRight = !moveRight;
         if (other.CompareTag("DeathLayer")) {
-            levelManager.RestartLevel();
+            LevelManager.Instance.RestartLevel();
         }
     }
 }
