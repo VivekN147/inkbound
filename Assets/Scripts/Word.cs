@@ -2,13 +2,19 @@ using UnityEngine;
 using TMPro;
 using PrimeTween;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using System;
 
 public class Word : MonoBehaviour
 {
     private TMP_Text textMeshPro; // Reference to the TMP_Text component
+    private BoxCollider2D hitbox;
     private bool isSolidified = false; // To track if the word has been solidified
     private string currentText = ""; // Text that the player inputs
     private const float destructionDelay = 0.5f;
+    private const int TILE_SIZE = 8;
+    private Player player;
+    public bool dissolving = false;
 
     public enum WordCategory
     {
@@ -20,10 +26,16 @@ public class Word : MonoBehaviour
 
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
+    public static event Action<WordCategory> OnWordCollide;
+
 
     public void Awake()
     {
         textMeshPro = GetComponent<TMP_Text>();
+        hitbox = GetComponent<BoxCollider2D>();
+        player = Player.Instance;
+        Refresh();
+        
     }
 
     public void Backspace()
@@ -31,6 +43,7 @@ public class Word : MonoBehaviour
         if (currentText.Length > 0)
         {
             currentText = currentText.Substring(0, currentText.Length - 1);
+            Refresh();
         }
     }
 
@@ -40,7 +53,7 @@ public class Word : MonoBehaviour
         if (!isSolidified)
         {
             currentText = newText;
-            RefreshText();
+            Refresh();
         }
     }
 
@@ -48,15 +61,38 @@ public class Word : MonoBehaviour
     {
         if (!isSolidified) {
             currentText += c;
-            RefreshText();
+            Refresh();
         }
     }
 
+    private void Refresh()
+    {
+        RefreshText();
+        ResizeHitbox(currentText);
+    }
     private void RefreshText()
     {
         textMeshPro.text = currentText;
+        ResizeHitbox(currentText);
     }
 
+
+    private void ResizeHitbox(string text) 
+    {
+        // make sure width is never 0
+        float w = text.Length > 0 ? text.Length * TILE_SIZE : 0.1f;
+        const int h = TILE_SIZE;
+        float x = w / 2;
+        const int y = -TILE_SIZE / 2;
+        // 8 * letters wide, 8 tall
+        hitbox.size = new Vector2(w, h);
+        // Position center at half of size so that left edge stays stationary 
+        hitbox.offset = new Vector2(x, y);
+    }
+
+    public int GetLength() {
+        return currentText.Length;
+    }
 
     // This method checks both the normal word bank and the special categories
     public bool ValidateWord()
@@ -105,27 +141,68 @@ public class Word : MonoBehaviour
         return false;
     }
 
-    public void Solidify()
+
+
+    public bool Solidify()
     {
         if (ValidateWord())
         {
             Debug.Log($"{currentText} is a valid word in category {category}!");
+            hitbox.isTrigger = false;
+            AddCharacter(' ');
+            ResizeHitbox(currentText);
+            return true;
         }
         else
         {
-            Debug.Log($"{currentText} is not a valid word.");
-            DestroyAfterDelay(destructionDelay);
+            Dissolve();
+            return false;
         }
 
     }
+
+    public void Dissolve()
+    {
+        dissolving = true;
+
+        Debug.Log($"{currentText} is not a valid word.");
+        DestroyAfterDelay(destructionDelay);
+    }
+
     // Starts a timer to destroy the word object after a delay
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
-        Debug.Log("Word destroy called");
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
         Sequence.Create()
-                .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay, cycles: 8, cycleMode: CycleMode.Yoyo))
+                .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
                 .Group(Tween.Alpha(textMeshPro, endValue: 0.0f, ease:Ease.InOutCubic, duration: delay))
-                .OnComplete(target: this, target => Destroy(target));
-    }   
+                .OnComplete(target: gameObject, target => Destroy(target));
+    }
+
+    /// <summary>
+    /// Sent when an incoming collider makes contact with this object's
+    /// collider (2D physics only).
+    /// </summary>
+    /// <param name="other">The Collision2D data associated with this collision.</param>
+    void OnCollisionEnter2D(Collision2D other)
+    {
+
+        if (other.gameObject.CompareTag("Player"))
+        {
+            OnWordCollide?.Invoke(category);
+        }
+    }
+
+    /// <summary>
+    /// Sent when another object enters a trigger collider attached to this
+    /// object (2D physics only).
+    /// </summary>
+    /// <param name="other">The other Collider2D involved in this collision.</param>
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
+        }
+    }
 }

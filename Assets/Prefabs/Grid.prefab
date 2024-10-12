@@ -11,10 +11,11 @@ GameObject:
   - component: {fileID: 6267957508032202998}
   - component: {fileID: 3164865669101351280}
   - component: {fileID: 7261179349443417971}
+  - component: {fileID: 4650690499433908121}
   - component: {fileID: 7530203221158878591}
   m_Layer: 0
   m_Name: DeathLayer
-  m_TagString: Untagged
+  m_TagString: DeathLayer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -149,6 +150,18 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &4650690499433908121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3930523442358523302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e5b4e05e2e294ed4a0a46002c091acf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!19719996 &7530203221158878591
 TilemapCollider2D:
   m_ObjectHideFlags: 0
