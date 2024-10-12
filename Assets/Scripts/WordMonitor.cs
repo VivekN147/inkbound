@@ -22,6 +22,8 @@ public class WordMonitor : MonoBehaviour
     private Vector3Int currentTilePos;
     private bool currentTileTypable = true;
     private HashSet<Vector3Int> filledTiles = new HashSet<Vector3Int>();
+    private List<Vector3Int> typableTilePositions = new List<Vector3Int>();
+    private TileBase typableTile;
     private TileBase untypableTile;
     private Vector3 tileCenter;
     private bool wordStarted = false;
@@ -49,9 +51,48 @@ public class WordMonitor : MonoBehaviour
         {
             Debug.Log("This GameObject has no children.");
         }
-        untypableTile = FindTileBySpriteName("tileset_1");
+        typableTile = FindTileBySpriteName(typableSpriteName);
+        FindTypableTiles();
+        untypableTile = FindTileBySpriteName(untypableSpriteName);
+    }
+    
+    void OnEnable(){
+        LevelManager.OnLevelRestart += ResetAllTiles;
+        
     }
 
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= ResetAllTiles;
+    }
+
+    void FindTypableTiles()
+    {
+        BoundsInt bounds = tilemap.cellBounds;
+
+        // Loop through all cells in the tilemap's bounds
+        for (int x = bounds.xMin; x < bounds.xMax; x++)
+        {
+            for (int y = bounds.yMin; y < bounds.yMax; y++)
+            {
+                Vector3Int position = new Vector3Int(x, y, 0);
+                TileBase tile = tilemap.GetTile(position);
+
+                // Check if the tile exists
+                if (tile == typableTile)
+                {
+                    typableTilePositions.Add(position);
+                }
+            }
+        }
+    }
+    void ResetAllTiles(LevelManager levelManager)
+    {
+        foreach (Vector3Int typableTilePos in typableTilePositions)
+        {
+            tilemap.SetTile(typableTilePos, typableTile);
+        }
+    }
     void LoadAddressable()
     {
         Addressables.LoadAssetAsync<GameObject>(wordPrefabAddress).Completed += OnAssetLoaded;
