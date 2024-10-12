@@ -8,11 +8,12 @@ public class LevelManager : MonoBehaviour
 
     // Referenced GameObject components:
     public GameObject pauseScreen;
+
     public Transform sceneCamera;
+    public Transform cameraSartPosition;
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
-    [SerializeField] private float camTranslationSpeed = 0.1f;
     
 
     private void Awake()
@@ -59,9 +60,6 @@ public class LevelManager : MonoBehaviour
     /// <param name="newCamPosition"></param>
     public void CameraTransition(Vector3 newCamPosition)
     {
-        // Pull the current position of the camera
-        Vector3 currentPosition = sceneCamera.position;
-
         // Translates the camera with Tween
         Tween.PositionX(sceneCamera, newCamPosition.x, duration: 1, ease: Ease.Linear);
     }
@@ -79,5 +77,10 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(this.sceneIndex+1);
     }
 
+    public void ResetCamera()
+    {
+        print("Resetting camera position");
+        Tween.PositionX(sceneCamera, cameraSartPosition.position.x, duration: 1, ease: Ease.Linear);
+    }
 
 }

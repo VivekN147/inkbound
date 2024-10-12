@@ -138,8 +138,9 @@ public class Player : MonoBehaviour
     void Respawn()
     {
         transform.position = startPosition;
+        // ResetCamera();
     }
-    
+
     bool IsGrounded()
     {
         return Physics.Raycast(transform.position, Vector3.down, 4.1f);
