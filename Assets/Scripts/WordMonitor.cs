@@ -141,6 +141,13 @@ public class WordMonitor : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Tab)) {
             TabTiles(1);
         }
+
+        if (IsCurrentTileTypable()) {
+            Debug.Log("word available");
+        }
+        else {
+            Debug.Log("word in progress");
+        }
     }
 
 
@@ -151,6 +158,7 @@ public class WordMonitor : MonoBehaviour
         {
             // Start the destruction timer to remove the previous word after 0.5 seconds
             currentWord.DestroyAfterDelay();
+            currentWord = null;
         }
         filledTiles.Clear();
         // Convert mouse position to world position
@@ -216,6 +224,7 @@ public class WordMonitor : MonoBehaviour
 
                 currentTilePos = nextTilePos;
                 currentTile.color = Color.green;
+                SelectTile();
                 MoveTypingCursor();
                 break;
             }
@@ -307,6 +316,7 @@ public class WordMonitor : MonoBehaviour
                         SelectTile();
                     }
                     else {
+                        wordStarted = false;
                         string hashsetElements = "";
                         foreach (var value in filledTiles)
                         {
@@ -316,10 +326,12 @@ public class WordMonitor : MonoBehaviour
                         if (!currentTileTypable)
                         {
                             MoveCurrentTile(-(filledTiles.Count) + 1);
+                            SelectTile();
                         }
                         else
                         {
                             MoveCurrentTile(-(filledTiles.Count));
+                            SelectTile();
                         }
                     }
                 }
