@@ -237,6 +237,7 @@ public class WordMonitor : MonoBehaviour
                     
                     if (solidified) {
                         MakeTilesUntypable();
+                        MoveCurrentTile(1);
                         SelectTile();
                     }
                     else {
