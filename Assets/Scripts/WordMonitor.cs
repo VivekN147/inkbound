@@ -132,6 +132,15 @@ public class WordMonitor : MonoBehaviour
         {
             ListenForInput();
         }
+
+        if (Input.GetKey(KeyCode.LeftShift)) {
+            if (Input.GetKeyDown(KeyCode.Tab)) {
+            TabTiles(-1);
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.Tab)) {
+            TabTiles(1);
+        }
     }
 
 
@@ -213,6 +222,36 @@ public class WordMonitor : MonoBehaviour
             else
             {
                 nextTilePos = nextTilePos + new Vector3Int(xAdjust, yAdjust, 0);
+            }
+        }
+    }
+
+    void TabTiles(int xAdjust)
+    {
+        bool foundLocked = false;
+        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, 0, 0);
+        while (tilemap.HasTile(nextTilePos))
+        {
+            var nextTile = tilemap.GetTile(nextTilePos) as Tile;
+            if (IsTileTypable(nextTile) && foundLocked)
+            {
+                currentTileTypable = true;
+                currentTile = nextTile;
+
+                currentTilePos = nextTilePos;
+                currentTile.color = Color.green;
+                SelectTile();
+                MoveTypingCursor();
+                break;
+            }
+            else if (IsTileTypable(nextTile) && !foundLocked)
+            {
+                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
+            }
+            else
+            {
+                foundLocked = true;
+                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
             }
         }
     }
