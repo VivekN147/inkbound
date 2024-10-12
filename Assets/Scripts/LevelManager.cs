@@ -51,7 +51,7 @@ public class LevelManager : MonoBehaviour
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
-        SceneManager.LoadScene(this.sceneIndex);
+        Player.Instance.Respawn();
     }
 
     public void ToggleNextLevel()

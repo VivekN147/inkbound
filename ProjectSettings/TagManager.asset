@@ -6,6 +6,7 @@ TagManager:
   tags:
   - BaseLayer
   - DeathLayer
+  - PassLayer
   layers:
   - Default
   - TransparentFX
