@@ -15,22 +15,32 @@ public class LevelManager : MonoBehaviour
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
     
+    public static LevelManager Instance {get; private set;} 
 
     private void Awake()
     {
+        // Ensure that only one instance exists
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); // Destroy duplicates
+        }
         Time.timeScale = 1.0f;
-        this.levelPaused = false;
-        this.sceneIndex = SceneManager.GetActiveScene().buildIndex;
+        Instance.levelPaused = false;
+        Instance.sceneIndex = SceneManager.GetActiveScene().buildIndex;
         
-        pauseScreen.SetActive(this.levelPaused);
+        Instance.pauseScreen.SetActive(this.levelPaused);
     }
 
     private void Update()
     {
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            this.levelPaused = !this.levelPaused;
-            if (!this.levelPaused)
+            Instance.levelPaused = !Instance.levelPaused;
+            if (!Instance.levelPaused)
             {
                 Time.timeScale = 1.0f;
             }
@@ -39,17 +49,17 @@ public class LevelManager : MonoBehaviour
                 // Sets time scale to 0 ==> pauses the game
                 Time.timeScale = 0;
             }
-            pauseScreen.SetActive(this.levelPaused);
+            Instance.pauseScreen.SetActive(Instance.levelPaused);
         }
 
-        this.DetectRestart();
+        Instance.DetectRestart();
     }
 
     private void DetectRestart()
     {
-        if(this.levelPaused && Input.GetKeyDown(KeyCode.Return))
+        if(Instance.levelPaused && Input.GetKeyDown(KeyCode.Return))
         {
-            this.RestartLevel();
+            Instance.RestartLevel();
         }
     }
 
@@ -67,14 +77,14 @@ public class LevelManager : MonoBehaviour
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
-        SceneManager.LoadScene(this.sceneIndex);
+        Player.Instance.Respawn();
     }
 
     public void ToggleNextLevel()
     {
         // Detect if this is the last level
         // TODO: Handle scene transition first
-        SceneManager.LoadScene(this.sceneIndex+1);
+        SceneManager.LoadScene(Instance.sceneIndex+1);
     }
 
     public void ResetCamera()

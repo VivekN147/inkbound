@@ -7,14 +7,11 @@ using UnityEngine;
 /// </summary>
 public class EndLevel : MonoBehaviour
 {
-
-    public LevelManager levelManager;
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player")
         {
-            levelManager.ToggleNextLevel();
+            LevelManager.Instance.ToggleNextLevel();
         }
     }
 }

@@ -135,7 +135,7 @@ public class Player : MonoBehaviour
                 ease: Ease.InOutBack)));
     }
 
-    void Respawn()
+    public void Respawn()
     {
         transform.position = startPosition;
         // ResetCamera();
@@ -180,7 +180,7 @@ public class Player : MonoBehaviour
     {
         // moveRight = !moveRight;
         if (other.CompareTag("DeathLayer")) {
-            Respawn();
+            LevelManager.Instance.RestartLevel();
         }
     }
 }
