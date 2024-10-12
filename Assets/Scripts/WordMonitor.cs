@@ -23,6 +23,8 @@ public class WordMonitor : MonoBehaviour
     private bool currentTileTypable = true;
     private HashSet<Vector3Int> filledTiles = new HashSet<Vector3Int>();
     private TileBase untypableTile;
+    private Vector3 tileCenter;
+    private bool wordStarted = false;
     private void Awake()
     {
         // Find the BaseLayer Tilemap
@@ -126,7 +128,7 @@ public class WordMonitor : MonoBehaviour
         }
 
         // Check if a word object is active and listen for input
-        if (currentWord != null)
+        if (wordStarted)
         {
             ListenForInput();
         }
@@ -156,13 +158,14 @@ public class WordMonitor : MonoBehaviour
             return;
         }
         // Get the center of the selected tile
-        Vector3 tileCenter = tilemap.GetCellCenterWorld(currentTilePos);
+        tileCenter = tilemap.GetCellCenterWorld(currentTilePos);
 
-        
+        wordStarted = true;
+
         // Instantiate the prefab and assign it as the new current word
-        GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
-        currentWord = newTextObject.GetComponent<Word>();
-        currentWord.UpdateText("");
+        //GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
+        //currentWord = newTextObject.GetComponent<Word>();
+        //currentWord.UpdateText("");
         MoveTypingCursor();
     }
 
@@ -222,6 +225,7 @@ public class WordMonitor : MonoBehaviour
 
     void ListenForInput()
     {
+        Debug.Log(Input.inputString.Length + ", " + Input.inputString);
         foreach (char c in Input.inputString)
         {
             if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
@@ -234,6 +238,9 @@ public class WordMonitor : MonoBehaviour
                     if (solidified) {
                         MakeTilesUntypable();
                         SelectTile();
+                    }
+                    else {
+                        MoveCurrentTile(-(filledTiles.Count));
                     }
                 }
             }
@@ -253,6 +260,11 @@ public class WordMonitor : MonoBehaviour
             else if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' ) 
             {
                 if (IsCurrentTileTypable()) {
+                    if (currentWord == null) {
+                        GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
+                        currentWord = newTextObject.GetComponent<Word>();
+                        currentWord.UpdateText("");
+                    }
                     currentWord.AddCharacter(c);
                     filledTiles.Add(currentTilePos);
                 }
