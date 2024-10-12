@@ -138,7 +138,6 @@ public class Player : MonoBehaviour
     public void Respawn()
     {
         transform.position = startPosition;
-        // ResetCamera();
     }
 
     bool IsGrounded()

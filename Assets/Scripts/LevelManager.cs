@@ -14,6 +14,7 @@ public class LevelManager : MonoBehaviour
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
+    [SerializeField] private float camTransitionSpeed = 0.65f;
     
     public static LevelManager Instance {get; private set;} 
 
@@ -71,13 +72,14 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector3 newCamPosition)
     {
         // Translates the camera with Tween
-        Tween.PositionX(sceneCamera, newCamPosition.x, duration: 1, ease: Ease.Linear);
+        Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
     }
 
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
+        ResetCamera();
     }
 
     public void ToggleNextLevel()
@@ -90,7 +92,7 @@ public class LevelManager : MonoBehaviour
     public void ResetCamera()
     {
         print("Resetting camera position");
-        Tween.PositionX(sceneCamera, cameraSartPosition.position.x, duration: 1, ease: Ease.Linear);
+        Tween.PositionX(sceneCamera, cameraSartPosition.position.x, duration: camTransitionSpeed / 2f, ease: Ease.Linear);
     }
 
 }
