@@ -323,6 +323,11 @@ public class WordMonitor : MonoBehaviour
         }
     }
 
+    void HalfTab(Vector3Int nextTilePos, int xAdjust)
+    {
+        if (tilemap.HasTile(nextTilePos))
+    }
+
     bool IsTileTypable(Tile tile)
     {
         if (tile == null) {
