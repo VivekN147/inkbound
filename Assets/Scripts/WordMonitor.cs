@@ -27,7 +27,7 @@ public class WordMonitor : MonoBehaviour
     private TileBase untypableTile;
     private Vector3 tileCenter;
     private bool wordStarted = false;
-    private bool halfway = false;
+    private int halfway = 0;
     private void Awake()
     {
         // Find the BaseLayer Tilemap
@@ -59,12 +59,13 @@ public class WordMonitor : MonoBehaviour
     
     void OnEnable(){
         LevelManager.OnLevelRestart += ResetAllTiles;
-        
+        Player.OnPlayerDead += ResetCursor;
     }
 
     void OnDisable()
     {
         LevelManager.OnLevelRestart -= ResetAllTiles;
+        Player.OnPlayerDead -= ResetCursor;
     }
 
     void FindTypableTiles()
@@ -271,59 +272,71 @@ public class WordMonitor : MonoBehaviour
         bool foundLocked = false;
         bool foundSecondLocked = false;
         bool foundFree = false;
+        int prevHalfway = -1;
         var nextTilePos = currentTilePos + new Vector3Int(xAdjust, 0, 0);
-        while (tilemap.HasTile(nextTilePos))
+        /*if (halfway == 0)
         {
-            var nextTile = tilemap.GetTile(nextTilePos) as Tile;
-            if (IsTileTypable(nextTile) && foundLocked && !shift)
-            {
-                currentTileTypable = true;
-                currentTile = nextTile;
-
-                currentTilePos = nextTilePos;
-                currentTile.color = Color.green;
-                SelectTile();
-                MoveTypingCursor();
-                halfway = false;
-                break;
-            }
-            else if (!IsTileTypable(nextTile) && foundLocked && foundFree && shift)
-            {
-                nextTilePos =  nextTilePos - new Vector3Int(xAdjust, 0, 0);
-                nextTile = tilemap.GetTile(nextTilePos) as Tile;
-
-                currentTileTypable = true;
-                currentTile = nextTile;
-
-                currentTilePos = nextTilePos;
-                currentTile.color = Color.green;
-                SelectTile();
-                MoveTypingCursor();
-                halfway = false;
-                break;
-            }
-            else if (IsTileTypable(nextTile) && !foundLocked)
-            {
-                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
-            }
-            else if (IsTileTypable(nextTile) && foundLocked)
-            {
-                foundFree = true;
-                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
-            }
-            else if (!IsTileTypable(nextTile) && !foundLocked)
-            {
-                foundLocked = true;
-                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
-            }
-            else if (!IsTileTypable(nextTile) && foundLocked && !foundFree)
-            {
-                nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
-            }
+            prevHalfway = halfway;
+            halfway = HalfTab(nextTilePos, xAdjust);
+            Debug.Log(halfway);
         }
+        if (halfway == 1 || (halfway == 2 && prevHalfway != 0))
+        {*/
+            while (tilemap.HasTile(nextTilePos))
+            {
+                var nextTile = tilemap.GetTile(nextTilePos) as Tile;
+                if (IsTileTypable(nextTile) && foundLocked && !shift)
+                {
+                    currentTileTypable = true;
+                    currentTile = nextTile;
+
+                    currentTilePos = nextTilePos;
+                    currentTile.color = Color.green;
+                    SelectTile();
+                    MoveTypingCursor();
+                    prevHalfway = halfway;
+                    halfway = 0;
+                    break;
+                }
+                else if (!IsTileTypable(nextTile) && foundLocked && foundFree && shift)
+                {
+                    nextTilePos =  nextTilePos - new Vector3Int(xAdjust, 0, 0);
+                    nextTile = tilemap.GetTile(nextTilePos) as Tile;
+
+                    currentTileTypable = true;
+                    currentTile = nextTile;
+
+                    currentTilePos = nextTilePos;
+                    currentTile.color = Color.green;
+                    SelectTile();
+                    MoveTypingCursor();
+                    prevHalfway = halfway;
+                    halfway = 0;
+                    break;
+                }
+                else if (IsTileTypable(nextTile) && !foundLocked)
+                {
+                    nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
+                }
+                else if (IsTileTypable(nextTile) && foundLocked)
+                {
+                    foundFree = true;
+                    nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
+                }
+                else if (!IsTileTypable(nextTile) && !foundLocked)
+                {
+                    foundLocked = true;
+                    nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
+                }
+                else if (!IsTileTypable(nextTile) && foundLocked && !foundFree)
+                {
+                    nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
+                }
+            }
+        //}
     }
 
-    void HalfTab(Vector3Int nextTilePos, int xAdjust)
+    int HalfTab(Vector3Int nextTilePos, int xAdjust)
     {
         int counter = 0;
         if (IsCurrentTileTypable())
@@ -342,7 +355,20 @@ public class WordMonitor : MonoBehaviour
         }
         if (counter > 1)
         {
-
+            counter = counter / 2;
+            Debug.Log(counter);
+            Debug.Log(currentTilePos);
+            currentTilePos += new Vector3Int(counter * xAdjust, 0, 0);
+            Debug.Log(currentTilePos);
+            currentTile = tilemap.GetTile(currentTilePos) as Tile;
+            currentTile.color = Color.green;
+            SelectTile();
+            MoveTypingCursor();
+            return 2;
+        }
+        else
+        {
+            return 1;
         }
     }
 
@@ -376,6 +402,11 @@ public class WordMonitor : MonoBehaviour
     void MoveTypingCursor()
     {
         typingCursor.transform.position = tilemap.GetCellCenterWorld(currentTilePos);
+    }
+
+    void ResetCursor(Player player)
+    {
+        MoveCurrentTile(-1 * filledTiles.Count);
     }
 
     void ListenForInput()

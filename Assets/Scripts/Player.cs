@@ -22,7 +22,8 @@ public class Player : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    public static Player Instance {get; private set;} 
+    public static Player Instance {get; private set;}
+    public static event Action<Player> OnPlayerDead;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -179,6 +180,7 @@ public class Player : MonoBehaviour
     {
         // moveRight = !moveRight;
         if (other.CompareTag("DeathLayer")) {
+            OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
         }
     }
