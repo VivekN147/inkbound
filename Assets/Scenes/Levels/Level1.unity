@@ -187,6 +187,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5963773386337576946, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e00aae616d0464621bac8d35decca1c0, type: 3}
     - target: {fileID: 7902861932809206651, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

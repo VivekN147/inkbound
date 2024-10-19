@@ -28,6 +28,8 @@ public class WordMonitor : MonoBehaviour
     private Vector3 tileCenter;
     private bool wordStarted = false;
     private bool halfway = false;
+    private float angleTimer = 0;
+
     private void Awake()
     {
         // Find the BaseLayer Tilemap
@@ -183,6 +185,9 @@ public class WordMonitor : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Tab)) {
             TabTiles(1);
         }
+
+        typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
+        angleTimer = (angleTimer + Time.deltaTime) % 1;
     }
 
 
@@ -375,7 +380,7 @@ public class WordMonitor : MonoBehaviour
 
     void MoveTypingCursor()
     {
-        typingCursor.transform.position = tilemap.GetCellCenterWorld(currentTilePos);
+        typingCursor.transform.position = tilemap.GetCellCenterWorld(currentTilePos) - new Vector3(-4, -4, 0);
     }
 
     void ListenForInput()
