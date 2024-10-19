@@ -192,9 +192,12 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // moveRight = !moveRight;
         if (other.CompareTag("DeathLayer")) {
             LevelManager.Instance.RestartLevel();
+        } else if (other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger)){
+            if (IsGrounded()) {
+                moveRight = !moveRight;
+            }
         }
     }
 
@@ -216,6 +219,6 @@ public class Player : MonoBehaviour
         {
             touchingWord = false;
         }
-
     }
+
 }

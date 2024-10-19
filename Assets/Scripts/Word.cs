@@ -224,7 +224,7 @@ public class Word : MonoBehaviour
     /// <param name="other">The other Collider2D involved in this collision.</param>
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player") && other.isTrigger)
         {
             Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
         }
