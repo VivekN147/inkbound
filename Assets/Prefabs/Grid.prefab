@@ -779,7 +779,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelManager: {fileID: 0}
 --- !u!19719996 &2562670144047025353
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -828,7 +827,7 @@ GameObject:
   - component: {fileID: 5048422772699798192}
   - component: {fileID: 3844608718012714157}
   - component: {fileID: 6016740794301400858}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BaseLayer
   m_TagString: BaseLayer
   m_Icon: {fileID: 0}
