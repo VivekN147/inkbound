@@ -325,7 +325,25 @@ public class WordMonitor : MonoBehaviour
 
     void HalfTab(Vector3Int nextTilePos, int xAdjust)
     {
+        int counter = 0;
+        if (IsCurrentTileTypable())
+        {
+            counter += 1;
+        }
         if (tilemap.HasTile(nextTilePos))
+        {
+            var nextTile = tilemap.GetTile(nextTilePos) as Tile;
+            while (IsTileTypable(nextTile))
+            {
+                counter += 1;
+                nextTilePos += new Vector3Int(xAdjust, 0, 0);
+                nextTile = tilemap.GetTile(nextTilePos) as Tile;
+            }
+        }
+        if (counter > 1)
+        {
+
+        }
     }
 
     bool IsTileTypable(Tile tile)
