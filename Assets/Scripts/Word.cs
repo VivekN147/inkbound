@@ -25,6 +25,8 @@ public class Word : MonoBehaviour
         Slow
     }
 
+    private Sequence dissolve_tween;
+
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
     public static event Action<WordCategory> OnWordCollide;
@@ -192,7 +194,10 @@ public class Word : MonoBehaviour
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
-        Sequence.Create()
+        if (dissolve_tween.isAlive) {
+            dissolve_tween.Stop();
+        }
+        dissolve_tween = Sequence.Create()
                 .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
                 .Group(Tween.Alpha(textMeshPro, endValue: 0.0f, ease:Ease.InOutCubic, duration: delay))
                 .OnComplete(target: gameObject, target => Destroy(target));

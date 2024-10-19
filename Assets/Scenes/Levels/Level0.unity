@@ -184,6 +184,10 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3299904786942401580, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
+      propertyPath: baseSpeed
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3299904786942401580, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
       propertyPath: jumpVelocity
       value: 60
       objectReference: {fileID: 0}
