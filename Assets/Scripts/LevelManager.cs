@@ -18,6 +18,8 @@ public class LevelManager : MonoBehaviour
     
     public static LevelManager Instance {get; private set;} 
 
+    public GameObject[] allWalls = new GameObject[0];
+
     private void Awake()
     {
         // Ensure that only one instance exists
@@ -80,6 +82,7 @@ public class LevelManager : MonoBehaviour
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
         ResetCamera();
+        ResetWalls();
     }
 
     public void ToggleNextLevel()
@@ -93,6 +96,14 @@ public class LevelManager : MonoBehaviour
     {
         print("Resetting camera position");
         Tween.PositionX(sceneCamera, cameraSartPosition.position.x, duration: camTransitionSpeed / 2f, ease: Ease.Linear);
+    }
+
+    private void ResetWalls()
+    {
+        for(int i = 0; i < this.allWalls.Length; i++)
+        {
+            this.allWalls[i].SetActive(false);
+        }
     }
 
 }

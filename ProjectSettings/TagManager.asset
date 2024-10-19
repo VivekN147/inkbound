@@ -7,6 +7,7 @@ TagManager:
   - BaseLayer
   - DeathLayer
   - PassLayer
+  - WallTrigger
   layers:
   - Default
   - TransparentFX
