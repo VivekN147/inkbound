@@ -36,20 +36,25 @@ public class LevelManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            Instance.levelPaused = !Instance.levelPaused;
-            if (!Instance.levelPaused)
-            {
-                Time.timeScale = 1.0f;
-            }
-            else
-            {
-                // Sets time scale to 0 ==> pauses the game
-                Time.timeScale = 0;
-            }
-            Instance.pauseScreen.SetActive(Instance.levelPaused);
+            TogglePause();
         }
 
         Instance.DetectRestart();
+    }
+
+    private void TogglePause()
+    {
+        Instance.levelPaused = !Instance.levelPaused;
+        if (!Instance.levelPaused)
+        {
+            Time.timeScale = 1.0f;
+        }
+        else
+        {
+            // Sets time scale to 0 ==> pauses the game
+            Time.timeScale = 0;
+        }
+        Instance.pauseScreen.SetActive(Instance.levelPaused);
     }
 
     private void DetectRestart()
@@ -57,6 +62,7 @@ public class LevelManager : MonoBehaviour
         if(Instance.levelPaused && Input.GetKeyDown(KeyCode.Return))
         {
             Instance.RestartLevel();
+            TogglePause();
         }
     }
 

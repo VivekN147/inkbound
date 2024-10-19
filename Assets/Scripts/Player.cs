@@ -61,8 +61,7 @@ public class Player : MonoBehaviour
     // Method to reload the current scene
     public void ReloadCurrentScene()
     {
-        // Get the active scene and reload it
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LevelManager.Instance.RestartLevel();
     }
 
     void HandleWordCategory(Word.WordCategory category)
