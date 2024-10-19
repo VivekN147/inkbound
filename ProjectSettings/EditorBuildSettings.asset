@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TestScenes/SceneTransitionTest.unity
+    guid: 166da6640e5cf4f4db39f8aef0656962
+  - enabled: 1
     path: Assets/Scenes/Levels/Level0.unity
     guid: 63bec3d1890a2264c901dc6950e82384
   - enabled: 1

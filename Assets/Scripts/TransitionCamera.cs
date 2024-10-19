@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// This class provides the code to handle transitions of the camera between levels
 /// </summary>
-public class TransitionLevel : MonoBehaviour
+public class TransitionCamera : MonoBehaviour
 {
 
     [SerializeField] private Transform camPosition;

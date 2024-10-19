@@ -14,7 +14,7 @@ public class LevelManager : MonoBehaviour
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
-    [SerializeField] private float camTransitionSpeed = 0.65f;
+    [SerializeField] private float camTransitionSpeed = 0.75f;
     
     public static LevelManager Instance {get; private set;} 
 
@@ -74,7 +74,10 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector3 newCamPosition)
     {
         // Translates the camera with Tween
-        Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
+        if(newCamPosition.x != sceneCamera.position.x)
+        {
+            Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
+        }
     }
 
     public void RestartLevel()
@@ -85,11 +88,11 @@ public class LevelManager : MonoBehaviour
         ResetWalls();
     }
 
-    public void ToggleNextLevel()
+    public AsyncOperation ToggleNextLevel()
     {
         // Detect if this is the last level
         // TODO: Handle scene transition first
-        SceneManager.LoadScene(Instance.sceneIndex+1);
+        return SceneManager.LoadSceneAsync(Instance.sceneIndex+1);
     }
 
     public void ResetCamera()
