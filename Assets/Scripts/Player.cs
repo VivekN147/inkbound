@@ -182,10 +182,6 @@ public class Player : MonoBehaviour
 
         // Apply velocity to the Rigidbody2D based on the input and speed
         rb.velocity = new Vector2(moveRight ? speed : -speed, rb.velocity.y);
-        if (rb.velocity.y < 0.1 && rb.velocity.y > -0.1 && animator.GetCurrentAnimatorStateInfo(0).IsName("Jumping"))
-        {
-            animator.Play("Landing");
-        }
     }
 
     private void MoveTowardsGoalSpeed()
@@ -212,6 +208,10 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("BaseLayer")) 
         {
             touchingMap = true;
+            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Jumping"))
+            {
+                animator.Play("Landing");
+            }
         } else if (other.gameObject.CompareTag("Word"))
         {
             touchingWord = true;
