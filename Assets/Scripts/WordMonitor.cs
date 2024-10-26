@@ -60,12 +60,14 @@ public class WordMonitor : MonoBehaviour
     void OnEnable(){
         LevelManager.OnLevelRestart += ResetAllTiles;
         Player.OnPlayerDead += ResetCursor;
+        Word.OnSolidify += OnCurrentWordSolidified;
     }
 
     void OnDisable()
     {
         LevelManager.OnLevelRestart -= ResetAllTiles;
         Player.OnPlayerDead -= ResetCursor;
+        Word.OnSolidify -= OnCurrentWordSolidified;
     }
 
     void FindTypableTiles()
@@ -355,7 +357,7 @@ public class WordMonitor : MonoBehaviour
         }
         if (counter > 1)
         {
-            counter = counter / 2;
+            counter /= 2;
             Debug.Log(counter);
             Debug.Log(currentTilePos);
             currentTilePos += new Vector3Int(counter * xAdjust, 0, 0);
@@ -409,6 +411,15 @@ public class WordMonitor : MonoBehaviour
         MoveCurrentTile(-1 * filledTiles.Count);
     }
 
+    void OnCurrentWordSolidified()
+    {
+        currentWord = null;
+        filledTiles.Add(currentTilePos);
+        MakeTilesUntypable();
+        MoveCurrentTile(1);
+        SelectTile();
+    }
+
     void ListenForInput()
     {
         foreach (char c in Input.inputString)
@@ -417,16 +428,8 @@ public class WordMonitor : MonoBehaviour
             {
                 // Is currentWord nonnull and not dissolving? if so, solidify
                 if (currentWord != null ? !currentWord.dissolving : false) {
-                    bool solidified = currentWord.Solidify(); // Finalize the word input
-                    currentWord = null;
-                    
-                    if (solidified) {
-                        filledTiles.Add(currentTilePos);
-                        MakeTilesUntypable();
-                        MoveCurrentTile(1);
-                        SelectTile();
-                    }
-                    else {
+                    bool solidified = currentWord.Solidify(); // Finalize the word
+                    if (!solidified) {
                         wordStarted = false;
                         if (!currentTileTypable)
                         {

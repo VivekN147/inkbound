@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System;
 using log4net.Core;
+using UnityEditor.UI;
+using PlasticPipe.PlasticProtocol.Messages;
 
 public class Word : MonoBehaviour
 {
@@ -17,6 +19,8 @@ public class Word : MonoBehaviour
     private Player player;
     public bool dissolving = false;
 
+    // Each special word can be collided with once
+    private int collisionsLeft = 1; 
     public enum WordCategory
     {
         Normal,
@@ -30,6 +34,8 @@ public class Word : MonoBehaviour
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
     public static event Action<WordCategory> OnWordCollide;
+    public static event Action OnSolidify;
+
 
 
     public void Awake()
@@ -163,6 +169,9 @@ public class Word : MonoBehaviour
             hitbox.isTrigger = false;
             AddCharacter(' ');
             ResizeHitbox(currentText);
+            OnSolidify?.Invoke();
+            hitbox.enabled = false;
+            hitbox.enabled = true;
             return true;
         }
         else
@@ -203,6 +212,24 @@ public class Word : MonoBehaviour
                 .OnComplete(target: gameObject, target => Destroy(target));
     }
 
+    void CollideWithPlayer(bool isTrigger)
+    {
+        if (!dissolving) {
+            if (isTrigger && hitbox.isTrigger) // player's trigger entered word
+            {
+                Solidify();
+            } else if (!hitbox.isTrigger) 
+            { // player's hitbox entered word's
+                // only do special effect if word is solid and collisions left
+                if (collisionsLeft > 0) {
+                    collisionsLeft--;
+                    OnWordCollide?.Invoke(category);
+                } 
+            }
+        }
+
+    }
+
     /// <summary>
     /// Sent when an incoming collider makes contact with this object's
     /// collider (2D physics only).
@@ -213,7 +240,7 @@ public class Word : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player"))
         {
-            OnWordCollide?.Invoke(category);
+            CollideWithPlayer(false);
         }
     }
 
@@ -226,7 +253,7 @@ public class Word : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") && other.isTrigger)
         {
-            Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
+            CollideWithPlayer(true); 
         }
     }
 }
