@@ -7,6 +7,7 @@ public class LevelManager : MonoBehaviour
 
     // Referenced GameObject components:
     public GameObject pauseScreen;
+    public GameObject pauseUI;
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
@@ -30,6 +31,7 @@ public class LevelManager : MonoBehaviour
         Instance.sceneIndex = SceneManager.GetActiveScene().buildIndex;
         
         Instance.pauseScreen.SetActive(this.levelPaused);
+        Instance.pauseUI.SetActive(!this.levelPaused);
     }
 
     private void Update()
@@ -47,6 +49,7 @@ public class LevelManager : MonoBehaviour
                 Time.timeScale = 0;
             }
             Instance.pauseScreen.SetActive(Instance.levelPaused);
+            Instance.pauseUI.SetActive(!Instance.levelPaused);
         }
 
         Instance.DetectRestart();
@@ -65,6 +68,13 @@ public class LevelManager : MonoBehaviour
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
         OnLevelRestart?.Invoke(Instance);
+
+        if (Instance.levelPaused) {
+            Time.timeScale = 1.0f;
+            Instance.pauseScreen.SetActive(false);
+            Instance.pauseUI.SetActive(true);
+            Instance.levelPaused = false;
+        }
     }
 
     public void ToggleNextLevel()
@@ -74,5 +84,32 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(Instance.sceneIndex+1);
     }
 
+
+    // Pause menu buttons
+    public void ResumeGame()
+    {
+        Time.timeScale = 1.0f;
+        Instance.pauseScreen.SetActive(false);
+        Instance.pauseUI.SetActive(true);
+        Instance.levelPaused = false;
+    }
+
+    public void GoToMainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+    public void QuitGame() 
+    {
+        Application.Quit();
+    }
+
+    public void PauseGame()
+    {
+        Time.timeScale = 0;
+        Instance.pauseScreen.SetActive(true);
+        Instance.pauseUI.SetActive(false);
+        Instance.levelPaused = true;
+    }
 
 }
