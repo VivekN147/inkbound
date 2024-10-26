@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
+    [SerializeField] private Animator animator;
 
     private bool touchingMap = false;
     private bool touchingWord = false;
@@ -69,8 +70,7 @@ public class Player : MonoBehaviour
     // Method to reload the current scene
     public void ReloadCurrentScene()
     {
-        // Get the active scene and reload it
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LevelManager.Instance.RestartLevel();
     }
 
     void HandleWordCategory(Word.WordCategory category)
@@ -96,6 +96,7 @@ public class Player : MonoBehaviour
     void Jump()
     {
         rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        animator.Play("Jumping");
     }
     void SpeedUp()
     {
@@ -207,6 +208,10 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("BaseLayer")) 
         {
             touchingMap = true;
+            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Jumping"))
+            {
+                animator.Play("Landing");
+            }
         } else if (other.gameObject.CompareTag("Word"))
         {
             touchingWord = true;
