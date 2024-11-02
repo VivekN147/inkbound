@@ -31,7 +31,7 @@ public class Player : MonoBehaviour
     private Vector2 startPosition;
 
     private bool moveRight = true;
-
+    private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
 
@@ -98,6 +98,7 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
+                yBoost = (lastYVel < 0) ? -lastYVel : 0;
                 Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
@@ -126,8 +127,6 @@ public class Player : MonoBehaviour
 
     void Jump()
     {   
-        float yBoost = (lastYVel < 0) ? -lastYVel : 0;
-        Debug.Log(yBoost);
         rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
         animator.Play("Jumping");
     }
