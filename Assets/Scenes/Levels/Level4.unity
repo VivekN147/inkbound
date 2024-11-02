@@ -316,6 +316,7 @@ MonoBehaviour:
   wordPrefabAddress: Assets/Prefabs/Word.prefab
   typableSpriteName: tileset_0
   untypableSpriteName: tileset_1
+  initialCursorPos: {x: -15, y: 4, z: 0}
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
