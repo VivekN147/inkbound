@@ -288,9 +288,9 @@ public class WordMonitor : MonoBehaviour
             nextTilePos = new Vector3Int(tilemap.cellBounds.xMin, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
             //Debug.Log(tilemap.HasTile(nextTilePos));
         } else if (nextRow && shift) {
-            Debug.Log(tilemap.cellBounds.xMin);
+            //Debug.Log(tilemap.cellBounds.xMin);
             nextTilePos = new Vector3Int(tilemap.cellBounds.xMax - 1, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
-            Debug.Log(tilemap.HasTile(nextTilePos));
+            //Debug.Log(tilemap.HasTile(nextTilePos));
         }
 
         /*if (halfway == 0)
@@ -301,13 +301,13 @@ public class WordMonitor : MonoBehaviour
         }
         if (halfway == 1 || (halfway == 2 && prevHalfway != 0))
         {*/
-            if (tilemap.cellBounds.yMin > nextTilePos.y) {
-                Debug.Log("at end");
+            if (tilemap.cellBounds.yMin > nextTilePos.y || tilemap.cellBounds.yMax < nextTilePos.y) {
+                //Debug.Log("at end");
                 atEnd = true;
             }
             while (tilemap.HasTile(nextTilePos) && !atEnd)
             {
-                Debug.Log("going through tiles in row: " + nextTilePos.y);
+                //Debug.Log("going through tiles in row: " + nextTilePos.y);
                 var nextTile = tilemap.GetTile(nextTilePos) as Tile;
                 if (IsTileTypable(nextTile) && foundLocked && !shift)
                 {
@@ -358,8 +358,13 @@ public class WordMonitor : MonoBehaviour
                 }
             }
             if (!tilemap.HasTile(nextTilePos) && !atEnd) {
-                Debug.Log("going to next row: " + (nextTilePos.y - 1));
-                TabTiles(xAdjust, yAdjust - 1, true, false);
+                //Debug.Log("going to next row: " + (nextTilePos.y - 1));
+                if (!shift) {
+                    TabTiles(xAdjust, yAdjust - 1, true, shift);
+                } else {
+                    TabTiles(xAdjust, yAdjust + 1, true, shift);
+                }
+                
             }
         //}
     }
