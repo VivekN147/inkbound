@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private float accelStrength = 5.0f;
+    [SerializeField] private float jumpBoost = 0.3f;
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
@@ -34,6 +35,8 @@ public class Player : MonoBehaviour
 
     public static Player Instance {get; private set;}
     public static event Action<Player> OnPlayerDead;
+
+    private float lastYVel = 0;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -41,6 +44,15 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
+        LevelManager levMan = FindObjectOfType<LevelManager>();
+        int curLev = levMan.sceneIndex;
+        /*if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        {
+            baseSpeed = 40f;
+        }
+        else{
+            baseSpeed = 25f;
+        }*/
         if (Instance == null)
         {
             Instance = this;
@@ -97,7 +109,9 @@ public class Player : MonoBehaviour
 
     void Jump()
     {
-        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        float yBoost = (lastYVel < 0) ? -lastYVel : 0;
+        Debug.Log(yBoost);
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
         animator.Play("Jumping");
     }
     void SpeedUp()
@@ -170,6 +184,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        lastYVel = rb.velocity.y;
         MoveTowardsGoalSpeed();
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
