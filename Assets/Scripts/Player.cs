@@ -17,7 +17,9 @@ public class Player : MonoBehaviour
     [SerializeField] private Animator animator;
 
     private bool touchingMap = false;
+    private Word.WordCategory currentCategory = Word.WordCategory.Normal;
     private bool touchingWord = false;
+    private GameObject touchingWordObject;
 
     [SerializeField]
     private float spawnSpeed = 1.0f;
@@ -59,6 +61,7 @@ public class Player : MonoBehaviour
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
 
+
     void OnEnable()
     {
         Word.OnWordCollide += HandleWordCategory;
@@ -83,7 +86,7 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
-                Jump();
+                Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
                 SpeedUp();
@@ -95,8 +98,21 @@ public class Player : MonoBehaviour
         // Other category-specific behaviors...
     }
 
-    void Jump()
+    void ConditionalJump()
     {
+        if (currentCategory == Word.WordCategory.Jump && IsGrounded())
+        {
+            Jump();
+        }
+        else
+        {
+            Debug.Log(currentCategory);
+            Debug.Log(IsGrounded());
+        }
+    }
+
+    void Jump()
+    {   
         rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
         animator.Play("Jumping");
     }
@@ -170,6 +186,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+
         MoveTowardsGoalSpeed();
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
@@ -241,6 +258,8 @@ public class Player : MonoBehaviour
         } else if (other.gameObject.CompareTag("Word"))
         {
             touchingWord = true;
+            touchingWordObject = other.gameObject;
+            currentCategory = other.gameObject.GetComponent<Word>().category;
         }
     }
 
@@ -250,7 +269,9 @@ public class Player : MonoBehaviour
             touchingMap = false;
         } else if (other.gameObject.CompareTag("Word"))
         {
-            touchingWord = false;
+            if (touchingWordObject == other.gameObject){
+                touchingWord = false;
+            }
         }
     }
 
