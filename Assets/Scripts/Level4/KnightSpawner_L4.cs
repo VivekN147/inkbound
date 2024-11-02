@@ -14,9 +14,14 @@ public class KnightSpawner_L4 : MonoBehaviour
 
     private bool triggerSpawned = false;
     // Start is called before the first frame update
-    void Start()
-    {
+    void OnEnable(){
+        LevelManager.OnLevelRestart += ResetSpawner;
         
+    }
+
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= ResetSpawner;
     }
 
     // Update is called once per frame
@@ -36,6 +41,11 @@ public class KnightSpawner_L4 : MonoBehaviour
     void SpawnKnight()
     {
         Instantiate(knightPrefab, transform.position, Quaternion.identity);
+    }
+
+    public void ResetSpawner(LevelManager levelManager)
+    {
+        triggerSpawned = false;
     }
     
     

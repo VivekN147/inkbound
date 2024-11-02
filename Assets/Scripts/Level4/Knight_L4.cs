@@ -16,7 +16,7 @@ public class Knight_L4 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.velocity = new Vector2(-baseSpeed, rb.velocity.y);
+        rb.velocity = new Vector2(-baseSpeed * LevelManager.Instance.gameRunSpeed, rb.velocity.y);
     }
     
     private void OnTriggerEnter2D(Collider2D other)
