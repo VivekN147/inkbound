@@ -4,6 +4,7 @@ using PrimeTween;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System;
+using log4net.Core;
 
 public class Word : MonoBehaviour
 {
@@ -24,6 +25,8 @@ public class Word : MonoBehaviour
         Slow
     }
 
+    private Sequence dissolve_tween;
+
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
     public static event Action<WordCategory> OnWordCollide;
@@ -35,7 +38,16 @@ public class Word : MonoBehaviour
         hitbox = GetComponent<BoxCollider2D>();
         player = Player.Instance;
         Refresh();
+    }
+    
+    void OnEnable(){
+        LevelManager.OnLevelRestart += DissolveEvent;
         
+    }
+
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= DissolveEvent;
     }
 
     public void Backspace()
@@ -161,6 +173,15 @@ public class Word : MonoBehaviour
 
     }
 
+    public void DissolveEvent(LevelManager levelManager)
+    {
+        if (gameObject != null)
+        {
+            dissolving = true;
+
+            DestroyAfterDelay(destructionDelay);
+        }
+    }
     public void Dissolve()
     {
         dissolving = true;
@@ -173,7 +194,10 @@ public class Word : MonoBehaviour
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
-        Sequence.Create()
+        if (dissolve_tween.isAlive) {
+            dissolve_tween.Stop();
+        }
+        dissolve_tween = Sequence.Create()
                 .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
                 .Group(Tween.Alpha(textMeshPro, endValue: 0.0f, ease:Ease.InOutCubic, duration: delay))
                 .OnComplete(target: gameObject, target => Destroy(target));
@@ -200,7 +224,7 @@ public class Word : MonoBehaviour
     /// <param name="other">The other Collider2D involved in this collision.</param>
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player") && other.isTrigger)
         {
             Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
         }
