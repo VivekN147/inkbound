@@ -152,9 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ea374770ca674aa58c83b34300cad49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  delayTime: 3
-  fallSpeed: 2
-  fallDistance: 5
+  delayTime: 5.75
 --- !u!212 &160706671
 SpriteRenderer:
   m_ObjectHideFlags: 0
