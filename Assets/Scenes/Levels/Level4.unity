@@ -203,6 +203,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
+--- !u!114 &253507043 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6705208451518789653, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}
+  m_PrefabInstance: {fileID: 831786946}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67436c3fc46735f4f8cb3b8d88bffab0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &272563072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -385,11 +396,92 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 6705208451518789653, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}
+      propertyPath: sceneCamera
+      value: 
+      objectReference: {fileID: 1818177498}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}
+--- !u!1001 &870353989
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 927128626686050789, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_Name
+      value: CamTransitionTrigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039738095114931818, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_Size.x
+      value: 3.7821198
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039738095114931818, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_Size.y
+      value: 47.797672
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039738095114931818, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_Offset.x
+      value: 36.75878
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039738095114931818, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_Offset.y
+      value: 84.12453
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 129.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7355328744605450420, guid: 67230792194de544682a26cb5bffab06, type: 3}
+      propertyPath: levelManager
+      value: 
+      objectReference: {fileID: 253507043}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67230792194de544682a26cb5bffab06, type: 3}
 --- !u!1001 &1009587328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -526,7 +618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290737065989949555, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 2290737065989949555, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -566,19 +658,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8788033017591767357, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_Size.x
-      value: 37.95687
+      value: 49.461338
       objectReference: {fileID: 0}
     - target: {fileID: 8788033017591767357, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_Size.y
-      value: 24.20861
+      value: 61.767292
       objectReference: {fileID: 0}
     - target: {fileID: 8788033017591767357, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_Offset.x
-      value: -66.48416
+      value: -72.2364
       objectReference: {fileID: 0}
     - target: {fileID: 8788033017591767357, guid: 96f8512c5691b4f4d830c67b3c92b9f3, type: 3}
       propertyPath: m_Offset.y
-      value: 44.6173
+      value: -14.162043
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83118,3 +83210,4 @@ SceneRoots:
   - {fileID: 236585276}
   - {fileID: 1292475844}
   - {fileID: 272563072}
+  - {fileID: 870353989}
