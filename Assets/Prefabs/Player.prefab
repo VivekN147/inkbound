@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 3299904786942401580}
   - component: {fileID: 2442919642985207037}
   - component: {fileID: 3395975859270264505}
+  - component: {fileID: 7185108590123132459}
+  - component: {fileID: 686530582383012827}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -101,14 +103,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseSpeed: 25
   jumpVelocity: 50
-  manualControl: 0
-  canReloadScene: 1
-  reloadSceneButton: 96
-  animator: {fileID: 686530582383012827}
   accelStrength: 5
   manualControl: 1
   canReloadScene: 1
   reloadSceneButton: 96
+  animator: {fileID: 686530582383012827}
+  spawnSpeed: 1
 --- !u!50 &2442919642985207037
 Rigidbody2D:
   serializedVersion: 4
@@ -168,7 +168,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 3.8231583, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -179,29 +179,8 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 7, y: 15}
+  m_Size: {x: 6.368698, y: 15}
   m_EdgeRadius: 0.5
---- !u!95 &686530582383012827
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380075222187739511}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9a5c1ba984fac4d2b83de45caf0224e0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &7185108590123132459
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -234,16 +213,37 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.070941925, y: -0.21082592}
+  m_Offset: {x: 3.859024, y: -0.31605148}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 8, y: 16}
+    oldSize: {x: 11, y: 16}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 8.799511, y: 3.8339005}
+  m_Size: {x: 7.9577637, y: 13.062256}
   m_EdgeRadius: 0
+--- !u!95 &686530582383012827
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380075222187739511}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9a5c1ba984fac4d2b83de45caf0224e0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

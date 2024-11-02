@@ -1,4 +1,5 @@
 using System;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,9 +9,13 @@ public class LevelManager : MonoBehaviour
     // Referenced GameObject components:
     public GameObject pauseScreen;
 
+    public Transform sceneCamera;
+
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
+    [SerializeField] private float camTransitionSpeed = 0.65f;
     
+    public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
 
@@ -66,10 +71,29 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    private void CameraTween(float camTargetX)
+    {
+        Instance.gameRunSpeed = 0;
+        Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+            .OnComplete(() => { Instance.gameRunSpeed = 1; });
+    }
+    
+    /// <summary>
+    /// newCamPosition : Vector3
+    ///     Represents the new camera position for the camera within the level
+    /// </summary>
+    /// <param name="newCamPosition"></param>
+    public void CameraTransition(Vector3 newCamPosition)
+    {
+        // Translates the camera with Tween
+        CameraTween(newCamPosition.x);
+    }
+
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
+        ResetCamera();
         OnLevelRestart?.Invoke(Instance);
     }
 
@@ -80,5 +104,9 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(Instance.sceneIndex+1);
     }
 
+    public void ResetCamera()
+    {
+        CameraTween(0);
+    }
 
 }
