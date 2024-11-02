@@ -5,26 +5,29 @@ using UnityEngine;
 using PrimeTween;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine.SceneManagement;
-using System.Net.Http.Headers;
 
 public class Player : MonoBehaviour
 {
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private float accelStrength = 5.0f;
+    [SerializeField] private float jumpBoost = 0.3f;
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
 
     private bool touchingMap = false;
+    private Word.WordCategory currentCategory = Word.WordCategory.Normal;
     private bool touchingWord = false;
+    private GameObject touchingWordObject;
     [SerializeField] private float currentSpeed;
 
     [SerializeField]
     private float spawnSpeed = 1.0f;
     private float speedModifier = 1.0f;
     private float goalModifier = 1.0f;
+    private float yVelocity;
     [SerializeField]private bool moveRight = true;
     private bool testing = false;
 
@@ -36,12 +39,15 @@ public class Player : MonoBehaviour
     private float newX;
     [SerializeField] private float xPos;
 
-
+    private bool moveRight = true;
+    private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
 
     public static Player Instance {get; private set;}
     public static event Action<Player> OnPlayerDead;
+
+    private float lastYVel = 0;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -49,6 +55,15 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
+        /*LevelManager levMan = FindObjectOfType<LevelManager>();
+        int curLev = levMan.sceneIndex;
+        if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        {
+            baseSpeed = 40f;
+        }
+        else{
+            baseSpeed = 25f;
+        }*/
         if (Instance == null)
         {
             Instance = this;
@@ -66,6 +81,7 @@ public class Player : MonoBehaviour
         startPosition = transform.position;
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
+
 
     void OnEnable()
     {
@@ -91,7 +107,8 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
-                Jump();
+                yBoost = (lastYVel < 0) ? -lastYVel : 0;
+                Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
                 SpeedUp();
@@ -103,9 +120,23 @@ public class Player : MonoBehaviour
         // Other category-specific behaviors...
     }
 
-    void Jump()
+    void ConditionalJump()
     {
-        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        
+        if (currentCategory == Word.WordCategory.Jump && IsGrounded())
+        {
+            Jump();
+        }
+        else
+        {
+            Debug.Log(currentCategory);
+            Debug.Log(IsGrounded());
+        }
+    }
+
+    void Jump()
+    {   
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
         animator.Play("Jumping");
     }
     void SpeedUp()
@@ -170,7 +201,7 @@ public class Player : MonoBehaviour
         moveRight = true;
         transform.localScale = Vector2.one;
     }
-    
+
     bool IsGrounded()
     {
         return touchingMap || touchingWord;
@@ -178,6 +209,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        lastYVel = rb.velocity.y;
         MoveTowardsGoalSpeed();
         TimeKeeper();
         xPos = transform.position.x;
@@ -186,7 +218,7 @@ public class Player : MonoBehaviour
         {
             ReloadCurrentScene();
         }
-        var speed = baseSpeed * speedModifier;
+        
         if (manualControl) {
             // Get input for horizontal movement (A = -1, D = 1, no input = 0)
             float moveInput = Input.GetAxisRaw("Horizontal");
@@ -198,15 +230,21 @@ public class Player : MonoBehaviour
             {
                 moveRight = false;
             }
-
-            if (Input.GetKey(KeyCode.Space))
+            
+            bool jumping = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow);
+            if (jumping)
             {
                 Jump();
             }
         }
 
+        var speed = baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed;
+        if (LevelManager.Instance.gameRunSpeed > 0) {
+            yVelocity = rb.velocity.y;
+        }
+        
         // Apply velocity to the Rigidbody2D based on the input and speed
-        rb.velocity = new Vector2(speed, rb.velocity.y);
+        rb.velocity = new Vector2(moveRight ? speed : -speed, LevelManager.Instance.gameRunSpeed > 0 ? yVelocity : 0);
     }
 
     private void MoveTowardsGoalSpeed()
@@ -281,6 +319,8 @@ public class Player : MonoBehaviour
         } else if (other.gameObject.CompareTag("Word"))
         {
             touchingWord = true;
+            touchingWordObject = other.gameObject;
+            currentCategory = other.gameObject.GetComponent<Word>().category;
         }
     }
 
@@ -290,7 +330,9 @@ public class Player : MonoBehaviour
             touchingMap = false;
         } else if (other.gameObject.CompareTag("Word"))
         {
-            touchingWord = false;
+            if (touchingWordObject == other.gameObject){
+                touchingWord = false;
+            }
         }
     }
 
