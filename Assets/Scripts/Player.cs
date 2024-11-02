@@ -5,7 +5,6 @@ using UnityEngine;
 using PrimeTween;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine.SceneManagement;
-using System.Net.Http.Headers;
 
 public class Player : MonoBehaviour
 {

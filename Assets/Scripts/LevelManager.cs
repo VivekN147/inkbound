@@ -1,6 +1,5 @@
-using PrimeTween;
-using System.Collections;
 using System;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,8 +15,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private bool levelPaused;
     [SerializeField] private float camTransitionSpeed = 0.65f;
     
-    public static LevelManager Instance {get; private set;}
     public float gameRunSpeed = 1;
+    public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
 
     private void Awake()

@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="47b661d2-14fa-4035-9761-c0da019c2d83" name="Changes" comment="Make LevelManager.cs singleton">
+<<<<<<< HEAD
       <change afterPath="$PROJECT_DIR$/Assets/Art/paperboardertile_v2r2_henree.png" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/Assets/Art/paperboardertile_v2r2_henree.png.meta" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/Assets/Prefabs/WordMonitor.prefab" afterDir="false" />
@@ -16,16 +17,25 @@
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Word.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Word.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/EthanScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/EthanScene.unity" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.inkbound/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.inkbound/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Word.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Word.prefab" afterDir="false" />
+>>>>>>> main
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Levels/Level0.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Levels/Level0.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Levels/Level1.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Levels/Level1.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Levels/Level2.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Levels/Level2.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Levels/Level3.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Levels/Level3.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/LevelManager.cs" afterDir="false" />
+<<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/TransitionLevel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/TransitionLevel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Word.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Word.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/WordMonitor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WordMonitor.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Word.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Word.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/WordMonitor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WordMonitor.cs" afterDir="false" />
+>>>>>>> main
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,9 +52,22 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/495f37c56dea4f17b3fb41b0d959e011a200/32/10e16749/Tilemap.cs" root0="FORCE_HIGHLIGHTING" />
+<<<<<<< HEAD
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scripts/LevelManager.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scripts/LevelManager.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scripts/LevelManager.cs" root0="SKIP_HIGHLIGHTING" />
+=======
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Art/Font/AcPlus_IBM_BIOS SDF.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Prefabs/Grid.prefab" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Prefabs/Grid.prefab" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/EthanScene.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/EthanScene.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/Levels/Level0.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/Levels/Level1.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/Levels/Level3.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/Templates/BaseLevelScene.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scenes/Templates/BaseLevelScene.unity" root0="SKIP_HIGHLIGHTING" />
+>>>>>>> main
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/Assets/Scripts/LevelManager.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/ProjectSettings/TagManager.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/brianxu/RiderProjects/inkbound/ProjectSettings/TagManager.asset" root0="SKIP_HIGHLIGHTING" />
@@ -58,6 +81,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -68,8 +92,20 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
+=======
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/level-management&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+>>>>>>> main
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="/Applications/Unity/2022.3.48f1/Unity.app/Contents/MacOS/Unity" />
