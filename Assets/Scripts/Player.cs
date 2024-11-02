@@ -11,6 +11,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private float accelStrength = 5.0f;
+    [SerializeField] private float jumpBoost = 0.3f;
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
@@ -30,12 +31,14 @@ public class Player : MonoBehaviour
     private Vector2 startPosition;
 
     private bool moveRight = true;
-
+    private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
 
     public static Player Instance {get; private set;}
     public static event Action<Player> OnPlayerDead;
+
+    private float lastYVel = 0;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -43,6 +46,15 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
+        /*LevelManager levMan = FindObjectOfType<LevelManager>();
+        int curLev = levMan.sceneIndex;
+        if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        {
+            baseSpeed = 40f;
+        }
+        else{
+            baseSpeed = 25f;
+        }*/
         if (Instance == null)
         {
             Instance = this;
@@ -86,6 +98,7 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
+                yBoost = (lastYVel < 0) ? -lastYVel : 0;
                 Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
@@ -100,6 +113,7 @@ public class Player : MonoBehaviour
 
     void ConditionalJump()
     {
+        
         if (currentCategory == Word.WordCategory.Jump && IsGrounded())
         {
             Jump();
@@ -113,7 +127,7 @@ public class Player : MonoBehaviour
 
     void Jump()
     {   
-        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
         animator.Play("Jumping");
     }
     void SpeedUp()
@@ -186,7 +200,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-
+        lastYVel = rb.velocity.y;
         MoveTowardsGoalSpeed();
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
