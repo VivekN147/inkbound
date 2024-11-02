@@ -44,9 +44,9 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
-        LevelManager levMan = FindObjectOfType<LevelManager>();
+        /*LevelManager levMan = FindObjectOfType<LevelManager>();
         int curLev = levMan.sceneIndex;
-        /*if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
         {
             baseSpeed = 40f;
         }
