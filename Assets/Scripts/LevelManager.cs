@@ -1,5 +1,5 @@
+using System;
 using PrimeTween;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,15 +10,14 @@ public class LevelManager : MonoBehaviour
     public GameObject pauseScreen;
 
     public Transform sceneCamera;
-    public Transform cameraSartPosition;
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
     [SerializeField] private float camTransitionSpeed = 0.75f;
     
-    public static LevelManager Instance {get; private set;} 
-
-    public GameObject[] allWalls = new GameObject[0];
+    public float gameRunSpeed = 1;
+    public static LevelManager Instance {get; private set;}
+    public static event Action<LevelManager> OnLevelRestart;
 
     private void Awake()
     {
@@ -42,20 +41,25 @@ public class LevelManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Escape))
         {
-            Instance.levelPaused = !Instance.levelPaused;
-            if (!Instance.levelPaused)
-            {
-                Time.timeScale = 1.0f;
-            }
-            else
-            {
-                // Sets time scale to 0 ==> pauses the game
-                Time.timeScale = 0;
-            }
-            Instance.pauseScreen.SetActive(Instance.levelPaused);
+            TogglePause();
         }
 
         Instance.DetectRestart();
+    }
+
+    private void TogglePause()
+    {
+        Instance.levelPaused = !Instance.levelPaused;
+        if (!Instance.levelPaused)
+        {
+            Time.timeScale = 1.0f;
+        }
+        else
+        {
+            // Sets time scale to 0 ==> pauses the game
+            Time.timeScale = 0;
+        }
+        Instance.pauseScreen.SetActive(Instance.levelPaused);
     }
 
     private void DetectRestart()
@@ -63,9 +67,17 @@ public class LevelManager : MonoBehaviour
         if(Instance.levelPaused && Input.GetKeyDown(KeyCode.Return))
         {
             Instance.RestartLevel();
+            TogglePause();
         }
     }
 
+    private void CameraTween(float camTargetX)
+    {
+        Instance.gameRunSpeed = 0;
+        Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+            .OnComplete(() => { Instance.gameRunSpeed = 1; });
+    }
+    
     /// <summary>
     /// newCamPosition : Vector3
     ///     Represents the new camera position for the camera within the level
@@ -74,10 +86,14 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector3 newCamPosition)
     {
         // Translates the camera with Tween
+<<<<<<< HEAD
         if(newCamPosition.x != sceneCamera.position.x)
         {
             Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
         }
+=======
+        CameraTween(newCamPosition.x);
+>>>>>>> main
     }
 
     public void RestartLevel()
@@ -85,7 +101,7 @@ public class LevelManager : MonoBehaviour
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
         ResetCamera();
-        ResetWalls();
+        OnLevelRestart?.Invoke(Instance);
     }
 
     public AsyncOperation ToggleNextLevel()
@@ -97,16 +113,7 @@ public class LevelManager : MonoBehaviour
 
     public void ResetCamera()
     {
-        print("Resetting camera position");
-        Tween.PositionX(sceneCamera, cameraSartPosition.position.x, duration: camTransitionSpeed / 2f, ease: Ease.Linear);
-    }
-
-    private void ResetWalls()
-    {
-        for(int i = 0; i < this.allWalls.Length; i++)
-        {
-            this.allWalls[i].SetActive(false);
-        }
+        CameraTween(0);
     }
 
 }

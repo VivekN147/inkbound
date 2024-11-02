@@ -7,12 +7,11 @@ TagManager:
   - BaseLayer
   - DeathLayer
   - PassLayer
-  - WallTrigger
+  - Word
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
   - Water
   - UI
   - 

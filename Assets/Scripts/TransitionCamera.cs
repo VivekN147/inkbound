@@ -9,17 +9,11 @@ public class TransitionCamera : MonoBehaviour
 {
 
     [SerializeField] private Transform camPosition;
-    public int wallIndex;
     public LevelManager levelManager;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(this.tag == "WallTrigger" && other.tag == "Player")
-        {
-            LevelManager.Instance.allWalls[wallIndex].SetActive(true);
-
-        }
-        else if(this.tag != "WallTrigger" && other.tag == "Player")
+        if(other.CompareTag("Player"))
         {
             levelManager.CameraTransition(camPosition.position);
         }

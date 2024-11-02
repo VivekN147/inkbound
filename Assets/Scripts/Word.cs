@@ -4,6 +4,9 @@ using PrimeTween;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System;
+using log4net.Core;
+using UnityEditor.UI;
+using PlasticPipe.PlasticProtocol.Messages;
 
 public class Word : MonoBehaviour
 {
@@ -16,6 +19,8 @@ public class Word : MonoBehaviour
     private Player player;
     public bool dissolving = false;
 
+    // Each special word can be collided with once
+    private int collisionsLeft = 1; 
     public enum WordCategory
     {
         Normal,
@@ -24,9 +29,13 @@ public class Word : MonoBehaviour
         Slow
     }
 
+    private Sequence dissolve_tween;
+
     // Variable to hold the word's category
     public WordCategory category = WordCategory.Normal;
     public static event Action<WordCategory> OnWordCollide;
+    public static event Action OnSolidify;
+
 
 
     public void Awake()
@@ -35,7 +44,16 @@ public class Word : MonoBehaviour
         hitbox = GetComponent<BoxCollider2D>();
         player = Player.Instance;
         Refresh();
+    }
+    
+    void OnEnable(){
+        LevelManager.OnLevelRestart += DissolveEvent;
         
+    }
+
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= DissolveEvent;
     }
 
     public void Backspace()
@@ -151,6 +169,9 @@ public class Word : MonoBehaviour
             hitbox.isTrigger = false;
             AddCharacter(' ');
             ResizeHitbox(currentText);
+            OnSolidify?.Invoke();
+            hitbox.enabled = false;
+            hitbox.enabled = true;
             return true;
         }
         else
@@ -161,6 +182,15 @@ public class Word : MonoBehaviour
 
     }
 
+    public void DissolveEvent(LevelManager levelManager)
+    {
+        if (gameObject != null)
+        {
+            dissolving = true;
+
+            DestroyAfterDelay(destructionDelay);
+        }
+    }
     public void Dissolve()
     {
         dissolving = true;
@@ -173,10 +203,31 @@ public class Word : MonoBehaviour
     public void DestroyAfterDelay(float delay = destructionDelay)
     {
         // Creates a Sequence (group of Tweens) that wiggles the word, reduces opacity, and deletes this word once done.
-        Sequence.Create()
+        if (dissolve_tween.isAlive) {
+            dissolve_tween.Stop();
+        }
+        dissolve_tween = Sequence.Create()
                 .Group(Tween.PositionX(transform, endValue: transform.position.x + 1, duration: delay / 8f, cycles: 8, cycleMode: CycleMode.Yoyo))
                 .Group(Tween.Alpha(textMeshPro, endValue: 0.0f, ease:Ease.InOutCubic, duration: delay))
                 .OnComplete(target: gameObject, target => Destroy(target));
+    }
+
+    void CollideWithPlayer(bool isTrigger)
+    {
+        if (!dissolving) {
+            if (isTrigger && hitbox.isTrigger) // player's trigger entered word
+            {
+                Solidify();
+            } else if (!hitbox.isTrigger) 
+            { // player's hitbox entered word's
+                // only do special effect if word is solid and collisions left
+                if (collisionsLeft > 0) {
+                    collisionsLeft--;
+                    OnWordCollide?.Invoke(category);
+                } 
+            }
+        }
+
     }
 
     /// <summary>
@@ -189,7 +240,7 @@ public class Word : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player"))
         {
-            OnWordCollide?.Invoke(category);
+            CollideWithPlayer(false);
         }
     }
 
@@ -200,9 +251,9 @@ public class Word : MonoBehaviour
     /// <param name="other">The other Collider2D involved in this collision.</param>
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player") && other.isTrigger)
         {
-            Dissolve(); // TODO make this Solidify but communicate tile removal to WordMonitor
+            CollideWithPlayer(true); 
         }
     }
 }
