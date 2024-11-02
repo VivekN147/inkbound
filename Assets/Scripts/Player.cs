@@ -187,6 +187,11 @@ public class Player : MonoBehaviour
             {
                 moveRight = false;
             }
+
+            if (Input.GetKey(KeyCode.Space))
+            {
+                Jump();
+            }
         }
 
         // Apply velocity to the Rigidbody2D based on the input and speed
