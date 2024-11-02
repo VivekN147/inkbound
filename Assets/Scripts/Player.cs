@@ -5,7 +5,6 @@ using UnityEngine;
 using PrimeTween;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine.SceneManagement;
-using System.Net.Http.Headers;
 
 public class Player : MonoBehaviour
 {
@@ -24,6 +23,7 @@ public class Player : MonoBehaviour
     private float spawnSpeed = 1.0f;
     private float speedModifier = 1.0f;
     private float goalModifier = 1.0f;
+    private float yVelocity;
 
     private Vector2 startPosition;
 
@@ -162,7 +162,7 @@ public class Player : MonoBehaviour
         moveRight = true;
         transform.localScale = Vector2.one;
     }
-    
+
     bool IsGrounded()
     {
         return touchingMap || touchingWord;
@@ -175,7 +175,7 @@ public class Player : MonoBehaviour
         {
             ReloadCurrentScene();
         }
-        var speed = baseSpeed * speedModifier;
+        
         if (manualControl) {
             // Get input for horizontal movement (A = -1, D = 1, no input = 0)
             float moveInput = Input.GetAxisRaw("Horizontal");
@@ -187,15 +187,21 @@ public class Player : MonoBehaviour
             {
                 moveRight = false;
             }
-
-            if (Input.GetKey(KeyCode.Space))
+            
+            bool jumping = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow);
+            if (jumping)
             {
                 Jump();
             }
         }
 
+        var speed = baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed;
+        if (LevelManager.Instance.gameRunSpeed > 0) {
+            yVelocity = rb.velocity.y;
+        }
+        
         // Apply velocity to the Rigidbody2D based on the input and speed
-        rb.velocity = new Vector2(speed, rb.velocity.y);
+        rb.velocity = new Vector2(moveRight ? speed : -speed, LevelManager.Instance.gameRunSpeed > 0 ? yVelocity : 0);
     }
 
     private void MoveTowardsGoalSpeed()
