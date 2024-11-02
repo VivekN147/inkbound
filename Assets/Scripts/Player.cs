@@ -151,16 +151,9 @@ public class Player : MonoBehaviour
 
     public void Respawn()
     {
-        // ChatGPT Told Me to Add This - Speed not being reset
-        if (speed_tween.isAlive)
-        {
-            speed_tween.Stop();
-        }
         transform.position = startPosition;
         speedModifier = 1.0f;
-        rb.velocity = Vector2.zero;
-        Debug.Log("Velocity X is now " + rb.velocity.x);
-
+        goalModifier = 1.0f;
     }
     
     bool IsGrounded()
