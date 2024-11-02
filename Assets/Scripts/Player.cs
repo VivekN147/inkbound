@@ -19,15 +19,23 @@ public class Player : MonoBehaviour
 
     private bool touchingMap = false;
     private bool touchingWord = false;
+    [SerializeField] private float currentSpeed;
 
     [SerializeField]
     private float spawnSpeed = 1.0f;
     private float speedModifier = 1.0f;
     private float goalModifier = 1.0f;
+    [SerializeField]private bool moveRight = true;
+    private bool testing = false;
+
+
 
     private Vector2 startPosition;
+    private float conditionTimer = 0f;
+    private float oldX;
+    private float newX;
+    [SerializeField] private float xPos;
 
-    private bool moveRight = true;
 
     private Rigidbody2D rb;
     private Sequence speed_tween;
@@ -171,6 +179,9 @@ public class Player : MonoBehaviour
     void Update()
     {
         MoveTowardsGoalSpeed();
+        TimeKeeper();
+        xPos = transform.position.x;
+        currentSpeed = rb.velocity.magnitude;
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
             ReloadCurrentScene();
@@ -203,23 +214,58 @@ public class Player : MonoBehaviour
         if (IsGrounded()) {
             speedModifier = Mathf.Lerp(speedModifier , goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
         }
+        
 
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log("collided");
+        oldX = transform.position.x;
         if (other.CompareTag("DeathLayer")) {
             OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
-        } else if (other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger)){
-            // FlipDirection(); // need to change this to "if not moving for x seconds then flip"
+        } else if ((other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger))){
+            testing = true;
+            
         }
+    }
+   
+    private void TimeKeeper(){
+        if (!testing)
+        {
+            conditionTimer = 0f;
+        }
+        else {
+            newX = transform.position.x;
+         
+
+            if (Mathf.Abs(newX - oldX) < 2f)
+            {
+                //Debug.Log("oldx: " + oldX + " newx: " + newX);
+
+                conditionTimer += Time.deltaTime;
+                //Debug.Log("CurrentTime : " + conditionTimer);
+                if (conditionTimer >= .3f)
+                {
+                    Debug.Log(conditionTimer + " fliped at timer value");
+                    FlipDirection();
+                    conditionTimer = 0f;
+                    testing = false;
+                }
+            }
+            else
+            {
+                testing = false;
+            }
+        }
+
     }
 
     private void FlipDirection()
     {
-        // FIXME 
-        Debug.Log("flipping");
+        // 
+        //Debug.Log("flipping");
         moveRight = !moveRight;
         transform.localScale = new Vector2(transform.localScale.x * -1, 1);
     }
