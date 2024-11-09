@@ -11,29 +11,42 @@ public class Player : MonoBehaviour
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private float accelStrength = 5.0f;
+    [SerializeField] private float jumpBoost = 0.3f;
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
 
     private bool touchingMap = false;
+    private Word.WordCategory currentCategory = Word.WordCategory.Normal;
     private bool touchingWord = false;
+    private GameObject touchingWordObject;
+    [SerializeField] private float currentSpeed;
 
     [SerializeField]
     private float spawnSpeed = 1.0f;
     private float speedModifier = 1.0f;
     private float goalModifier = 1.0f;
     private float yVelocity;
+    private bool testing = false;
+
+
 
     private Vector2 startPosition;
+    private float conditionTimer = 0f;
+    private float oldX;
+    private float newX;
+    [SerializeField] private float xPos;
 
     private bool moveRight = true;
-
+    private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
 
     public static Player Instance {get; private set;}
     public static event Action<Player> OnPlayerDead;
+
+    private float lastYVel = 0;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -41,6 +54,15 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
+        /*LevelManager levMan = FindObjectOfType<LevelManager>();
+        int curLev = levMan.sceneIndex;
+        if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        {
+            baseSpeed = 40f;
+        }
+        else{
+            baseSpeed = 25f;
+        }*/
         if (Instance == null)
         {
             Instance = this;
@@ -58,6 +80,7 @@ public class Player : MonoBehaviour
         startPosition = transform.position;
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
+
 
     void OnEnable()
     {
@@ -83,7 +106,8 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
-                Jump();
+                yBoost = (lastYVel < 0) ? -lastYVel : 0;
+                Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
                 SpeedUp();
@@ -95,9 +119,23 @@ public class Player : MonoBehaviour
         // Other category-specific behaviors...
     }
 
-    void Jump()
+    void ConditionalJump()
     {
-        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        
+        if (currentCategory == Word.WordCategory.Jump && IsGrounded())
+        {
+            Jump();
+        }
+        else
+        {
+            Debug.Log(currentCategory);
+            Debug.Log(IsGrounded());
+        }
+    }
+
+    void Jump()
+    {   
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
         animator.Play("Jumping");
     }
     void SpeedUp()
@@ -170,7 +208,11 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        lastYVel = rb.velocity.y;
         MoveTowardsGoalSpeed();
+        TimeKeeper();
+        xPos = transform.position.x;
+        currentSpeed = rb.velocity.magnitude;
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
             ReloadCurrentScene();
@@ -209,23 +251,58 @@ public class Player : MonoBehaviour
         if (IsGrounded()) {
             speedModifier = Mathf.Lerp(speedModifier , goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
         }
+        
 
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log("collided");
+        oldX = transform.position.x;
         if (other.CompareTag("DeathLayer")) {
             OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
-        } else if (other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger)){
-            // FlipDirection(); // need to change this to "if not moving for x seconds then flip"
+        } else if ((other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger))){
+            testing = true;
+            
         }
+    }
+   
+    private void TimeKeeper(){
+        if (!testing)
+        {
+            conditionTimer = 0f;
+        }
+        else {
+            newX = transform.position.x;
+         
+
+            if (Mathf.Abs(newX - oldX) < 2f)
+            {
+                //Debug.Log("oldx: " + oldX + " newx: " + newX);
+
+                conditionTimer += Time.deltaTime;
+                //Debug.Log("CurrentTime : " + conditionTimer);
+                if (conditionTimer >= .3f)
+                {
+                    Debug.Log(conditionTimer + " fliped at timer value");
+                    FlipDirection();
+                    conditionTimer = 0f;
+                    testing = false;
+                }
+            }
+            else
+            {
+                testing = false;
+            }
+        }
+
     }
 
     private void FlipDirection()
     {
-        // FIXME 
-        Debug.Log("flipping");
+        // 
+        //Debug.Log("flipping");
         moveRight = !moveRight;
         transform.localScale = new Vector2(transform.localScale.x * -1, 1);
     }
@@ -241,6 +318,8 @@ public class Player : MonoBehaviour
         } else if (other.gameObject.CompareTag("Word"))
         {
             touchingWord = true;
+            touchingWordObject = other.gameObject;
+            currentCategory = other.gameObject.GetComponent<Word>().category;
         }
     }
 
@@ -250,7 +329,9 @@ public class Player : MonoBehaviour
             touchingMap = false;
         } else if (other.gameObject.CompareTag("Word"))
         {
-            touchingWord = false;
+            if (touchingWordObject == other.gameObject){
+                touchingWord = false;
+            }
         }
     }
 
