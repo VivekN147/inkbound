@@ -7,8 +7,8 @@ public class LevelManager : MonoBehaviour
 {
 
     // Referenced GameObject components:
-    public GameObject pauseScreen;
-    public GameObject pauseUI;
+    [SerializeField] private GameObject pauseScreen;
+    [SerializeField] private GameObject pauseUI;
 
     public Transform sceneCamera;
 
@@ -136,6 +136,7 @@ public class LevelManager : MonoBehaviour
         Instance.pauseScreen.SetActive(false);
         Instance.pauseUI.SetActive(true);
         Instance.levelPaused = false;
+        Console.WriteLine("resume pressed");
     }
 
     public void GoToMainMenu()
