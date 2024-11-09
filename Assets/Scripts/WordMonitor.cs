@@ -194,6 +194,9 @@ public class WordMonitor : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Tab)) {
             TabTilesAlternate(1, Less, Greater, false, false);
         }
+
+        // typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
+        // angleTimer = (angleTimer + Time.deltaTime) % 1;
     }
 
 
