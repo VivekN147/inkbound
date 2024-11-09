@@ -10,19 +10,43 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
+    [SerializeField] private float accelStrength = 5.0f;
+    [SerializeField] private float jumpBoost = 0.3f;
     [SerializeField] private bool manualControl = true;
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
+    [SerializeField] private Animator animator;
 
+    private bool touchingMap = false;
+    private Word.WordCategory currentCategory = Word.WordCategory.Normal;
+    private bool touchingWord = false;
+    private GameObject touchingWordObject;
+    [SerializeField] private float currentSpeed;
+
+    [SerializeField]
+    private float spawnSpeed = 1.0f;
     private float speedModifier = 1.0f;
+    private float goalModifier = 1.0f;
+    private float yVelocity;
+    private bool testing = false;
+
+
 
     private Vector2 startPosition;
+    private float conditionTimer = 0f;
+    private float oldX;
+    private float newX;
+    [SerializeField] private float xPos;
 
     private bool moveRight = true;
-
+    private float yBoost = 0.0f;
     private Rigidbody2D rb;
+    private Sequence speed_tween;
 
-    public static Player Instance {get; private set;} 
+    public static Player Instance {get; private set;}
+    public static event Action<Player> OnPlayerDead;
+
+    private float lastYVel = 0;
     
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -30,6 +54,15 @@ public class Player : MonoBehaviour
     void Awake()
     {
         // Ensure that only one instance exists
+        /*LevelManager levMan = FindObjectOfType<LevelManager>();
+        int curLev = levMan.sceneIndex;
+        if (curLev == 6) //checking if we're on level 6, curLev == 6 or curLev == 5?
+        {
+            baseSpeed = 40f;
+        }
+        else{
+            baseSpeed = 25f;
+        }*/
         if (Instance == null)
         {
             Instance = this;
@@ -48,6 +81,7 @@ public class Player : MonoBehaviour
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
 
+
     void OnEnable()
     {
         Word.OnWordCollide += HandleWordCategory;
@@ -61,8 +95,7 @@ public class Player : MonoBehaviour
     // Method to reload the current scene
     public void ReloadCurrentScene()
     {
-        // Get the active scene and reload it
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        LevelManager.Instance.RestartLevel();
     }
 
     void HandleWordCategory(Word.WordCategory category)
@@ -73,7 +106,8 @@ public class Player : MonoBehaviour
         switch (category)
         {
             case Word.WordCategory.Jump:
-                Jump();
+                yBoost = (lastYVel < 0) ? -lastYVel : 0;
+                Invoke(nameof(ConditionalJump), 0.2f);
                 break;
             case Word.WordCategory.Fast:
                 SpeedUp();
@@ -85,73 +119,105 @@ public class Player : MonoBehaviour
         // Other category-specific behaviors...
     }
 
-    void Jump()
+    void ConditionalJump()
     {
-        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity);
+        
+        if (currentCategory == Word.WordCategory.Jump && IsGrounded())
+        {
+            Jump();
+        }
+        else
+        {
+            Debug.Log(currentCategory);
+            Debug.Log(IsGrounded());
+        }
+    }
+
+    void Jump()
+    {   
+        rb.velocity = new Vector2(rb.velocity.x, jumpVelocity + jumpBoost * yBoost);
+        animator.Play("Jumping");
     }
     void SpeedUp()
     {
         const float MAX_SPEED = 2.0f;
-        const float SPEED_DURATION = 2.0f;
-        Tween.StopAll(speedModifier);
-        // Animate 'floatField' from 0 to 10 in 1 second
-        Tween.Custom(
-            speedModifier, 
-            MAX_SPEED, 
-            duration: 1.0f, 
-            onValueChange: newVal => {speedModifier = newVal; Debug.Log(newVal);},
+        const float SPEED_DURATION = 20.0f;
+
+        if (speed_tween.isAlive) {
+            speed_tween.Stop();
+        }
+
+        speed_tween = Tween.Custom(
+            goalModifier, 
+            MAX_SPEED * spawnSpeed, 
+            duration: 0.1f, 
+            onValueChange: newVal => {goalModifier = newVal;},
             ease: Ease.OutCubic
             )
         .Chain(
             Tween.Delay(SPEED_DURATION)
         .Chain(
             Tween.Custom(
-                MAX_SPEED, 
-                1.0f, 
-                duration: 0.5f, 
-                onValueChange: newVal => speedModifier = newVal,
-                ease: Ease.InOutBack)));
+                MAX_SPEED * spawnSpeed, 
+                spawnSpeed, 
+                duration: 0.1f, 
+                onValueChange: newVal => goalModifier = newVal,
+                ease: Ease.OutCubic)));
     }
     void SlowDown()
     {
-        const float MIN_SPEED = 0.6f;
+        const float MIN_SPEED = 0.2f;
         const float SLOW_DURATION = 2.0f;
-        Tween.StopAll(speedModifier);
-        // Animate 'floatField' from 0 to 10 in 1 second
-        Tween.Custom(
-            speedModifier, 
-            MIN_SPEED, 
-            duration: 1.0f, 
-            onValueChange: newVal => speedModifier = newVal,
+        
+        if (speed_tween.isAlive) {
+            speed_tween.Stop();
+        }
+        speed_tween = Tween.Custom(
+            goalModifier, 
+            MIN_SPEED * spawnSpeed, 
+            duration: 0.1f, 
+            onValueChange: newVal => goalModifier = newVal,
             ease: Ease.InOutSine)
         .Chain(
             Tween.Delay(SLOW_DURATION)
         .Chain(
             Tween.Custom(
                 MIN_SPEED, 
-                1.0f, 
+                spawnSpeed, 
                 duration: 0.2f, 
-                onValueChange: newVal => speedModifier = newVal,
+                onValueChange: newVal => goalModifier = newVal,
                 ease: Ease.InOutBack)));
     }
 
     public void Respawn()
     {
         transform.position = startPosition;
+        if (speed_tween.isAlive) {
+            speed_tween.Stop();
+        }
+        speedModifier = 0.0f;
+        goalModifier = spawnSpeed;
+        moveRight = true;
+        transform.localScale = Vector2.one;
     }
-    
+
     bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, Vector3.down, 4.1f);
+        return touchingMap || touchingWord;
     }
 
     void Update()
     {
+        lastYVel = rb.velocity.y;
+        MoveTowardsGoalSpeed();
+        TimeKeeper();
+        xPos = transform.position.x;
+        currentSpeed = rb.velocity.magnitude;
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
         {
             ReloadCurrentScene();
         }
-        var speed = baseSpeed * speedModifier;
+        
         if (manualControl) {
             // Get input for horizontal movement (A = -1, D = 1, no input = 0)
             float moveInput = Input.GetAxisRaw("Horizontal");
@@ -171,15 +237,102 @@ public class Player : MonoBehaviour
             }
         }
 
+        var speed = baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed;
+        if (LevelManager.Instance.gameRunSpeed > 0) {
+            yVelocity = rb.velocity.y;
+        }
+        
         // Apply velocity to the Rigidbody2D based on the input and speed
-        rb.velocity = new Vector2(moveRight ? speed : -speed, rb.velocity.y);
+        rb.velocity = new Vector2(moveRight ? speed : -speed, LevelManager.Instance.gameRunSpeed > 0 ? yVelocity : 0);
+    }
+
+    private void MoveTowardsGoalSpeed()
+    {
+        if (IsGrounded()) {
+            speedModifier = Mathf.Lerp(speedModifier , goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
+        }
+        
+
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // moveRight = !moveRight;
+        Debug.Log("collided");
+        oldX = transform.position.x;
         if (other.CompareTag("DeathLayer")) {
+            OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
+        } else if ((other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger))){
+            testing = true;
+            
         }
     }
+   
+    private void TimeKeeper(){
+        if (!testing)
+        {
+            conditionTimer = 0f;
+        }
+        else {
+            newX = transform.position.x;
+         
+
+            if (Mathf.Abs(newX - oldX) < 2f)
+            {
+                //Debug.Log("oldx: " + oldX + " newx: " + newX);
+
+                conditionTimer += Time.deltaTime;
+                //Debug.Log("CurrentTime : " + conditionTimer);
+                if (conditionTimer >= .3f)
+                {
+                    Debug.Log(conditionTimer + " fliped at timer value");
+                    FlipDirection();
+                    conditionTimer = 0f;
+                    testing = false;
+                }
+            }
+            else
+            {
+                testing = false;
+            }
+        }
+
+    }
+
+    private void FlipDirection()
+    {
+        // 
+        //Debug.Log("flipping");
+        moveRight = !moveRight;
+        transform.localScale = new Vector2(transform.localScale.x * -1, 1);
+    }
+
+    private void OnCollisionEnter2D(Collision2D other) {
+        if (other.gameObject.CompareTag("BaseLayer")) 
+        {
+            touchingMap = true;
+            if (animator.GetCurrentAnimatorStateInfo(0).IsName("Jumping"))
+            {
+                animator.Play("Landing");
+            }
+        } else if (other.gameObject.CompareTag("Word"))
+        {
+            touchingWord = true;
+            touchingWordObject = other.gameObject;
+            currentCategory = other.gameObject.GetComponent<Word>().category;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D other) {
+        if (other.gameObject.CompareTag("BaseLayer")) 
+        {
+            touchingMap = false;
+        } else if (other.gameObject.CompareTag("Word"))
+        {
+            if (touchingWordObject == other.gameObject){
+                touchingWord = false;
+            }
+        }
+    }
+
 }
