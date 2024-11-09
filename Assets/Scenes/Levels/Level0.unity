@@ -593,6 +593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Level Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 6705208451518789653, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}
+      propertyPath: sceneCamera
+      value: 
+      objectReference: {fileID: 1818177498}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
