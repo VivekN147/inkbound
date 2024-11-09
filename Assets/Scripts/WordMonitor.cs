@@ -185,11 +185,11 @@ public class WordMonitor : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftShift)) {
             if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTiles(-1, true);
+            TabTiles(-1, 0, false, true);
             }
         }
         else if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTiles(1);
+            TabTiles(1, 0, false);
         }
     }
 
@@ -222,7 +222,6 @@ public class WordMonitor : MonoBehaviour
         tileCenter = tilemap.GetCellCenterWorld(currentTilePos);
 
         wordStarted = true;
-        Debug.Log("reached movetypingcursor");
         MoveTypingCursor();
     }
 
@@ -275,13 +274,25 @@ public class WordMonitor : MonoBehaviour
         }
     }
 
-    void TabTiles(int xAdjust, bool shift=false)
+    void TabTiles(int xAdjust, int yAdjust, bool nextRow, bool shift=false)
     {
         bool foundLocked = false;
         bool foundSecondLocked = false;
         bool foundFree = false;
+        bool atEnd = false;
         int prevHalfway = -1;
-        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, 0, 0);
+        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, yAdjust, 0);
+
+        if (nextRow && !shift) {
+            //Debug.Log(tilemap.cellBounds.xMin);
+            nextTilePos = new Vector3Int(tilemap.cellBounds.xMin, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
+            //Debug.Log(tilemap.HasTile(nextTilePos));
+        } else if (nextRow && shift) {
+            //Debug.Log(tilemap.cellBounds.xMin);
+            nextTilePos = new Vector3Int(tilemap.cellBounds.xMax - 1, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
+            //Debug.Log(tilemap.HasTile(nextTilePos));
+        }
+
         /*if (halfway == 0)
         {
             prevHalfway = halfway;
@@ -290,8 +301,13 @@ public class WordMonitor : MonoBehaviour
         }
         if (halfway == 1 || (halfway == 2 && prevHalfway != 0))
         {*/
-            while (tilemap.HasTile(nextTilePos))
+            if (tilemap.cellBounds.yMin > nextTilePos.y || tilemap.cellBounds.yMax < nextTilePos.y) {
+                //Debug.Log("at end");
+                atEnd = true;
+            }
+            while (tilemap.HasTile(nextTilePos) && !atEnd)
             {
+                //Debug.Log("going through tiles in row: " + nextTilePos.y);
                 var nextTile = tilemap.GetTile(nextTilePos) as Tile;
                 if (IsTileTypable(nextTile) && foundLocked && !shift)
                 {
@@ -340,6 +356,15 @@ public class WordMonitor : MonoBehaviour
                 {
                     nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
                 }
+            }
+            if (!tilemap.HasTile(nextTilePos) && !atEnd) {
+                //Debug.Log("going to next row: " + (nextTilePos.y - 1));
+                if (!shift) {
+                    TabTiles(xAdjust, yAdjust - 1, true, shift);
+                } else {
+                    TabTiles(xAdjust, yAdjust + 1, true, shift);
+                }
+                
             }
         //}
     }
