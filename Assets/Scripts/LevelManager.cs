@@ -1,4 +1,5 @@
 using System;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,9 +10,13 @@ public class LevelManager : MonoBehaviour
     public GameObject pauseScreen;
     public GameObject pauseUI;
 
+    public Transform sceneCamera;
+
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
+    [SerializeField] private float camTransitionSpeed = 0.65f;
     
+    public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
 
@@ -55,18 +60,53 @@ public class LevelManager : MonoBehaviour
         Instance.DetectRestart();
     }
 
+    private void TogglePause()
+    {
+        Instance.levelPaused = !Instance.levelPaused;
+        if (!Instance.levelPaused)
+        {
+            Time.timeScale = 1.0f;
+        }
+        else
+        {
+            // Sets time scale to 0 ==> pauses the game
+            Time.timeScale = 0;
+        }
+        Instance.pauseScreen.SetActive(Instance.levelPaused);
+    }
+
     private void DetectRestart()
     {
         if(Instance.levelPaused && Input.GetKeyDown(KeyCode.Return))
         {
             Instance.RestartLevel();
+            TogglePause();
         }
+    }
+
+    private void CameraTween(float camTargetX)
+    {
+        Instance.gameRunSpeed = 0;
+        Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+            .OnComplete(() => { Instance.gameRunSpeed = 1; });
+    }
+    
+    /// <summary>
+    /// newCamPosition : Vector3
+    ///     Represents the new camera position for the camera within the level
+    /// </summary>
+    /// <param name="newCamPosition"></param>
+    public void CameraTransition(Vector3 newCamPosition)
+    {
+        // Translates the camera with Tween
+        CameraTween(newCamPosition.x);
     }
 
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
         Player.Instance.Respawn();
+        ResetCamera();
         OnLevelRestart?.Invoke(Instance);
 
         if (Instance.levelPaused) {
@@ -84,6 +124,10 @@ public class LevelManager : MonoBehaviour
         SceneManager.LoadScene(Instance.sceneIndex+1);
     }
 
+    public void ResetCamera()
+    {
+        CameraTween(0);
+    }
 
     // Pause menu buttons
     public void ResumeGame()

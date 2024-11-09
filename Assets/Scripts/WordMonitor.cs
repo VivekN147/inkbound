@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using PrimeTween;
 
 public class WordMonitor : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class WordMonitor : MonoBehaviour
     public string wordPrefabAddress; 
     public string typableSpriteName = "tileset_0";
     public string untypableSpriteName = "tileset_1";
+    public Vector3Int initialCursorPos;
     private Vector3 tileSizeOffset = new Vector3(-4, 4, 0);
 
     private GameObject typingCursor;
@@ -55,17 +57,22 @@ public class WordMonitor : MonoBehaviour
         typableTile = FindTileBySpriteName(typableSpriteName);
         FindTypableTiles();
         untypableTile = FindTileBySpriteName(untypableSpriteName);
+        currentTilePos = initialCursorPos;
+        Debug.Log(currentTilePos);
+        SelectTile();
     }
     
     void OnEnable(){
         LevelManager.OnLevelRestart += ResetAllTiles;
         Player.OnPlayerDead += ResetCursor;
+        Word.OnSolidify += OnCurrentWordSolidified;
     }
 
     void OnDisable()
     {
         LevelManager.OnLevelRestart -= ResetAllTiles;
         Player.OnPlayerDead -= ResetCursor;
+        Word.OnSolidify -= OnCurrentWordSolidified;
     }
 
     void FindTypableTiles()
@@ -178,11 +185,11 @@ public class WordMonitor : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftShift)) {
             if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTiles(-1, true);
+            TabTiles(-1, 0, false, true);
             }
         }
         else if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTiles(1);
+            TabTiles(1, 0, false);
         }
     }
 
@@ -194,6 +201,7 @@ public class WordMonitor : MonoBehaviour
         {
             // Start the destruction timer to remove the previous word after 0.5 seconds
             currentWord.DestroyAfterDelay();
+            MakeTilesTypable();
             currentWord = null;
         }
         filledTiles.Clear();
@@ -214,7 +222,6 @@ public class WordMonitor : MonoBehaviour
         tileCenter = tilemap.GetCellCenterWorld(currentTilePos);
 
         wordStarted = true;
-
         MoveTypingCursor();
     }
 
@@ -267,13 +274,25 @@ public class WordMonitor : MonoBehaviour
         }
     }
 
-    void TabTiles(int xAdjust, bool shift=false)
+    void TabTiles(int xAdjust, int yAdjust, bool nextRow, bool shift=false)
     {
         bool foundLocked = false;
         bool foundSecondLocked = false;
         bool foundFree = false;
+        bool atEnd = false;
         int prevHalfway = -1;
-        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, 0, 0);
+        var nextTilePos = currentTilePos + new Vector3Int(xAdjust, yAdjust, 0);
+
+        if (nextRow && !shift) {
+            //Debug.Log(tilemap.cellBounds.xMin);
+            nextTilePos = new Vector3Int(tilemap.cellBounds.xMin, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
+            //Debug.Log(tilemap.HasTile(nextTilePos));
+        } else if (nextRow && shift) {
+            //Debug.Log(tilemap.cellBounds.xMin);
+            nextTilePos = new Vector3Int(tilemap.cellBounds.xMax - 1, currentTilePos.y, 0) + new Vector3Int(xAdjust, yAdjust, 0);
+            //Debug.Log(tilemap.HasTile(nextTilePos));
+        }
+
         /*if (halfway == 0)
         {
             prevHalfway = halfway;
@@ -282,8 +301,13 @@ public class WordMonitor : MonoBehaviour
         }
         if (halfway == 1 || (halfway == 2 && prevHalfway != 0))
         {*/
-            while (tilemap.HasTile(nextTilePos))
+            if (tilemap.cellBounds.yMin > nextTilePos.y || tilemap.cellBounds.yMax < nextTilePos.y) {
+                //Debug.Log("at end");
+                atEnd = true;
+            }
+            while (tilemap.HasTile(nextTilePos) && !atEnd)
             {
+                //Debug.Log("going through tiles in row: " + nextTilePos.y);
                 var nextTile = tilemap.GetTile(nextTilePos) as Tile;
                 if (IsTileTypable(nextTile) && foundLocked && !shift)
                 {
@@ -333,6 +357,15 @@ public class WordMonitor : MonoBehaviour
                     nextTilePos = nextTilePos + new Vector3Int(xAdjust, 0, 0);
                 }
             }
+            if (!tilemap.HasTile(nextTilePos) && !atEnd) {
+                //Debug.Log("going to next row: " + (nextTilePos.y - 1));
+                if (!shift) {
+                    TabTiles(xAdjust, yAdjust - 1, true, shift);
+                } else {
+                    TabTiles(xAdjust, yAdjust + 1, true, shift);
+                }
+                
+            }
         //}
     }
 
@@ -355,7 +388,7 @@ public class WordMonitor : MonoBehaviour
         }
         if (counter > 1)
         {
-            counter = counter / 2;
+            counter /= 2;
             Debug.Log(counter);
             Debug.Log(currentTilePos);
             currentTilePos += new Vector3Int(counter * xAdjust, 0, 0);
@@ -394,6 +427,16 @@ public class WordMonitor : MonoBehaviour
         }
         filledTiles.Clear();
     }
+
+    void MakeTilesTypable()
+    {
+        foreach (var tilePos in filledTiles)
+        {   
+            tilemap.SetTile(tilePos, typableTile);
+        }
+        filledTiles.Clear();
+    }
+
     bool IsCurrentTileTypable() 
     {
         return currentTileTypable && IsTileTypable(currentTile); 
@@ -402,11 +445,23 @@ public class WordMonitor : MonoBehaviour
     void MoveTypingCursor()
     {
         typingCursor.transform.position = tilemap.GetCellCenterWorld(currentTilePos);
+        //Debug.Log(currentTilePos);
     }
 
     void ResetCursor(Player player)
     {
-        MoveCurrentTile(-1 * filledTiles.Count);
+        //MoveCurrentTile(-1 * filledTiles.Count);
+        currentTilePos = initialCursorPos;
+        Tween.Delay(duration: 0.1f, () => SelectTile());
+    }
+
+    void OnCurrentWordSolidified()
+    {
+        currentWord = null;
+        filledTiles.Add(currentTilePos);
+        MakeTilesUntypable();
+        MoveCurrentTile(1);
+        SelectTile();
     }
 
     void ListenForInput()
@@ -417,16 +472,8 @@ public class WordMonitor : MonoBehaviour
             {
                 // Is currentWord nonnull and not dissolving? if so, solidify
                 if (currentWord != null ? !currentWord.dissolving : false) {
-                    bool solidified = currentWord.Solidify(); // Finalize the word input
-                    currentWord = null;
-                    
-                    if (solidified) {
-                        filledTiles.Add(currentTilePos);
-                        MakeTilesUntypable();
-                        MoveCurrentTile(1);
-                        SelectTile();
-                    }
-                    else {
+                    bool solidified = currentWord.Solidify(); // Finalize the word
+                    if (!solidified) {
                         wordStarted = false;
                         if (!currentTileTypable)
                         {
