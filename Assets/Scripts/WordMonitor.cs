@@ -192,8 +192,8 @@ public class WordMonitor : MonoBehaviour
             TabTiles(1, 0, false);
         }
 
-        typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
-        angleTimer = (angleTimer + Time.deltaTime) % 1;
+        // typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
+        // angleTimer = (angleTimer + Time.deltaTime) % 1;
     }
 
 
