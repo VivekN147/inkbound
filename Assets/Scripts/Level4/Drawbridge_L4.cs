@@ -42,5 +42,9 @@ public class Drawbridge_L4 : MonoBehaviour
         {
             rb.velocity = new Vector2(0, 10);
         }
+        else
+        {
+            rb.velocity = Vector2.zero;
+        }
     }
 }
