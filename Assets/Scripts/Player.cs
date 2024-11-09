@@ -28,7 +28,6 @@ public class Player : MonoBehaviour
     private float speedModifier = 1.0f;
     private float goalModifier = 1.0f;
     private float yVelocity;
-    [SerializeField]private bool moveRight = true;
     private bool testing = false;
 
   
