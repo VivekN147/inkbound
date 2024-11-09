@@ -31,7 +31,7 @@ public class Player : MonoBehaviour
     [SerializeField]private bool moveRight = true;
     private bool testing = false;
 
-
+  
 
     private Vector2 startPosition;
     private float conditionTimer = 0f;
@@ -39,7 +39,6 @@ public class Player : MonoBehaviour
     private float newX;
     [SerializeField] private float xPos;
 
-    private bool moveRight = true;
     private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
@@ -197,6 +196,7 @@ public class Player : MonoBehaviour
             speed_tween.Stop();
         }
         speedModifier = 0.0f;
+        rb.velocity = Vector2.zero;
         goalModifier = spawnSpeed;
         moveRight = true;
         transform.localScale = Vector2.one;
