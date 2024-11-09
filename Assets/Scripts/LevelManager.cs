@@ -73,9 +73,12 @@ public class LevelManager : MonoBehaviour
 
     private void CameraTween(float camTargetX)
     {
-        Instance.gameRunSpeed = 0;
-        Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
-            .OnComplete(() => { Instance.gameRunSpeed = 1; });
+        if (Math.Abs(sceneCamera.transform.position.x - camTargetX) > 0.5f)
+        {
+            Instance.gameRunSpeed = 0;
+            Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+                .OnComplete(() => { Instance.gameRunSpeed = 1; });
+        }
     }
     
     /// <summary>
