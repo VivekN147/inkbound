@@ -71,12 +71,12 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void CameraTween(float camTargetX)
+    private void CameraTween(float camTargetX, float camTargetY)
     {
-        if (Math.Abs(sceneCamera.transform.position.x - camTargetX) > 0.5f)
+        if (Math.Abs(sceneCamera.transform.position.x - camTargetX) + Math.Abs(sceneCamera.transform.position.y - camTargetY) > 0.5f)
         {
             Instance.gameRunSpeed = 0;
-            Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+            Tween.Position(sceneCamera, new Vector3(camTargetX, camTargetY, -10), duration: camTransitionSpeed, ease: Ease.Linear)
                 .OnComplete(() => { Instance.gameRunSpeed = 1; });
         }
     }
@@ -86,10 +86,10 @@ public class LevelManager : MonoBehaviour
     ///     Represents the new camera position for the camera within the level
     /// </summary>
     /// <param name="newCamPosition"></param>
-    public void CameraTransition(Vector3 newCamPosition)
+    public void CameraTransition(Vector2 newCamPosition)
     {
         // Translates the camera with Tween
-        CameraTween(newCamPosition.x);
+        CameraTween(newCamPosition.x, newCamPosition.y);
     }
 
     public void RestartLevel()
@@ -109,7 +109,7 @@ public class LevelManager : MonoBehaviour
 
     public void ResetCamera()
     {
-        CameraTween(0);
+        CameraTween(0, 0);
     }
 
 }
