@@ -17,6 +17,7 @@ public class EndLevel : MonoBehaviour
     public Transform pageEndPosition;
 
 
+    /*
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player")
@@ -40,4 +41,5 @@ public class EndLevel : MonoBehaviour
     {
         Tween.PositionX(pageTransform, pageEndPosition.position.x, duration: pageTransitionSpeed, ease: Ease.Linear);
     }
+    */
 }

@@ -14,7 +14,8 @@ public class LevelManager : MonoBehaviour
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
     [SerializeField] private float camTransitionSpeed = 0.75f;
-    
+    [SerializeField] public Transform camStartPos;
+
     public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
@@ -71,10 +72,13 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void CameraTween(float camTargetX)
+    private void CameraTween(float camTargetX, float camTargetY)
     {
-        Instance.gameRunSpeed = 0;
+        Instance.gameRunSpeed = 0.5f;
         Tween.PositionX(sceneCamera, camTargetX, duration: camTransitionSpeed, ease: Ease.Linear)
+            .OnComplete(() => { Instance.gameRunSpeed = 1; });
+
+        Tween.PositionY(sceneCamera, camTargetY, duration: camTransitionSpeed, ease: Ease.Linear)
             .OnComplete(() => { Instance.gameRunSpeed = 1; });
     }
     
@@ -86,14 +90,7 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector3 newCamPosition)
     {
         // Translates the camera with Tween
-<<<<<<< HEAD
-        if(newCamPosition.x != sceneCamera.position.x)
-        {
-            Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
-        }
-=======
-        CameraTween(newCamPosition.x);
->>>>>>> main
+        CameraTween(newCamPosition.x, newCamPosition.y);
     }
 
     public void RestartLevel()
@@ -102,6 +99,7 @@ public class LevelManager : MonoBehaviour
         Player.Instance.Respawn();
         ResetCamera();
         OnLevelRestart?.Invoke(Instance);
+        Debug.Log("RESETTING LEVEL");
     }
 
     public AsyncOperation ToggleNextLevel()
@@ -113,7 +111,14 @@ public class LevelManager : MonoBehaviour
 
     public void ResetCamera()
     {
-        CameraTween(0);
+        if(camStartPos != null)
+        {
+            CameraTween(camStartPos.position.x, camStartPos.position.y);
+        }
+        else
+        {
+            CameraTween(0, 0);
+        }
     }
 
 }

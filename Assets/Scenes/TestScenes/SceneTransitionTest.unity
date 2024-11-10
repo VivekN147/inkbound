@@ -187,10 +187,7 @@ MonoBehaviour:
   wordPrefabAddress: Assets/Prefabs/Word.prefab
   typableSpriteName: tileset_0
   untypableSpriteName: tileset_1
-<<<<<<< HEAD
-=======
   initialCursorPos: {x: 0, y: 0, z: 0}
->>>>>>> main
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
@@ -426,13 +423,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-<<<<<<< HEAD
-  pageTransitionSpeed: 0
-  pageCornerAnimator: {fileID: 0}
-  pageTransform: {fileID: 0}
-  pageEndPosition: {fileID: 0}
-=======
->>>>>>> main
 --- !u!1 &637691606
 GameObject:
   m_ObjectHideFlags: 0
@@ -740,17 +730,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseScreen: {fileID: 1470921037}
   sceneCamera: {fileID: 1818177498}
-<<<<<<< HEAD
-  cameraSartPosition: {fileID: 1599828455}
-  levelPaused: 0
-  camTransitionSpeed: 0.65
-  allWalls:
-  - {fileID: 7380675864132219365}
-=======
   levelPaused: 0
   camTransitionSpeed: 0.65
   gameRunSpeed: 1
->>>>>>> main
 --- !u!1 &1466749453
 GameObject:
   m_ObjectHideFlags: 0
@@ -1400,13 +1382,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-<<<<<<< HEAD
-  pageTransitionSpeed: 0
-  pageCornerAnimator: {fileID: 0}
-  pageTransform: {fileID: 0}
-  pageEndPosition: {fileID: 0}
-=======
->>>>>>> main
 --- !u!1 &1975436011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1580,18 +1555,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseSpeed: 25
   jumpVelocity: 60
-<<<<<<< HEAD
-  manualControl: 1
-  canReloadScene: 1
-  reloadSceneButton: 96
-=======
   accelStrength: 5
   manualControl: 1
   canReloadScene: 1
   reloadSceneButton: 96
   animator: {fileID: 0}
   spawnSpeed: 1
->>>>>>> main
 --- !u!1 &1984195198
 GameObject:
   m_ObjectHideFlags: 0
@@ -1637,13 +1606,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-<<<<<<< HEAD
-  pageTransitionSpeed: 1
-  pageCornerAnimator: {fileID: 0}
-  pageTransform: {fileID: 0}
-  pageEndPosition: {fileID: 0}
-=======
->>>>>>> main
 --- !u!61 &1984195201
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11665,8 +11627,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-<<<<<<< HEAD
-=======
     - target: {fileID: 3147376459079022654, guid: 5f5fdcf429df23d40ad129cbae453770, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -11675,7 +11635,6 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> main
     - target: {fileID: 7059569143740346682, guid: 5f5fdcf429df23d40ad129cbae453770, type: 3}
       propertyPath: m_Name
       value: Word
@@ -11760,13 +11719,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-<<<<<<< HEAD
-=======
     - target: {fileID: 9214599973691490296, guid: 5f5fdcf429df23d40ad129cbae453770, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> main
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
