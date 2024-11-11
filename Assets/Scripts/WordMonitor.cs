@@ -33,7 +33,7 @@ public class WordMonitor : MonoBehaviour
     private bool wordStarted = false;
     delegate bool CompareDelegate(int x, int y);
     private bool canMove = true;
-    private float countdown = 0.1f;
+    private float countdown = 0.075f;
     private void Awake()
     {
         // Find the BaseLayer Tilemap
@@ -189,7 +189,7 @@ public class WordMonitor : MonoBehaviour
         if (countdown <= 0)
         {
             canMove = true;
-            countdown = 0.1f;
+            countdown = 0.075f;
         }
         else
         {

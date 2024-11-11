@@ -154,7 +154,13 @@ MonoBehaviour:
   wordPrefabAddress: Assets/Prefabs/Word.prefab
   typableSpriteName: tileset_0
   untypableSpriteName: tileset_1
-  initialCursorPos: {x: 0, y: 0, z: 0}
+  initialCursorPos: {x: -15, y: -9, z: 0}
+  firstTiles:
+  - {x: -15, y: -9, z: 0}
+  - {x: -10, y: -5, z: 0}
+  - {x: -3, y: -5, z: 0}
+  - {x: 6, y: -4, z: 0}
+  - {x: 10, y: -9, z: 0}
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
