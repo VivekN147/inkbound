@@ -22,7 +22,7 @@ public class WordBankLoader : MonoBehaviour
     }
 
     public TextAsset wordBankJsonFile; // Drag the JSON file here in the Inspector
-    public TextAsset dictionaryJsonFile; // Drag the JSON file here in the Inspector
+    //public TextAsset dictionaryJsonFile; // Drag the JSON file here in the Inspector
     private Dictionary<Word.WordCategory, List<string>> wordBanks = new Dictionary<Word.WordCategory, List<string>>();
 
     private void Awake()
@@ -57,16 +57,16 @@ public class WordBankLoader : MonoBehaviour
             Debug.LogError("Word bank JSON file not assigned.");
         }
 
-        if (dictionaryJsonFile != null)
+        /*if (dictionaryJsonFile != null)
         {
             var dictionary = JsonUtility.FromJson<Dictionary>(dictionaryJsonFile.text);
 
-            //wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
+            wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
         }
         else
         {
             Debug.LogError("Dictionary JSON file not assigned.");
-        }
+        }*/
     }
 
     public List<string> GetWordBank(Word.WordCategory category)
