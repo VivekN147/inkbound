@@ -61,7 +61,7 @@ public class WordBankLoader : MonoBehaviour
         {
             var dictionary = JsonUtility.FromJson<Dictionary>(dictionaryJsonFile.text);
 
-            wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
+            //wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
         }
         else
         {

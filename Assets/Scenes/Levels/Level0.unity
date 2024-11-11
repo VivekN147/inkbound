@@ -236,6 +236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wordBankJsonFile: {fileID: 4900000, guid: ee1283d5ef0203c4084700e8bc14bfe5, type: 3}
+  dictionaryJsonFile: {fileID: 4900000, guid: 476c98851b993481f86581f61faa422a, type: 3}
 --- !u!4 &1144150382
 Transform:
   m_ObjectHideFlags: 0
