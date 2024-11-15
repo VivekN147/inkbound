@@ -86,14 +86,10 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector3 newCamPosition)
     {
         // Translates the camera with Tween
-<<<<<<< HEAD
         if(newCamPosition.x != sceneCamera.position.x)
         {
             Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
         }
-=======
-        CameraTween(newCamPosition.x);
->>>>>>> main
     }
 
     public void RestartLevel()
