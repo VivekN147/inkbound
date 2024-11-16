@@ -73,7 +73,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 7994763045122826220, guid: 73145990ddc6f4d4b96b347098be7f5d, type: 2}
+  - {fileID: 8121687428277541536, guid: 2841e0f83ae08443d90c8ce1107558fc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,8 +117,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SKIBBADEEE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 73145990ddc6f4d4b96b347098be7f5d, type: 2}
-  m_sharedMaterial: {fileID: 7994763045122826220, guid: 73145990ddc6f4d4b96b347098be7f5d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2841e0f83ae08443d90c8ce1107558fc, type: 2}
+  m_sharedMaterial: {fileID: 8121687428277541536, guid: 2841e0f83ae08443d90c8ce1107558fc, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
