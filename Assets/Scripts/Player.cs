@@ -16,6 +16,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
+    private bool moveRight;
 
     private bool touchingMap = false;
     private Word.WordCategory currentCategory = Word.WordCategory.Normal;
@@ -30,7 +31,7 @@ public class Player : MonoBehaviour
     private float yVelocity;
     private bool testing = false;
 
-
+  
 
     private Vector2 startPosition;
     private float conditionTimer = 0f;
@@ -38,7 +39,6 @@ public class Player : MonoBehaviour
     private float newX;
     [SerializeField] private float xPos;
 
-    private bool moveRight = true;
     private float yBoost = 0.0f;
     private Rigidbody2D rb;
     private Sequence speed_tween;
@@ -196,6 +196,7 @@ public class Player : MonoBehaviour
             speed_tween.Stop();
         }
         speedModifier = 0.0f;
+        rb.velocity = Vector2.zero;
         goalModifier = spawnSpeed;
         moveRight = true;
         transform.localScale = Vector2.one;
