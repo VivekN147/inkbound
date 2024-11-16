@@ -560,6 +560,26 @@ PrefabInstance:
       propertyPath: initialCursorPos.y
       value: -5
       objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: firstTiles.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: firstTiles.Array.data[0].x
+      value: -14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: firstTiles.Array.data[0].y
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: firstTiles.Array.data[1].x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: firstTiles.Array.data[1].y
+      value: -5
+      objectReference: {fileID: 0}
     - target: {fileID: 7902861932809206651, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -32,6 +32,8 @@ public class WordMonitor : MonoBehaviour
     private Vector3Int wordStartTilePos;
     private bool wordStarted = false;
     delegate bool CompareDelegate(int x, int y);
+    private bool canMove = true;
+    private float countdown = 0.075f;
     private void Awake()
     {
         // Find the BaseLayer Tilemap
@@ -166,18 +168,33 @@ public class WordMonitor : MonoBehaviour
         {
             SelectTile(true);
         }
-        if (Input.GetKey(KeyCode.LeftArrow)) {
-            MoveCurrentTile(-1, 0, true);
-            SelectTile();
-        } else if (Input.GetKey(KeyCode.RightArrow)) {
-            MoveCurrentTile(1, 0, true);
-            SelectTile();
-        } else if (Input.GetKey(KeyCode.UpArrow)) {
-            MoveCurrentTile(0, 1, true);
-            SelectTile();
-        } else if (Input.GetKey(KeyCode.DownArrow)) {
-            MoveCurrentTile(0, -1, true);
-            SelectTile();
+
+        if (canMove)
+        {
+            if (Input.GetKey(KeyCode.LeftArrow)) {
+                MoveCurrentTile(-1, 0, true);
+                SelectTile();
+            } else if (Input.GetKey(KeyCode.RightArrow)) {
+                MoveCurrentTile(1, 0, true);
+                SelectTile();
+            } else if (Input.GetKey(KeyCode.UpArrow)) {
+                MoveCurrentTile(0, 1, true);
+                SelectTile();
+            } else if (Input.GetKey(KeyCode.DownArrow)) {
+                MoveCurrentTile(0, -1, true);
+                SelectTile();
+            }
+        }
+        
+        if (countdown <= 0)
+        {
+            canMove = true;
+            countdown = 0.075f;
+        }
+        else
+        {
+            canMove = false;
+            countdown -= Time.deltaTime;
         }
 
         // Check if a word object is active and listen for input
@@ -194,6 +211,9 @@ public class WordMonitor : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Tab)) {
             TabTilesAlternate(1, Less, Greater, false, false);
         }
+
+        // typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
+        // angleTimer = (angleTimer + Time.deltaTime) % 1;
     }
 
 
