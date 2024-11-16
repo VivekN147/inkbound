@@ -305,6 +305,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: paneSeparator2
+      value: -100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: initialCursorPos.x
       value: -13
       objectReference: {fileID: 0}
