@@ -32,6 +32,7 @@ public class ChandelierFall : MonoBehaviour
             Debug.Log("STOPPED");
             this.transform.position = startPos.position;
         }
+        triggeredChandelier = false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
