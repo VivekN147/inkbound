@@ -91,5 +91,22 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
+<<<<<<< HEAD:Assets/Prefabs/SuccessTrigger.prefab
+  m_Size: {x: 1, y: 180}
+  m_EdgeRadius: 0
+--- !u!114 &9131757835126006398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3591925692734683643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+=======
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+>>>>>>> main:Assets/Prefabs/KnightSpawner (L4).prefab
