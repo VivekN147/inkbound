@@ -43,11 +43,11 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Art
-    uniqueID: 1987746525
-    locked: 0
   - name: Background
     uniqueID: 1988140489
+    locked: 0
+  - name: Art
+    uniqueID: 1987746525
     locked: 0
   - name: Default
     uniqueID: 0

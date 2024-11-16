@@ -195,6 +195,7 @@ public class Player : MonoBehaviour
             }
         }
 
+        baseSpeed = LevelManager.Instance.IsLevelCompleted() ? 0 : baseSpeed;
         var speed = baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed;
         if (LevelManager.Instance.gameRunSpeed > 0) {
             yVelocity = rb.velocity.y;
@@ -207,7 +208,7 @@ public class Player : MonoBehaviour
     private void MoveTowardsGoalSpeed()
     {
         if (IsGrounded()) {
-            speedModifier = Mathf.Lerp(speedModifier , goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
+            speedModifier = Mathf.Lerp(speedModifier, goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
         }
 
     }

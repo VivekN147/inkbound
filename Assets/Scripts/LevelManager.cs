@@ -13,6 +13,7 @@ public class LevelManager : MonoBehaviour
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
+    [SerializeField] private bool levelCompleted;
     [SerializeField] private float camTransitionSpeed = 0.75f;
     
     public float gameRunSpeed = 1;
@@ -104,12 +105,18 @@ public class LevelManager : MonoBehaviour
     {
         // Detect if this is the last level
         // TODO: Handle scene transition first
+        levelCompleted = true;
         return SceneManager.LoadSceneAsync(Instance.sceneIndex+1);
     }
 
     public void ResetCamera()
     {
         CameraTween(0);
+    }
+
+    public bool IsLevelCompleted()
+    {
+        return this.levelCompleted;
     }
 
 }
