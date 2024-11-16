@@ -292,7 +292,7 @@ public class Player : MonoBehaviour
             newX = transform.position.x;
 
 
-            if (Mathf.Abs(newX - oldX) < 2f)
+            if (Mathf.Abs(newX - oldX) < 0.6f)
             {
                 //Debug.Log("oldx: " + oldX + " newx: " + newX);
 
