@@ -16,6 +16,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     private bool moveRight = true;
 
     public bool isMoving;
