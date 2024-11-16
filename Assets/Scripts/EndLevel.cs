@@ -14,6 +14,7 @@ public class EndLevel : MonoBehaviour
     public Animator pageCornerAnimator;
     private AsyncOperation loadSceneStatus;
 
+    /*
     public static EndLevel Instance { get; private set; }
 
     private void Awake()
@@ -28,7 +29,15 @@ public class EndLevel : MonoBehaviour
             Destroy(gameObject); // Destroy duplicates
         }
     }
+    */
 
+    /*
+    private void Update()
+    {
+        if(loadSceneStatus != null)
+            Debug.Log(loadSceneStatus.progress);
+    }
+    */
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -48,6 +57,7 @@ public class EndLevel : MonoBehaviour
 
     public void ToggleNextLevel()
     {
+        Debug.Log(loadSceneStatus.isDone);
         loadSceneStatus.allowSceneActivation = true;
     }
 }
