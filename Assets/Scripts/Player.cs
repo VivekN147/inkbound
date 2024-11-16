@@ -16,6 +16,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool canReloadScene = true;
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     private bool moveRight;
 
     public bool isMoving;
@@ -78,6 +79,7 @@ public class Player : MonoBehaviour
     {
         // Get the Rigidbody2D component attached to the player object
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         startPosition = transform.position;
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
     }
@@ -201,6 +203,9 @@ public class Player : MonoBehaviour
         goalModifier = spawnSpeed;
         moveRight = true;
         transform.localScale = Vector2.one;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        animator.Play("Walking");
+        SetAlpha(1.0f);
     }
 
     bool IsGrounded()
@@ -260,17 +265,42 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("collided");
         oldX = transform.position.x;
         if (other.CompareTag("DeathLayer")) {
-            OnPlayerDead?.Invoke(this);
-            LevelManager.Instance.RestartLevel();
+            Die();
         } else if ((other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger))){
             testing = true;
             
         }
     }
    
+    private void SetAlpha(float alpha) {
+        // Get the current color of the sprite
+        Color color = spriteRenderer.color;
+
+        // Set the alpha to 0.5 (50% opacity)
+        color.a = alpha;
+
+        // Apply the new color back to the sprite
+        spriteRenderer.color = color;
+    }
+
+    private void Die() {
+        // Play death anim and freeze player
+        animator.Play("Death");
+        rb.constraints = RigidbodyConstraints2D.FreezePosition;
+
+        Tween.Custom(1.0f, 0.0f, duration: 0.5f, onValueChange: newVal => {
+            SetAlpha(newVal);
+            },
+            startDelay: 0.5f
+        );
+        Tween.Delay(1.0f).OnComplete(() => 
+        {
+            OnPlayerDead?.Invoke(this);
+            LevelManager.Instance.RestartLevel();
+        });
+    }
     private void TimeKeeper(){
         if (!testing)
         {
