@@ -60,9 +60,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: AcPlus_IBM_BIOS
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: 1737221801
   material: {fileID: 8121687428277541536}
-  materialHashCode: 0
+  materialHashCode: -326746903
   m_Version: 1.1.0
   m_SourceFontFileGUID: 5258f0da9da83b44a9f53720215f59c2
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 5258f0da9da83b44a9f53720215f59c2, type: 3}
@@ -75,7 +75,7 @@ MonoBehaviour:
     m_PointSize: 63
     m_Scale: 1
     m_UnitsPerEM: 800
-    m_LineHeight: 63
+    m_LineHeight: 90
     m_AscentLine: 55.125
     m_CapLine: 56
     m_MeanLine: 40

@@ -160,4 +160,8 @@ public class LevelManager : MonoBehaviour
         Instance.levelPaused = true;
     }
 
+    public int GetSceneIndex(){
+        return sceneIndex;
+    }
+
 }
