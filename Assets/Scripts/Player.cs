@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Animator animator;
     private bool moveRight;
 
+    public bool isMoving;
     private bool touchingMap = false;
     private Word.WordCategory currentCategory = Word.WordCategory.Normal;
     private bool touchingWord = false;
@@ -239,6 +240,7 @@ public class Player : MonoBehaviour
         }
 
         var speed = baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed;
+        isMoving = speed > 0;
         if (LevelManager.Instance.gameRunSpeed > 0) {
             yVelocity = rb.velocity.y;
         }
