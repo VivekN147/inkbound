@@ -40,7 +40,7 @@ public class Drawbridge_L4 : MonoBehaviour
         }
         if (startRising)
         {
-            rb.velocity = new Vector2(0, 10);
+            rb.velocity = new Vector2(0, 10 * LevelManager.Instance.gameRunSpeed);
         }
         else
         {
