@@ -9,13 +9,11 @@ public class TransitionCamera : MonoBehaviour
 {
 
     [SerializeField] private Transform camPosition;
-    public LevelManager levelManager;
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if(other.CompareTag("Player"))
         {
-            levelManager.CameraTransition(camPosition.position);
+            LevelManager.Instance.CameraTransition(camPosition.position);
         }
     }
 }
