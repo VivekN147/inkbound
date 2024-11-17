@@ -600,7 +600,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 10, y: 190}
   m_EdgeRadius: 0
-<<<<<<< HEAD:Assets/Scenes/TestScenes/EthanScene.unity
 --- !u!1001 &1047463237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -683,8 +682,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
   m_PrefabInstance: {fileID: 1047463237}
   m_PrefabAsset: {fileID: 0}
-=======
->>>>>>> main:Assets/Scenes/EthanScene.unity
 --- !u!1 &1144150380
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,7 +1000,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1470921037}
   m_CullTransparentMesh: 1
-<<<<<<< HEAD:Assets/Scenes/TestScenes/EthanScene.unity
 --- !u!4 &1557450323 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4996857750752004323, guid: 67230792194de544682a26cb5bffab06, type: 3}
@@ -1283,8 +1279,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
-=======
->>>>>>> main:Assets/Scenes/EthanScene.unity
 --- !u!1 &1818177495
 GameObject:
   m_ObjectHideFlags: 0
@@ -11917,7 +11911,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2414954654502431198}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD:Assets/Scenes/TestScenes/EthanScene.unity
 --- !u!1001 &6647293684635612021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11983,8 +11976,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67230792194de544682a26cb5bffab06, type: 3}
-=======
->>>>>>> main:Assets/Scenes/EthanScene.unity
 --- !u!156049354 &6696313300296881237
 Grid:
   m_ObjectHideFlags: 0

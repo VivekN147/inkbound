@@ -8,10 +8,12 @@ TagManager:
   - DeathLayer
   - PassLayer
   - Word
+  - WallTrigger
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
+  - Water
   - Water
   - UI
   - 
@@ -41,6 +43,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 1988140489
+    locked: 0
   - name: Art
     uniqueID: 1987746525
     locked: 0
