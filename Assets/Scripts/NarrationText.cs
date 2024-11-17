@@ -5,7 +5,7 @@ using TMPro;
 
 public class NarrationText : MonoBehaviour
 {
-    public int currentLevel = 1;
+    public int currentLevel = 0;
     public TextMeshProUGUI textComponent;
     
     public string[] startLines = {
@@ -13,21 +13,19 @@ public class NarrationText : MonoBehaviour
         "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER"
     };
     
-    public string[] crossedOutLines = {
+    public string[] smugLines = {
         "BURNT TO A CRISP!!!",
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
     };
 
     public string[] endLines = { "WALKS AWAY UNSCRATCHED.", "" };
     public float textSpeed;
-    
-    private int index;
 
     void Start()
     {
         textComponent.text = string.Empty;
+        currentLevel = 0;
         StartDialogue();
-        Debug.Log("is debug even working");
     }
 
     void OnEnable()
@@ -37,43 +35,78 @@ public class NarrationText : MonoBehaviour
 
     void HandleLevelRestart(LevelManager levelManager)
     {
-        Debug.Log("Textbox restart.");
         ResetText();
+        currentLevel = levelManager.GetSceneIndex() - 1;
         StartDialogue();
-        currentLevel = levelManager.GetSceneIndex();
-        SmugText();
-    }
-
-    void SmugText(){
-        Debug.Log("Smugtext called");
     }
 
 
     void StartDialogue()
     {
-        index = 0;
-        if (index < startLines.Length)
+        if (currentLevel < startLines.Length && currentLevel < smugLines.Length)
         {
-            StartCoroutine(TypeLine());
+            string combinedContent = startLines[currentLevel] + " " + smugLines[currentLevel];
+            StartCoroutine(TypeLine(combinedContent));
         }
         else
         {
-            Debug.LogWarning("Index out of bounds for startLines.");
+            Debug.LogWarning("Index out of bounds for startLines or smugLines.");
         }
     }
 
-    IEnumerator TypeLine()
+    IEnumerator TypeLine(string content)
     {
-        foreach (char c in startLines[index].ToCharArray())
+        textComponent.text = "";
+        foreach (char c in content)
         {
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
         }
+
+        yield return new WaitForSeconds(0.6f);
+        StartCoroutine(AddStrikethroughToSmugLine());
+
+        //remove this call with actual level complete logic. AddEndlineText() should be called 
+        //after completing all the conditions and before enetering nextLevel.
+        yield return new WaitForSeconds(8f);
+        StartCoroutine(AddEndLineText());
+    
     }
 
-        void ResetText()
+    IEnumerator AddStrikethroughToSmugLine()
     {
-        textComponent.text = string.Empty;
-        index = 0;
+        string startContent = startLines[currentLevel];
+        string smugContent = smugLines[currentLevel];
+
+        textComponent.text = startContent + " " + smugContent;
+
+        // Gradually apply strikethrough to smugContent character by character
+        for (int i = 1; i <= smugContent.Length; i++)
+        {
+            string strokedPart = $"<s>{smugContent.Substring(0, i)}</s>";
+            string remainingPart = smugContent.Substring(i);
+            textComponent.text = startContent + " " + strokedPart + remainingPart;
+            yield return new WaitForSeconds(textSpeed);
+        }
     }
+
+    IEnumerator AddEndLineText(){
+        string content  = endLines[currentLevel];
+
+        foreach (char c in content)
+        {
+            textComponent.text += c;
+            yield return new WaitForSeconds(textSpeed);
+        }
+
+        Debug.Log("Adding endline");
+        yield return new WaitForSeconds(textSpeed);
+
+    }
+
+
+    void ResetText()
+{
+    textComponent.text = string.Empty;
+}
 }
