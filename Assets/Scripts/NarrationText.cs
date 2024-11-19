@@ -7,6 +7,7 @@ public class NarrationText : MonoBehaviour
 {
     public int currentLevel = 0;
     public TextMeshProUGUI textComponent;
+    private bool endLineFlag = false;
     
     public string[] startLines = {
         "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS",
@@ -18,13 +19,14 @@ public class NarrationText : MonoBehaviour
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
     };
 
-    public string[] endLines = { "WALKS AWAY UNSCRATCHED.", "" };
+    public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "ENDLINE NO.2" };
     public float textSpeed;
 
     void Start()
     {
         textComponent.text = string.Empty;
         currentLevel = 0;
+        endLineFlag = false;
         StartDialogue();
     }
 
@@ -37,6 +39,7 @@ public class NarrationText : MonoBehaviour
     {
         ResetText();
         currentLevel = levelManager.GetSceneIndex() - 1;
+
         StartDialogue();
     }
 
@@ -65,12 +68,6 @@ public class NarrationText : MonoBehaviour
 
         yield return new WaitForSeconds(0.6f);
         StartCoroutine(AddStrikethroughToSmugLine());
-
-        //remove this call with actual level complete logic. AddEndlineText() should be called 
-        //after completing all the conditions and before enetering nextLevel.
-        yield return new WaitForSeconds(8f);
-        StartCoroutine(AddEndLineText());
-    
     }
 
     IEnumerator AddStrikethroughToSmugLine()
@@ -90,7 +87,7 @@ public class NarrationText : MonoBehaviour
         }
     }
 
-    IEnumerator AddEndLineText(){
+    IEnumerator TypeEndLineText(){
         string content  = endLines[currentLevel];
 
         foreach (char c in content)
@@ -98,15 +95,18 @@ public class NarrationText : MonoBehaviour
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
         }
+    }
 
-        Debug.Log("Adding endline");
-        yield return new WaitForSeconds(textSpeed);
-
+   public void AddEndLine(){
+        if(!endLineFlag){
+            StartCoroutine(TypeEndLineText());
+            endLineFlag = true;
+        }
     }
 
 
     void ResetText()
-{
-    textComponent.text = string.Empty;
+    {
+        textComponent.text = string.Empty;
 }
 }
