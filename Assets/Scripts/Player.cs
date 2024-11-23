@@ -306,12 +306,13 @@ public class Player : MonoBehaviour
         animator.Play("Death");
         rb.constraints = RigidbodyConstraints2D.FreezePosition;
 
-        Tween.Custom(1.0f, 0.0f, duration: 0.25f, onValueChange: newVal => {
+        Tween.Custom(1.0f, 0.0f, duration: 0.75f, onValueChange: newVal => {
             SetAlpha(newVal);
             },
+            ease: Ease.InSine,
             startDelay: 0.1f
         );
-        Tween.Delay(0.5f).OnComplete(() => 
+        Tween.Delay(1.0f).OnComplete(() => 
         {
             //OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
