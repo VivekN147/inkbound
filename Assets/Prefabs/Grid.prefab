@@ -632,7 +632,7 @@ GameObject:
   - component: {fileID: 2562670144047025353}
   m_Layer: 0
   m_Name: PassLayer
-  m_TagString: DeathLayer
+  m_TagString: PassLayer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -779,6 +779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560327842698c4741bb93b9cca8165e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pageCornerAnimator: {fileID: 0}
 --- !u!19719996 &2562670144047025353
 TilemapCollider2D:
   m_ObjectHideFlags: 0
