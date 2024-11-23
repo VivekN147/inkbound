@@ -13,11 +13,9 @@ public class EndLevel : MonoBehaviour
     public Animator pageCornerAnimator;
     private AsyncOperation loadSceneStatus;
 
-    private bool sceneStatus;
-
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Player")
+        if (other.tag == "Player" && loadSceneStatus == null)
         {
 
             // Obtain current status when loading scene ==> prevent from loading immediately
@@ -31,7 +29,8 @@ public class EndLevel : MonoBehaviour
     public void ToggleNextLevel()
     {
         // Debug.Log(loadSceneStatus.isDone);
-        sceneStatus = loadSceneStatus.isDone;
+        // Debug.Log(loadSceneStatus.progress);
+        // loadSceneStatus.allowSceneActivation = true;
         loadSceneStatus.allowSceneActivation = true;
     }
 }

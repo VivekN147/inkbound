@@ -223,7 +223,7 @@ public class Player : MonoBehaviour
     {
         lastYVel = rb.velocity.y;
         MoveTowardsGoalSpeed();
-        TimeKeeper();
+        //TimeKeeper();
         xPos = transform.position.x;
         currentSpeed = rb.velocity.magnitude;
         if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
@@ -302,18 +302,19 @@ public class Player : MonoBehaviour
     private void Die()
     {
         // Play death anim and freeze player
+        OnPlayerDead?.Invoke(this);
         animator.Play("Death");
         rb.constraints = RigidbodyConstraints2D.FreezePosition;
 
-        Tween.Custom(1.0f, 0.0f, duration: 0.5f, onValueChange: newVal =>
-        {
+        Tween.Custom(1.0f, 0.0f, duration: 0.75f, onValueChange: newVal => {
             SetAlpha(newVal);
-        },
-            startDelay: 0.5f
+            },
+            ease: Ease.InSine,
+            startDelay: 0.1f
         );
-        Tween.Delay(1.0f).OnComplete(() =>
+        Tween.Delay(1.0f).OnComplete(() => 
         {
-            OnPlayerDead?.Invoke(this);
+            //OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
         });
     }

@@ -151,10 +151,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d668f6c8911006049ac0f6551b80f73d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 1450116788}
   wordPrefabAddress: Assets/Prefabs/Word.prefab
   typableSpriteName: tileset_0
   untypableSpriteName: tileset_1
   initialCursorPos: {x: 0, y: 0, z: 0}
+  initialCursorPos2: {x: 0, y: 0, z: 0}
+  firstTiles: []
+  paneSeparator: 0
+  paneSeparator2: -100
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
@@ -422,6 +427,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87cdcb7ae05e14026b94e803d8577cd8, type: 3}
+--- !u!114 &1450116788 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3299904786942401580, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
+  m_PrefabInstance: {fileID: 1650545492}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1537713362
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +548,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3299904786942401580, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
       propertyPath: manualControl
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4257290712556410966, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
       propertyPath: m_LocalPosition.x
