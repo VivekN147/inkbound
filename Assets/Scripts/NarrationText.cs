@@ -13,15 +13,33 @@ public class NarrationText : MonoBehaviour
     
     public string[] startLines = {
         "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS",
-        "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER"
+        "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER",
+        "",
+        "",
+        "",
+        "BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER",
+        ""
     };
     
     public string[] smugLines = {
         "BURNT TO A CRISP!!!",
-        "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
+        "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!",
+        "",
+        "",
+        "",
+        "TAKES A LEAP OF FAITH AND DROWNS.",
+        ""
     };
 
-    public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "leaps away without losing a limb" };
+    public string[] endLines = {
+        " WALKS AWAY UNSCRATCHED.",
+        "leaps away without losing a limb",
+        "",
+        "",
+        "",
+        "LANDS OF THE OPPOSITE SHORE.",
+        ""
+    };
     public float textSpeed;
 
     void Start()
@@ -93,6 +111,7 @@ public class NarrationText : MonoBehaviour
 
     IEnumerator TypeEndLineText(){
         string content  = endLines[currentLevel];
+        textComponent.text = startLines[currentLevel];
 
         foreach (char c in content)
         {
