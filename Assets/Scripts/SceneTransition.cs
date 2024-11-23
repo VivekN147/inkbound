@@ -6,7 +6,6 @@ public class SceneTransition : MonoBehaviour
 {
 
     public EndLevel endLevel;
-    public SpriteRenderer backgroundImg;
 
     public void ToggleNextLevel()
     {
