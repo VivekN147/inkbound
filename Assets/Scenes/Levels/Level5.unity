@@ -136,12 +136,32 @@ PrefabInstance:
     m_TransformParent: {fileID: 988195672}
     m_Modifications:
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 481764913}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: paneSeparator
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: paneSeparator2
+      value: -20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: initialCursorPos.x
       value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: initialCursorPos.y
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: initialCursorPos2.x
+      value: 29
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
+      propertyPath: initialCursorPos2.y
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: firstTiles.Array.size
@@ -308,6 +328,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4257290712556410966, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
   m_PrefabInstance: {fileID: 1650545492}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &481764913 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3299904786942401580, guid: 17b60bcf71be6524680fff4752457ffe, type: 3}
+  m_PrefabInstance: {fileID: 1650545492}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc894a8532576d64191ef75336af9d45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &502856800 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6705208451518789653, guid: 6010ec7449c484d25a69c640ea8fa9c5, type: 3}

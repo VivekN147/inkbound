@@ -12,34 +12,36 @@ public class NarrationText : MonoBehaviour
     private bool smudgeLineFlag = false;
     
     public string[] startLines = {
-        "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS",
+        "level 0",
+        "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER",
         "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER",
-        "",
-        "",
-        "",
+        "THE STRANGER ENTERS A HALLWAY ABOVE THE ARMOR AND",
+        "WHICH IS A GATE HOUSE WITH KNIGHTS AT THE READY! AND THE STRANGER",
         "BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER TAKES A LEAP OF FAITH AND",
-        ""
+        "ACROSS THE SHORE IS A GARDEN OF TREACHERY."
     };
     
     public string[] smugLines = {
-        "BURNT TO A CRISP!!!",
+        "level 0",
+        "IS BURNT TO A CRISP!!!",
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!",
-        "",
-        "",
-        "",
-        "DROWNS.",
-        ""
+        "GETS TRAMPLED BY KNIGHTS",
+        "IS RECAPTURED!",
+        " DROWNS",
+        "VICIOUS OVERGROWN PLANTS ENTRAP THE STRANGER."
     };
 
-    public string[] endLines = {
-        " WALKS AWAY UNSCRATCHED.",
+    public string[] endLines = { 
+        "level 0",
+        "WALKS AWAY UNSCRATCHED.",
         "leaps away without losing a limb",
-        "",
-        "",
-        "",
-        "LANDS OF THE OPPOSITE SHORE.",
-        ""
+         "crosses into the next room.",
+         "dodges their attacks.",
+         "lands on the opposite shore.",
+         "Yet, the stranger escapes to live another day…"
     };
+
+    public string[] deathLines = { "IN THE RED FLAMES" };
     public float textSpeed;
 
     void Start()
@@ -123,6 +125,12 @@ public class NarrationText : MonoBehaviour
     public void SmudgeLineText()
     {
         StartCoroutine(AddStrikethroughToSmugLine());
+    }
+
+    public void AddDeathLine()
+    {
+        string content = deathLines[currentLevel];
+        StartCoroutine(TypeLine(content));
     }
 
    public void AddEndLine(){

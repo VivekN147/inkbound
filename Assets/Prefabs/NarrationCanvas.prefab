@@ -112,7 +112,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8643958306822800557}
   - component: {fileID: 5574427867381560758}
-  - component: {fileID: 499015099837130570}
   - component: {fileID: 8411273727360904597}
   m_Layer: 5
   m_Name: Textbox
@@ -149,36 +148,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4807754118684569657}
   m_CullTransparentMesh: 1
---- !u!114 &499015099837130570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4807754118684569657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.9528302, g: 0.9243784, b: 0.84046817, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &8411273727360904597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,9 +160,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72573880dd3654e69b44f86c640f2bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentLevel: 0
   textComponent: {fileID: 153576109175726140}
-  lines:
+  startLines:
   - TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS
+  - Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER
+  smugLines:
+  - BURNT TO A CRISP!!!
+  - CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!
+  endLines:
+  - ' WALKS AWAY UNSCRATCHED.'
+  - ENDLINE NO.2
+  deathLines:
+  - IN THE RED FLAMES
   textSpeed: 0.02
 --- !u!1 &5507369105130891899
 GameObject:
@@ -272,8 +251,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284177251
-  m_fontColor: {r: 0.38679248, g: 0.3557761, b: 0.3557761, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -290,8 +269,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 5
-  m_fontSizeBase: 5
+  m_fontSize: 7
+  m_fontSizeBase: 7
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

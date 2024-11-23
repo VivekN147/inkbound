@@ -75,9 +75,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 1987746525
+  m_SortingLayer: -1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 1527000948, guid: 9ad44f8e3005f404ea0ac2cae72970f4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -109,9 +109,10 @@ MonoBehaviour:
   canReloadScene: 1
   reloadSceneButton: 96
   animator: {fileID: 686530582383012827}
+  spriteRenderer: {fileID: 0}
+  isMoving: 0
   currentSpeed: 0
   spawnSpeed: 1
-  moveRight: 1
   xPos: 0
 --- !u!50 &2442919642985207037
 Rigidbody2D:
