@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     [SerializeField] private KeyCode reloadSceneButton = KeyCode.BackQuote;
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    private bool moveRight;
+    private bool moveRight = true;
 
     private bool touchingMap = false;
     private Word.WordCategory currentCategory = Word.WordCategory.Normal;
