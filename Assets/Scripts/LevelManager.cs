@@ -18,6 +18,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private float camTransitionSpeed = 0.75f;
     [SerializeField] public Transform camStartPos;
 
+    public float currentLevelSpeed = 1;
     public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
@@ -39,6 +40,11 @@ public class LevelManager : MonoBehaviour
         
         Instance.pauseScreen.SetActive(this.levelPaused);
         Instance.pauseUI.SetActive(!this.levelPaused);
+    }
+
+    private void Start()
+    {
+        this.gameRunSpeed = this.currentLevelSpeed;
     }
 
     private void Update()
@@ -92,7 +98,7 @@ public class LevelManager : MonoBehaviour
         {
             Instance.gameRunSpeed = 0;
             Tween.Position(sceneCamera, new Vector3(camTargetX, camTargetY, -10), duration: camTransitionSpeed, ease: Ease.Linear)
-                .OnComplete(() => { Instance.gameRunSpeed = 1; });
+                .OnComplete(() => { Instance.gameRunSpeed = this.currentLevelSpeed; });
         }
     }
     

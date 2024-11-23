@@ -33,7 +33,7 @@ public class ChandelierFall : MonoBehaviour
         if(collision.tag=="Player" && !triggeredChandelier)
         {
             triggeredChandelier = true;
-            chandelierTween = Tween.PositionY(transform, endValue: endValue, duration: 0.95f, ease: Ease.InCubic)
+            chandelierTween = Tween.PositionY(transform, endValue: endValue, duration: 1f / LevelManager.Instance.gameRunSpeed, ease: Ease.InCubic)
                 .OnComplete(() => Debug.Log("Completed"));
         }
     }
