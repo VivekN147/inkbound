@@ -108,6 +108,10 @@ public class LevelManager : MonoBehaviour
         {
             Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
         }
+        if(newCamPosition.y != sceneCamera.position.y)
+        {
+            Tween.PositionY(sceneCamera, newCamPosition.y, duration: camTransitionSpeed, ease: Ease.Linear);
+        }
     }
 
     public void RestartLevel()
@@ -135,7 +139,14 @@ public class LevelManager : MonoBehaviour
 
     public void ResetCamera()
     {
-        CameraTween(0, 0);
+        if(camStartPos == null)
+        {
+            CameraTween(0, 0);
+        }
+        else
+        {
+            CameraTween(camStartPos.position.x, camStartPos.position.y);
+        }
     }
 
     // Pause menu buttons

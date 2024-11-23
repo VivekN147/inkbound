@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using PrimeTween;
-using System;
 
 public class ChandelierFall : MonoBehaviour
 {
@@ -22,14 +19,10 @@ public class ChandelierFall : MonoBehaviour
         // Resets position of chandelier
         //chandelierTween.Stop();
         //this.transform.position = startPos.position;
-        chandelierTween.Stop();
+        //chandelierTween.Stop();
         if (this.transform.position.y != startPos.position.y)
         {
             //Tween.PositionY(this.transform, endValue: startPos.position.y, duration: 0.01f, ease: Ease.Linear);
-
-            /*chandelierTween.Complete();
-            this.transform.position = startPos.position;*/
-            Debug.Log("STOPPED");
             this.transform.position = startPos.position;
         }
         triggeredChandelier = false;
@@ -50,9 +43,7 @@ public class ChandelierFall : MonoBehaviour
     {
         if (collision.collider.tag == "Player")
         {
-            Debug.Log("Collided with player");
             chandelierTween.Stop();
-            
             LevelManager.Instance.RestartLevel();
         }
     }
