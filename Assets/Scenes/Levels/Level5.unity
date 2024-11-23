@@ -914,6 +914,10 @@ PrefabInstance:
 '
       objectReference: {fileID: 0}
     - target: {fileID: 153576109175726140, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: m_fontSize
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 153576109175726140, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_fontColor.b
       value: 0
       objectReference: {fileID: 0}
@@ -924,6 +928,10 @@ PrefabInstance:
     - target: {fileID: 153576109175726140, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_fontColor.r
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 153576109175726140, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 153576109175726140, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_fontColor32.rgba
