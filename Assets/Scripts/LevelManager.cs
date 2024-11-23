@@ -16,7 +16,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private bool levelPaused;
     [SerializeField] private bool levelCompleted;
     [SerializeField] private float camTransitionSpeed = 0.75f;
-    
+    [SerializeField] public Transform camStartPos;
+
+    public float currentLevelSpeed = 1;
     public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
@@ -38,6 +40,11 @@ public class LevelManager : MonoBehaviour
         
         Instance.pauseScreen.SetActive(this.levelPaused);
         Instance.pauseUI.SetActive(!this.levelPaused);
+    }
+
+    private void Start()
+    {
+        this.gameRunSpeed = this.currentLevelSpeed;
     }
 
     private void Update()
@@ -91,7 +98,7 @@ public class LevelManager : MonoBehaviour
         {
             Instance.gameRunSpeed = 0;
             Tween.Position(sceneCamera, new Vector3(camTargetX, camTargetY, -10), duration: camTransitionSpeed, ease: Ease.Linear)
-                .OnComplete(() => { Instance.gameRunSpeed = 1; });
+                .OnComplete(() => { Instance.gameRunSpeed = this.currentLevelSpeed; });
         }
     }
     
@@ -106,6 +113,10 @@ public class LevelManager : MonoBehaviour
         if(newCamPosition.x != sceneCamera.position.x)
         {
             Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
+        }
+        if(newCamPosition.y != sceneCamera.position.y)
+        {
+            Tween.PositionY(sceneCamera, newCamPosition.y, duration: camTransitionSpeed, ease: Ease.Linear);
         }
     }
 
@@ -134,7 +145,14 @@ public class LevelManager : MonoBehaviour
 
     public void ResetCamera()
     {
-        CameraTween(0, 0);
+        if(camStartPos == null)
+        {
+            CameraTween(0, 0);
+        }
+        else
+        {
+            CameraTween(camStartPos.position.x, camStartPos.position.y);
+        }
     }
 
     // Pause menu buttons
