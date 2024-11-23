@@ -6,22 +6,32 @@ using TMPro;
 public class NarrationText : MonoBehaviour
 {
 
-    [SerializeField] public int currentLevel;
+    [SerializeField] public int currentLevel; //Reminder to subtract 1 from it b/c we are 0 indexed
     public TextMeshProUGUI textComponent;
     private bool endLineFlag = false;
     private bool smudgeLineFlag = false;
     
     public string[] startLines = {
         "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER",
-        "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER"
+        "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER",
+        "LEVEL 3 START LINE",
+        "WHICH IS A GATE HOUSE WITH KNIGHTS AT THE READY! AND THE STRANGER"
     };
     
     public string[] smugLines = {
         "IS BURNT TO A CRISP!!!",
-        "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
+        "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!",
+        "LEVEL 3 SMUDGE LINE",
+        "IS RECAPTURED"
     };
 
-    public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "leaps away without losing a limb" };
+    public string[] endLines =
+    {
+        " WALKS AWAY UNSCRATCHED.", 
+        "leaps away without losing a limb",
+        "LEVEL 3 END LINE",
+        "DODGES THEIR ATTACKS"
+    };
     public string[] deathLines = { "IN THE RED FLAMES" };
     public float textSpeed;
 
