@@ -263,6 +263,7 @@ public class Player : MonoBehaviour
         if (other.CompareTag("DeathLayer")) {
             OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
+            
         } else if ((other.CompareTag("BaseLayer") || (other.CompareTag("Word") && !other.isTrigger))){
             testing = true;
             

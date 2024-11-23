@@ -12,16 +12,17 @@ public class NarrationText : MonoBehaviour
     private bool smudgeLineFlag = false;
     
     public string[] startLines = {
-        "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS",
+        "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER",
         "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER"
     };
     
     public string[] smugLines = {
-        "BURNT TO A CRISP!!!",
+        "IS BURNT TO A CRISP!!!",
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
     };
 
     public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "leaps away without losing a limb" };
+    public string[] deathLines = { "IN THE RED FLAMES" };
     public float textSpeed;
 
     void Start()
@@ -93,6 +94,7 @@ public class NarrationText : MonoBehaviour
 
     IEnumerator TypeEndLineText(){
         string content  = endLines[currentLevel];
+        textComponent.text = startLines[currentLevel];
 
         foreach (char c in content)
         {
@@ -104,6 +106,12 @@ public class NarrationText : MonoBehaviour
     public void SmudgeLineText()
     {
         StartCoroutine(AddStrikethroughToSmugLine());
+    }
+
+    public void AddDeathLine()
+    {
+        string content = deathLines[currentLevel];
+        StartCoroutine(TypeLine(content));
     }
 
    public void AddEndLine(){
