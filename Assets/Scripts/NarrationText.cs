@@ -5,9 +5,11 @@ using TMPro;
 
 public class NarrationText : MonoBehaviour
 {
-    public int currentLevel = 0;
+
+    [SerializeField] public int currentLevel;
     public TextMeshProUGUI textComponent;
     private bool endLineFlag = false;
+    private bool smudgeLineFlag = false;
     
     public string[] startLines = {
         "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS",
@@ -19,13 +21,13 @@ public class NarrationText : MonoBehaviour
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!"
     };
 
-    public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "ENDLINE NO.2" };
+    public string[] endLines = { " WALKS AWAY UNSCRATCHED.", "leaps away without losing a limb" };
     public float textSpeed;
 
     void Start()
     {
         textComponent.text = string.Empty;
-        currentLevel = 0;
+        // currentLevel = 0;
         endLineFlag = false;
         StartDialogue();
     }
@@ -38,7 +40,8 @@ public class NarrationText : MonoBehaviour
     void HandleLevelRestart(LevelManager levelManager)
     {
         ResetText();
-        currentLevel = levelManager.GetSceneIndex() - 1;
+        // currentLevel = levelManager.GetSceneIndex() - 1;
+        // Debug.Log("This level is: " + currentLevel);
 
         StartDialogue();
     }
@@ -49,7 +52,8 @@ public class NarrationText : MonoBehaviour
         if (currentLevel < startLines.Length && currentLevel < smugLines.Length)
         {
             string combinedContent = startLines[currentLevel] + " " + smugLines[currentLevel];
-            StartCoroutine(TypeLine(combinedContent));
+            textComponent.text = combinedContent;
+            // StartCoroutine(TypeLine(combinedContent));
         }
         else
         {
@@ -59,7 +63,7 @@ public class NarrationText : MonoBehaviour
 
     IEnumerator TypeLine(string content)
     {
-        textComponent.text = "";
+        // textComponent.text = "";
         foreach (char c in content)
         {
             textComponent.text += c;
@@ -67,7 +71,7 @@ public class NarrationText : MonoBehaviour
         }
 
         yield return new WaitForSeconds(0.6f);
-        StartCoroutine(AddStrikethroughToSmugLine());
+        // StartCoroutine(AddStrikethroughToSmugLine());
     }
 
     IEnumerator AddStrikethroughToSmugLine()
@@ -97,12 +101,19 @@ public class NarrationText : MonoBehaviour
         }
     }
 
+    public void SmudgeLineText()
+    {
+        StartCoroutine(AddStrikethroughToSmugLine());
+    }
+
    public void AddEndLine(){
         if(!endLineFlag){
             StartCoroutine(TypeEndLineText());
             endLineFlag = true;
         }
     }
+   
+   
 
 
     void ResetText()
