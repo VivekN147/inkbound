@@ -151,16 +151,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d668f6c8911006049ac0f6551b80f73d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
   wordPrefabAddress: Assets/Prefabs/Word.prefab
   typableSpriteName: tileset_0
   untypableSpriteName: tileset_1
   initialCursorPos: {x: -15, y: -9, z: 0}
+  initialCursorPos2: {x: 0, y: 0, z: 0}
   firstTiles:
   - {x: -15, y: -9, z: 0}
   - {x: -10, y: -5, z: 0}
   - {x: -3, y: -5, z: 0}
   - {x: 6, y: -4, z: 0}
   - {x: 10, y: -9, z: 0}
+  paneSeparator: 0
+  paneSeparator2: -100
 --- !u!4 &426969634
 Transform:
   m_ObjectHideFlags: 0
