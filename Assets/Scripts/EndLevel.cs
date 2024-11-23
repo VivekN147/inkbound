@@ -13,7 +13,10 @@ public class EndLevel : MonoBehaviour
     public Animator pageCornerAnimator;
     private AsyncOperation loadSceneStatus;
 
-    private bool sceneStatus;
+    private void Update()
+    {
+        //if(loadSceneStatus.is)
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -31,7 +34,7 @@ public class EndLevel : MonoBehaviour
     public void ToggleNextLevel()
     {
         Debug.Log(loadSceneStatus.isDone);
-        //sceneStatus = loadSceneStatus.isDone;
+        Debug.Log(loadSceneStatus.progress);
         loadSceneStatus.allowSceneActivation = true;
     }
 }

@@ -355,6 +355,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3963938395052114003, guid: 4b0da37f79f3ed74fb3ac41600341402, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4862995283940136384, guid: 4b0da37f79f3ed74fb3ac41600341402, type: 3}
       propertyPath: m_Name
       value: Scene Transition Animation
@@ -60056,4 +60060,3 @@ SceneRoots:
   - {fileID: 1144150382}
   - {fileID: 545014581}
   - {fileID: 525328545}
-  - {fileID: 870186649}
