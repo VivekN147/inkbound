@@ -191,9 +191,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72573880dd3654e69b44f86c640f2bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentLevel: 0
   textComponent: {fileID: 153576109175726140}
-  lines:
+  startLines:
   - TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER IS
+  - Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER
+  smugLines:
+  - BURNT TO A CRISP!!!
+  - CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!
+  endLines:
+  - ' WALKS AWAY UNSCRATCHED.'
+  - ENDLINE NO.2
   textSpeed: 0.02
 --- !u!1 &5507369105130891899
 GameObject:
