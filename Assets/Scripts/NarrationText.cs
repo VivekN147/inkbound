@@ -17,7 +17,7 @@ public class NarrationText : MonoBehaviour
         "",
         "",
         "",
-        "BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER",
+        "BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER TAKES A LEAP OF FAITH AND",
         ""
     };
     
@@ -27,7 +27,7 @@ public class NarrationText : MonoBehaviour
         "",
         "",
         "",
-        "TAKES A LEAP OF FAITH AND DROWNS.",
+        "DROWNS.",
         ""
     };
 

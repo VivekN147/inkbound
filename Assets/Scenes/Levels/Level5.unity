@@ -1063,7 +1063,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: endLines.Array.data[5]
-      value: LANDS ON THE OPPOSITE SHORE.
+      value: ' LANDS ON THE OPPOSITE SHORE.'
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: endLines.Array.data[6]
@@ -1083,7 +1083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: smugLines.Array.data[5]
-      value: TAKES A LEAP OF FAITH AND DROWNS.
+      value: DROWNS.
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: smugLines.Array.data[6]
@@ -1104,6 +1104,7 @@ PrefabInstance:
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: startLines.Array.data[5]
       value: BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER
+        TAKES A LEAP OF FAITH AND
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: startLines.Array.data[6]
@@ -1160,11 +1161,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2585125851200685897, guid: 8e89d5d0cbe7d4d888ef68a1fb0a393c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 584.2
+      value: 586.4
       objectReference: {fileID: 0}
     - target: {fileID: 2585125851200685897, guid: 8e89d5d0cbe7d4d888ef68a1fb0a393c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -44
+      value: -32.1
       objectReference: {fileID: 0}
     - target: {fileID: 2585125851200685897, guid: 8e89d5d0cbe7d4d888ef68a1fb0a393c, type: 3}
       propertyPath: m_LocalPosition.z
