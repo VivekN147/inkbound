@@ -5,6 +5,7 @@ using UnityEngine;
 public class Knight_L4 : MonoBehaviour
 {
     [SerializeField] private float baseSpeed = 25f; // Speed of movement
+    private float speedModifier = 1.0f;
     private Rigidbody2D rb;
     // Start is called before the first frame update
     void Start()
@@ -16,9 +17,9 @@ public class Knight_L4 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.velocity = new Vector2(-baseSpeed * LevelManager.Instance.gameRunSpeed, rb.velocity.y);
+        rb.velocity = new Vector2(-baseSpeed * speedModifier * LevelManager.Instance.gameRunSpeed, rb.velocity.y);
     }
-    
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("PassLayer")) {

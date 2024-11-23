@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 1527000948, guid: 9ad44f8e3005f404ea0ac2cae72970f4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 33b59aee30f7e4232bb757a2989c4f93, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -161,18 +161,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 2.5221508, y: -6.8007984}
+  m_Offset: {x: -0.71463776, y: -17.285065}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 11, y: 16}
+    oldSize: {x: 16, y: 40}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 4.4778495, y: 1.3984032}
+  m_Size: {x: 16.43183, y: 4.37899}
   m_EdgeRadius: 0.5
 --- !u!61 &7185108590123132459
 BoxCollider2D:
@@ -206,18 +206,18 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 2.3679001, y: -0.3459406}
+  m_Offset: {x: 0.18743038, y: -5.304391}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 11, y: 16}
+    oldSize: {x: 16, y: 40}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 6.187283, y: 16.53473}
+  m_Size: {x: 16.313908, y: 29.953932}
   m_EdgeRadius: 0
 --- !u!95 &686530582383012827
 Animator:
@@ -229,7 +229,7 @@ Animator:
   m_GameObject: {fileID: 1380075222187739511}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: dc4d371ab1879480b9c0bc15bc0a4735, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
