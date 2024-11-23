@@ -11,11 +11,15 @@ using PrimeTween;
 public class WordMonitor : MonoBehaviour
 {
     private Tilemap tilemap; // Reference to the Tilemap
+    public Player player;
     public string wordPrefabAddress; 
     public string typableSpriteName = "tileset_0";
     public string untypableSpriteName = "tileset_1";
     public Vector3Int initialCursorPos;
+    public Vector3Int initialCursorPos2;
     public List<Vector3Int> firstTiles = new List<Vector3Int>();
+    public int paneSeparator;
+    public int paneSeparator2;
     private Vector3 tileSizeOffset = new Vector3(-4, 4, 0);
 
     private GameObject typingCursor;
@@ -33,6 +37,8 @@ public class WordMonitor : MonoBehaviour
     private bool wordStarted = false;
     delegate bool CompareDelegate(int x, int y);
     private bool canMove = true;
+    private bool secondPosReached = false;
+    private bool leftOverTiles = false;
     private float countdown = 0.075f;
     private void Awake()
     {
@@ -203,13 +209,19 @@ public class WordMonitor : MonoBehaviour
             ListenForInput();
         }
 
+        if (paneSeparator != 0 && tilemap.WorldToCell(player.transform.position).x >= paneSeparator && !secondPosReached) {
+            currentTilePos = initialCursorPos2;
+            SelectTile();
+            secondPosReached = true;
+        }
+
         if (Input.GetKey(KeyCode.LeftShift)) {
             if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTilesAlternate(-1, Greater, Less, false, false);
+            TabTiles(-1, Greater, Less, false, false);
             }
         }
         else if (Input.GetKeyDown(KeyCode.Tab)) {
-            TabTilesAlternate(1, Less, Greater, false, false);
+            TabTiles(1, Less, Greater, false, false);
         }
 
         // typingCursor.transform.rotation = Quaternion.Euler(0, 0, angleTimer < 0.5 ? -22 : 0);
@@ -233,7 +245,10 @@ public class WordMonitor : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             worldPos.z = 0; // Ensure z is 0 since it's a 2D game
             // Convert world position to tile position
-            currentTilePos = tilemap.WorldToCell(worldPos);
+            Tile testTile = tilemap.GetTile(tilemap.WorldToCell(worldPos)) as Tile;
+            if (IsTileTypable(testTile)) {
+                currentTilePos = tilemap.WorldToCell(worldPos);
+            }
         }
         currentTileTypable = true;
         currentTile = tilemap.GetTile(currentTilePos) as Tile;
@@ -300,8 +315,10 @@ public class WordMonitor : MonoBehaviour
     CompareDelegate Greater = delegate(int arg1, int arg2) {return arg1 > arg2;};
     CompareDelegate Less = delegate(int arg1, int arg2) {return arg1 < arg2;};
 
-    int TabTilesAlternate(int xAdjust, CompareDelegate xComparison, CompareDelegate yComparison, bool restart, bool wordTyped)
+    int TabTiles(int xAdjust, CompareDelegate xComparison, CompareDelegate yComparison, bool restart, bool wordTyped)
     {
+        leftOverTiles = false;
+
         Vector3Int tilePosToCheck = currentTilePos;
         Tile tileToCheck = tilemap.GetTile(tilePosToCheck) as Tile;
 
@@ -326,12 +343,22 @@ public class WordMonitor : MonoBehaviour
         {
             if (xAdjust == 1)
             {
-                xStart = tilemap.cellBounds.xMin;
+                if (paneSeparator != 0 && tilemap.WorldToCell(player.transform.position).x >= paneSeparator) {
+                    xStart = paneSeparator;
+                } else {
+                    xStart = tilemap.cellBounds.xMin;
+                }
                 yStart = tilemap.cellBounds.yMax;
             }
             else
             {
-                xStart = tilemap.cellBounds.xMax;
+                if (paneSeparator != 0 && tilemap.WorldToCell(player.transform.position).x >= paneSeparator) {
+                    xStart = tilemap.cellBounds.xMax;
+                } else if (paneSeparator != 0) {
+                    xStart = paneSeparator;
+                } else {
+                    xStart = tilemap.cellBounds.xMax;
+                }
                 yStart = tilemap.cellBounds.yMin;
             }
         }
@@ -373,13 +400,24 @@ public class WordMonitor : MonoBehaviour
         {
             yStart = tilemap.cellBounds.yMax;
             yEnd = tilemap.cellBounds.yMin;
-            xEnd = tilemap.cellBounds.xMax;
+            if (paneSeparator != 0 && tilemap.WorldToCell(player.transform.position).x >= paneSeparator) {
+                xEnd = tilemap.cellBounds.xMax;
+            } else if (paneSeparator != 0) {
+                xEnd = paneSeparator;
+            } else {
+                xEnd = tilemap.cellBounds.xMax;
+            }
         }
         else
         {
             yStart = tilemap.cellBounds.yMin;
             yEnd = tilemap.cellBounds.yMax;
             xEnd = tilemap.cellBounds.xMin;
+            if (paneSeparator != 0 && tilemap.WorldToCell(player.transform.position).x >= paneSeparator) {
+                xEnd = paneSeparator;
+            } else {
+                xEnd = tilemap.cellBounds.xMin;
+            }
         }
         
         for (int i = xStart + xAdjust; xComparison(i, xEnd); i += xAdjust)
@@ -414,7 +452,24 @@ public class WordMonitor : MonoBehaviour
             }
         }
 
-        TabTilesAlternate(xAdjust, xComparison, yComparison, true, false);
+        for (int i = xStart; xComparison(i, xEnd); i += xAdjust) {
+            Vector3Int checkFreeTilePos = new Vector3Int(i, yStart, 0);
+            Tile checkFreeTile = tilemap.GetTile(checkFreeTilePos) as Tile;
+
+            for (int j = yStart; yComparison(j, yEnd); j -= xAdjust)
+            {
+                if (IsTileTypable(checkFreeTile)) {
+                    leftOverTiles = true;
+                }
+
+                checkFreeTilePos = new Vector3Int(checkFreeTilePos.x, checkFreeTilePos.y - xAdjust, 0);
+                checkFreeTile = tilemap.GetTile(checkFreeTilePos) as Tile;
+            }
+        }
+        
+        if (leftOverTiles) {
+            TabTiles(xAdjust, xComparison, yComparison, true, false);
+        }
         return -1;
     }
 
@@ -479,62 +534,64 @@ public class WordMonitor : MonoBehaviour
 
     void ListenForInput()
     {
-        foreach (char c in Input.inputString)
-        {
-            if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
+        if (tilemap.WorldToCell(player.transform.position).x >= paneSeparator2) {
+            foreach (char c in Input.inputString)
             {
-                // Is currentWord nonnull and not dissolving? if so, solidify
-                if (currentWord != null ? !currentWord.dissolving : false) {
-                    bool solidified = currentWord.Solidify(); // Finalize the word
-                    if (!solidified) {
-                        wordStarted = false;
-                        if (!currentTileTypable)
-                        {
-                            MoveCurrentTile(-(filledTiles.Count) + 1);
-                            SelectTile();
+                if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
+                {
+                    // Is currentWord nonnull and not dissolving? if so, solidify
+                    if (currentWord != null ? !currentWord.dissolving : false) {
+                        bool solidified = currentWord.Solidify(); // Finalize the word
+                        if (!solidified) {
+                            wordStarted = false;
+                            if (!currentTileTypable)
+                            {
+                                MoveCurrentTile(-(filledTiles.Count) + 1);
+                                SelectTile();
+                            }
+                            else
+                            {
+                                MoveCurrentTile(-(filledTiles.Count));
+                                SelectTile();
+                            }
                         }
-                        else
+                        else if (!IsTileTypable(currentTile))
                         {
-                            MoveCurrentTile(-(filledTiles.Count));
-                            SelectTile();
+                            TabTiles(1, Less, Greater, false, true);
                         }
-                    }
-                    else if (!IsTileTypable(currentTile))
-                    {
-                        TabTilesAlternate(1, Less, Greater, false, true);
                     }
                 }
-            }
-            else if (c == '\b')
-            {
-                if (currentWord.GetLength() > 0 && IsCurrentTileTypable()) {
-                    MoveCurrentTile(-1);
-                } else {
-                    if (currentWord.GetLength() >= 0) {
-                        currentTileTypable = true;
+                else if (c == '\b')
+                {
+                    if (currentWord.GetLength() > 0 && IsCurrentTileTypable()) {
+                        MoveCurrentTile(-1);
+                    } else {
+                        if (currentWord.GetLength() >= 0) {
+                            currentTileTypable = true;
+                        }
                     }
-                }
-                currentWord.Backspace();
-                filledTiles.Remove(currentTilePos);
+                    currentWord.Backspace();
+                    filledTiles.Remove(currentTilePos);
 
-            } 
-            else if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' ) 
-            {
-                if (IsCurrentTileTypable()) {
-                    if (currentWord == null) {
-                        if (firstTiles.Contains(currentTilePos))
-                        {
-                            wordStartTilePos = currentTilePos;
-                            Debug.Log(wordStartTilePos + " word started tile pos");
+                } 
+                else if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' ) 
+                {
+                    if (IsCurrentTileTypable()) {
+                        if (currentWord == null) {
+                            if (firstTiles.Contains(currentTilePos))
+                            {
+                                wordStartTilePos = currentTilePos;
+                                Debug.Log(wordStartTilePos + " word started tile pos");
+                            }
+                            GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
+                            currentWord = newTextObject.GetComponent<Word>();
+                            currentWord.UpdateText("");
                         }
-                        GameObject newTextObject = Instantiate(wordPrefab, tileCenter + tileSizeOffset, Quaternion.identity);
-                        currentWord = newTextObject.GetComponent<Word>();
-                        currentWord.UpdateText("");
+                        currentWord.AddCharacter(c);
+                        filledTiles.Add(currentTilePos);
                     }
-                    currentWord.AddCharacter(c);
-                    filledTiles.Add(currentTilePos);
+                    MoveCurrentTile(1);                    
                 }
-                MoveCurrentTile(1);                    
             }
         }
     }

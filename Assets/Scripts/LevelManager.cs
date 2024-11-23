@@ -14,8 +14,11 @@ public class LevelManager : MonoBehaviour
 
     private int sceneIndex = -1;
     [SerializeField] private bool levelPaused;
-    [SerializeField] private float camTransitionSpeed = 0.65f;
-    
+    [SerializeField] private bool levelCompleted;
+    [SerializeField] private float camTransitionSpeed = 0.75f;
+    [SerializeField] public Transform camStartPos;
+
+    public float currentLevelSpeed = 1;
     public float gameRunSpeed = 1;
     public static LevelManager Instance {get; private set;}
     public static event Action<LevelManager> OnLevelRestart;
@@ -37,6 +40,11 @@ public class LevelManager : MonoBehaviour
         
         Instance.pauseScreen.SetActive(this.levelPaused);
         Instance.pauseUI.SetActive(!this.levelPaused);
+    }
+
+    private void Start()
+    {
+        this.gameRunSpeed = this.currentLevelSpeed;
     }
 
     private void Update()
@@ -90,7 +98,7 @@ public class LevelManager : MonoBehaviour
         {
             Instance.gameRunSpeed = 0;
             Tween.Position(sceneCamera, new Vector3(camTargetX, camTargetY, -10), duration: camTransitionSpeed, ease: Ease.Linear)
-                .OnComplete(() => { Instance.gameRunSpeed = 1; });
+                .OnComplete(() => { Instance.gameRunSpeed = this.currentLevelSpeed; });
         }
     }
     
@@ -102,7 +110,14 @@ public class LevelManager : MonoBehaviour
     public void CameraTransition(Vector2 newCamPosition)
     {
         // Translates the camera with Tween
-        CameraTween(newCamPosition.x, newCamPosition.y);
+        if(newCamPosition.x != sceneCamera.position.x)
+        {
+            Tween.PositionX(sceneCamera, newCamPosition.x, duration: camTransitionSpeed, ease: Ease.Linear);
+        }
+        if(newCamPosition.y != sceneCamera.position.y)
+        {
+            Tween.PositionY(sceneCamera, newCamPosition.y, duration: camTransitionSpeed, ease: Ease.Linear);
+        }
     }
 
     public void RestartLevel()
@@ -120,16 +135,24 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    public void ToggleNextLevel()
+    public AsyncOperation ToggleNextLevel()
     {
         // Detect if this is the last level
         // TODO: Handle scene transition first
-        SceneManager.LoadScene(Instance.sceneIndex+1);
+        levelCompleted = true;
+        return SceneManager.LoadSceneAsync(Instance.sceneIndex+1);
     }
 
     public void ResetCamera()
     {
-        CameraTween(0, 0);
+        if(camStartPos == null)
+        {
+            CameraTween(0, 0);
+        }
+        else
+        {
+            CameraTween(camStartPos.position.x, camStartPos.position.y);
+        }
     }
 
     // Pause menu buttons
@@ -160,8 +183,9 @@ public class LevelManager : MonoBehaviour
         Instance.levelPaused = true;
     }
 
-    public int GetSceneIndex(){
-        return sceneIndex;
+    public bool IsLevelCompleted()
+    {
+        return this.levelCompleted;
     }
 
 }
