@@ -123,6 +123,7 @@ public class LevelManager : MonoBehaviour
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
+        Debug.Log("RESTARTING");
         Player.Instance.Respawn();
         ResetCamera();
         OnLevelRestart?.Invoke(Instance);

@@ -534,6 +534,8 @@ public class WordMonitor : MonoBehaviour
 
     void ListenForInput()
     {
+//        if (currentWord == null) return;
+
         if (tilemap.WorldToCell(player.transform.position).x >= paneSeparator2) {
             foreach (char c in Input.inputString)
             {
