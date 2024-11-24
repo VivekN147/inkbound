@@ -353,6 +353,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4807754118684569657, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 5507369105130891899, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_TagString
       value: NarrationText
@@ -926,6 +930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc0481ad4b0f3694eac84309d20fcd24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  transitionDuration: 0.75
 --- !u!1 &956721879
 GameObject:
   m_ObjectHideFlags: 0
