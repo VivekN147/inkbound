@@ -977,7 +977,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4807754118684569657, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_TagString
-      value: NarrationText
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 5507369105130891899, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_TagString
@@ -4445,7 +4445,7 @@ PrefabInstance:
     - target: {fileID: 3453766231046193451, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: pageCornerAnimator
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 962866160}
     - target: {fileID: 3844608718012714157, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_ChunkCullingBounds.x
       value: 3.5
