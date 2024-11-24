@@ -30,7 +30,7 @@ public class WordBankLoader : MonoBehaviour
 
     private void Start()
     {
-        LoadDictionaryJson();
+        // LoadDictionaryJson();
     }
 
     private void LoadDictionaryJson()
