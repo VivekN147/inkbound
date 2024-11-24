@@ -12,13 +12,19 @@ EditorBuildSettings:
     path: Assets/Scenes/Levels/Level0.unity
     guid: 63bec3d1890a2264c901dc6950e82384
   - enabled: 1
-    path: Assets/Scenes/Levels/Level1.unity
-    guid: c457d7e4e628a2c4685e4a02fa99bd66
-  - enabled: 0
-    path: Assets/Scenes/Levels/Level2.unity
-    guid: 18469e4bb19a7134c89e616831041be2
+    path: Assets/Scenes/Levels/Level2Official.unity
+    guid: 7b5d21d082db84a3daab4c118a89d44e
   - enabled: 1
-    path: Assets/Scenes/Levels/Level3.unity
-    guid: 9c5a3f9b777ad504386115b82c7d59ef
+    path: Assets/Scenes/Official_Levels/Level3.unity
+    guid: 3b7b63884b4574f4e84dee648faf304d
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level4.unity
+    guid: 3222eed8497d44575b5a2c3e399ac2ba
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level5.unity
+    guid: 37cd07fa8f58443b3bc93aee07abeec6
+  - enabled: 1
+    path: Assets/Scenes/Levels/level6.unity
+    guid: cbe2055f1fc2b4dffb3f9f5211374807
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: f7396e0a4a959b94caf5cf8d53dc72eb, type: 2}
