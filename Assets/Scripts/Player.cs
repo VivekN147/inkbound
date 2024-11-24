@@ -376,6 +376,7 @@ public class Player : MonoBehaviour
 
     private void FlipDirection()
     {
+        
         // 
         //Debug.Log("flipping");
         moveRight = !moveRight;
