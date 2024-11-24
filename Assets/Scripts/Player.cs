@@ -299,7 +299,7 @@ public class Player : MonoBehaviour
         spriteRenderer.color = color;
     }
 
-    private void Die()
+    public void Die()
     {
         // Play death anim and freeze player
         OnPlayerDead?.Invoke(this);
