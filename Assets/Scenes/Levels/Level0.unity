@@ -2135,11 +2135,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: initialCursorPos.x
-      value: -14
+      value: -15
       objectReference: {fileID: 0}
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: initialCursorPos.y
-      value: -5
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 3001368738954788021, guid: 8824a13a61a3d4caa8cede2189b05634, type: 3}
       propertyPath: firstTiles.Array.size

@@ -169,6 +169,7 @@ public class WordMonitor : MonoBehaviour
 
     void Update()
     {
+        Debug.Log("Pos: " + currentTilePos);
         // Check for mouse click
         if (Input.GetMouseButtonDown(0))
         {
