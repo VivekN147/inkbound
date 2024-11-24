@@ -1218,7 +1218,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5784762775453832343}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 38.0977, y: -3.6810727, z: -2.6620882}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1243,7 +1243,7 @@ MonoBehaviour:
   sceneCamera: {fileID: 0}
   levelPaused: 0
   levelCompleted: 0
-  camTransitionSpeed: 0.65
+  camTransitionSpeed: 0.75
   camStartPos: {fileID: 0}
   currentLevelSpeed: 1
   gameRunSpeed: 1
