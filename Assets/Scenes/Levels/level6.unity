@@ -11631,7 +11631,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: NarrationCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 5507369105130891899, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+    - target: {fileID: 4807754118684569657, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_TagString
       value: NarrationText
       objectReference: {fileID: 0}
@@ -11716,8 +11716,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
-      propertyPath: textSpeed
+      propertyPath: level2
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: textSpeed
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8411273727360904597, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: currentLevel
