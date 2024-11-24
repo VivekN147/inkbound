@@ -22,7 +22,7 @@ public class NarrationText : MonoBehaviour
         "THE STRANGER ENTERS A HALLWAY ABOVE THE ARMOR AND",
         "WHICH IS A GATE HOUSE WITH KNIGHTS AT THE READY! AND THE STRANGER",
         "BUT THE DRAWBRIDGE IS BROKEN! THERE IS NOWHERE TO RUN. THE STRANGER TAKES A LEAP OF FAITH AND",
-        "ACROSS THE SHORE IS A GARDEN OF TREACHERY.<br>"
+        "ACROSS THE SHORE IS A GARDEN OF TREACHERY."
     };
     
     private string[] smugLines = {
@@ -31,7 +31,7 @@ public class NarrationText : MonoBehaviour
         "IS CRUSHED UNDER A CHANDELIER!",
         "GETS TRAMPLED BY KNIGHTS",
         "IS RECAPTURED!",
-        " DROWNS",
+        "DROWNS",
         "VICIOUS OVERGROWN PLANTS ENTRAP THE STRANGER."
     };
 
@@ -92,6 +92,7 @@ public class NarrationText : MonoBehaviour
 
     void HandleLevelRestart(LevelManager levelManager)
     {
+        counter = 0;
         ResetText();
         // currentLevel = levelManager.GetSceneIndex() - 1;
         // Debug.Log("This level is: " + currentLevel);
