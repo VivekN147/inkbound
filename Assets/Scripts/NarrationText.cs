@@ -8,7 +8,7 @@ public class NarrationText : MonoBehaviour
 {
 
     public static NarrationText Instance { get; private set; }
-
+    public bool openingCutscene = false;
     [SerializeField] public int currentLevel;
     public TextMeshProUGUI textComponent;
     private bool endLineFlag = false;
@@ -72,6 +72,7 @@ public class NarrationText : MonoBehaviour
 
     void Start()
     {
+        if (openingCutscene) return;
         if (level2) {
             end = level2Lines[0].Length;
         } else {
