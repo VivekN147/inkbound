@@ -43,6 +43,7 @@ public class Player : MonoBehaviour
 
     private float yBoost = 0.0f;
     private Rigidbody2D rb;
+    private BoxCollider2D[] allColliders;
     private Sequence speed_tween;
 
     public static Player Instance { get; private set; }
@@ -79,6 +80,8 @@ public class Player : MonoBehaviour
     {
         // Get the Rigidbody2D component attached to the player object
         rb = GetComponent<Rigidbody2D>();
+        allColliders = this.GetComponents<BoxCollider2D>();
+
         spriteRenderer = GetComponent<SpriteRenderer>();
         startPosition = transform.position;
         // Tween.ScaleX(transform, endValue: 5.5f, duration: 10.0f, ease: Ease.InOutCubic);
@@ -209,7 +212,12 @@ public class Player : MonoBehaviour
         goalModifier = spawnSpeed;
         moveRight = true;
         transform.localScale = Vector2.one;
+
+        // Enable Collider when respawned
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        allColliders[0].enabled = true;
+        allColliders[1].enabled = true;
+
         animator.Play("Walking");
         SetAlpha(1.0f);
     }
@@ -299,19 +307,24 @@ public class Player : MonoBehaviour
         spriteRenderer.color = color;
     }
 
-    private void Die()
+    public void Die()
     {
+        // Deactivate Collider
+        allColliders[0].enabled = false;
+        allColliders[1].enabled = false;
+
         // Play death anim and freeze player
         OnPlayerDead?.Invoke(this);
         animator.Play("Death");
         rb.constraints = RigidbodyConstraints2D.FreezePosition;
 
-        Tween.Custom(1.0f, 0.0f, duration: 0.25f, onValueChange: newVal => {
+        Tween.Custom(1.0f, 0.0f, duration: 0.75f, onValueChange: newVal => {
             SetAlpha(newVal);
             },
+            ease: Ease.InSine,
             startDelay: 0.1f
         );
-        Tween.Delay(0.5f).OnComplete(() => 
+        Tween.Delay(1.0f).OnComplete(() => 
         {
             //OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();

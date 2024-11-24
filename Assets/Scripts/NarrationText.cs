@@ -82,7 +82,7 @@ public class NarrationText : MonoBehaviour
         endLineFlag = false;
         StartDialogue();
 
-        //this.FadeText(0, 1);
+        this.FadeText(0, 1);
     }
 
     void OnEnable()
