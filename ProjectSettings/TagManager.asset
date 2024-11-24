@@ -9,6 +9,7 @@ TagManager:
   - PassLayer
   - Word
   - WallTrigger
+  - NarrationText
   layers:
   - Default
   - TransparentFX
