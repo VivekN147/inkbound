@@ -10,7 +10,7 @@ public class KnightSpawner_L4 : MonoBehaviour
     [SerializeField] private bool doubleSpawn = false;
     [SerializeField] private int spawnInterval = 200;
 
-    private int _spawnTimer = 0;
+    private float _spawnTimer = 0;
 
     private bool triggerSpawned = false;
     // Start is called before the first frame update
@@ -29,8 +29,8 @@ public class KnightSpawner_L4 : MonoBehaviour
     {
         if (spawnOnTimer)
         {
-            _spawnTimer += 1;
-            if (_spawnTimer % spawnInterval == 0)
+            _spawnTimer += 1 * Time.deltaTime * 60.0f;
+            if (_spawnTimer > spawnInterval)
             {
                 SpawnKnight();
                 _spawnTimer = 0;
