@@ -11,7 +11,7 @@ public class NarrationText : MonoBehaviour
     private bool endLineFlag = false;
     private bool smudgeLineFlag = false;
     
-    public string[] startLines = {
+    private string[] startLines = {
         "level 0",
         "TRAPPED IN A DUNGEON WITH A FIRE BREATHING DRAGON! THE STRANGER",
         "Because THE CASTLE BELONGS TO GIANTS! AND THE STRANGER",
@@ -21,7 +21,7 @@ public class NarrationText : MonoBehaviour
         "ACROSS THE SHORE IS A GARDEN OF TREACHERY."
     };
     
-    public string[] smugLines = {
+    private string[] smugLines = {
         "level 0",
         "IS BURNT TO A CRISP!!!",
         "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!",
@@ -31,17 +31,17 @@ public class NarrationText : MonoBehaviour
         "VICIOUS OVERGROWN PLANTS ENTRAP THE STRANGER."
     };
 
-    public string[] endLines = { 
-        "level 0",
-        "WALKS AWAY UNSCRATCHED.",
-        "leaps away without losing a limb",
-         "crosses into the next room.",
-         "dodges their attacks.",
-         "lands on the opposite shore.",
-         "Yet, the stranger escapes to live another day…"
+    private string[] endLines = { 
+        " level 0",
+        " WALKS AWAY UNSCRATCHED.",
+        " LEAPS AWAY WITHOUT LOSING A LIMB.",
+        " CROSSES INTO THE NEXT ROOM.",
+        " DODGES THEIR ATTACKS.",
+        " LANDS ON THE OPPOSITE SHORE.",
+        " YET, THE STRANGER ESCAPES TO LIVE ANOTHER DAY..."
     };
 
-    public string[] deathLines = { "IN THE RED FLAMES" };
+    private string[] deathLines = { "IN THE RED FLAMES" };
     public float textSpeed;
 
     void Start()
