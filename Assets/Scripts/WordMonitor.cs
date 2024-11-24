@@ -234,8 +234,7 @@ public class WordMonitor : MonoBehaviour
         // Spawn a new Word object at the tile's center
         if (currentWord != null)
         {
-            // Start the destruction timer to remove the previous word after 0.5 seconds
-            currentWord.DestroyAfterDelay();
+            currentWord.Dissolve();
             MakeTilesTypable();
             currentWord = null;
         }
@@ -534,7 +533,7 @@ public class WordMonitor : MonoBehaviour
 
     void ListenForInput()
     {
-//        if (currentWord == null) return;
+       
 
         if (tilemap.WorldToCell(player.transform.position).x >= paneSeparator2) {
             foreach (char c in Input.inputString)
@@ -542,9 +541,10 @@ public class WordMonitor : MonoBehaviour
                 if (c == '\n' || c == '\r' || c == ' ') // Handle enter or space
                 {
                     // Is currentWord nonnull and not dissolving? if so, solidify
-                    if (currentWord != null ? !currentWord.dissolving : false) {
+                    if (currentWord != null && !currentWord.dissolving) {
                         bool solidified = currentWord.Solidify(); // Finalize the word
                         if (!solidified) {
+                            currentWord = null;
                             wordStarted = false;
                             if (!currentTileTypable)
                             {
@@ -565,6 +565,7 @@ public class WordMonitor : MonoBehaviour
                 }
                 else if (c == '\b')
                 {
+                    if (currentWord == null) return;
                     if (currentWord.GetLength() > 0 && IsCurrentTileTypable()) {
                         MoveCurrentTile(-1);
                     } else {
