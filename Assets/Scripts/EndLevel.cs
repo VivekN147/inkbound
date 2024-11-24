@@ -17,6 +17,7 @@ public class EndLevel : MonoBehaviour
     {
         if (other.tag == "Player" && loadSceneStatus == null)
         {
+            SoundController.Instance.FadeMusic(1, 0);
 
             // Obtain current status when loading scene ==> prevent from loading immediately
             loadSceneStatus = LevelManager.Instance.ToggleNextLevel();
