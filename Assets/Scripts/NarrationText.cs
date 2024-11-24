@@ -13,6 +13,7 @@ public class NarrationText : MonoBehaviour
     public TextMeshProUGUI textComponent;
     private bool endLineFlag = false;
     private bool smudgeLineFlag = false;
+    public bool level2;
     
     private string[] startLines = {
         "level 0",
@@ -27,7 +28,7 @@ public class NarrationText : MonoBehaviour
     private string[] smugLines = {
         "level 0",
         "IS BURNT TO A CRISP!!!",
-        "CRUSHED UNDER A CHANDELIER! CUT UP FOR DINNER! SERVED AS FOOD!",
+        "IS CRUSHED UNDER A CHANDELIER!",
         "GETS TRAMPLED BY KNIGHTS",
         "IS RECAPTURED!",
         " DROWNS",
@@ -45,6 +46,13 @@ public class NarrationText : MonoBehaviour
     };
 
     private string[] deathLines = { "IN THE RED FLAMES" };
+
+    private string[] level2Lines = {"IS CRUSHED UNDER A CHANDELIER!", "IS CUT UP FOR DINNER!", "IS SERVED AS FOOD!"};
+
+    private int start = 1;
+    private int end;
+
+    private int counter = 0;
     public float textSpeed;
 
     public float fadeInDuration;
@@ -64,6 +72,11 @@ public class NarrationText : MonoBehaviour
 
     void Start()
     {
+        if (level2) {
+            end = level2Lines[0].Length;
+        } else {
+            end = smugLines[currentLevel].Length;
+        }
         textComponent.text = string.Empty;
         // currentLevel = 0;
         endLineFlag = false;
@@ -91,9 +104,16 @@ public class NarrationText : MonoBehaviour
     {
         if (currentLevel < startLines.Length && currentLevel < smugLines.Length)
         {
-            string combinedContent = startLines[currentLevel] + " " + smugLines[currentLevel];
-            textComponent.text = combinedContent;
-            // StartCoroutine(TypeLine(combinedContent));
+            if (!level2) {
+                string combinedContent = startLines[currentLevel] + " " + smugLines[currentLevel];
+                textComponent.text = combinedContent;
+                // StartCoroutine(TypeLine(combinedContent));
+            } else {
+                string combinedContent = startLines[currentLevel] + " " + level2Lines[0];
+                textComponent.text = combinedContent;
+                // StartCoroutine(TypeLine(combinedContent));
+            }
+            
         }
         else
         {
@@ -119,7 +139,13 @@ public class NarrationText : MonoBehaviour
         string startContent = startLines[currentLevel];
         string smugContent = smugLines[currentLevel];
 
+        if (level2) {
+            smugContent = level2Lines[counter];
+        }
+
         textComponent.text = startContent + " " + smugContent;
+        Debug.Log(smugContent + " smugContent");
+        Debug.Log(textComponent.text);
 
         // Gradually apply strikethrough to smugContent character by character
         for (int i = 1; i <= smugContent.Length; i++)
@@ -128,6 +154,13 @@ public class NarrationText : MonoBehaviour
             string remainingPart = smugContent.Substring(i);
             textComponent.text = startContent + " " + strokedPart + remainingPart;
             yield return new WaitForSeconds(textSpeed);
+        }
+        Debug.Log("reached end of corountine " + counter);
+        counter += 1;
+
+        if (level2 && counter < level2Lines.Length) {
+            textComponent.text = startContent;
+            StartCoroutine(TypeLine(" " + level2Lines[counter]));
         }
     }
 
