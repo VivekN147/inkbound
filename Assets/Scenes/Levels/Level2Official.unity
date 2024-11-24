@@ -2382,54 +2382,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2456233160056319015, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_Name
-      value: SmugLineTrigger (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 402
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -36
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.72314304
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9163212873807254680, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
-      propertyPath: textbox
-      value: 
-      objectReference: {fileID: 460336433}
     - target: {fileID: 102510041765392804, guid: c24a40fca713d04499bc4ee09f3b8812, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2514,6 +2466,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Transition Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 2456233160056319015, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_Name
+      value: SmugLineTrigger (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 402
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.72314304
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2585125851200685897, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163212873807254680, guid: 757d5c39df94548f383b67271019dc9b, type: 3}
+      propertyPath: textbox
+      value: 
+      objectReference: {fileID: 460336433}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3274,6 +3274,10 @@ PrefabInstance:
     - target: {fileID: 3820157929958479335, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_Name
       value: NarrationCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4807754118684569657, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: m_TagString
+      value: NarrationText
       objectReference: {fileID: 0}
     - target: {fileID: 6162821469743530738, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_Pivot.x

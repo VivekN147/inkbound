@@ -1300,6 +1300,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NarrationCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4807754118684569657, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
+      propertyPath: m_TagString
+      value: NarrationText
+      objectReference: {fileID: 0}
     - target: {fileID: 6162821469743530738, guid: 89d390c41f0174c7c852b270e25aefc0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
