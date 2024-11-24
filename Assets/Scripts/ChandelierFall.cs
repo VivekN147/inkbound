@@ -43,8 +43,9 @@ public class ChandelierFall : MonoBehaviour
     {
         if (collision.collider.tag == "Player")
         {
-            chandelierTween.Stop();
-            LevelManager.Instance.RestartLevel();
+            Player.Instance.Die();
+            // chandelierTween.Stop();
+            // LevelManager.Instance.RestartLevel();
         }
     }
 
