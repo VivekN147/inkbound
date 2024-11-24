@@ -17,5 +17,9 @@ public class GameManager : MonoBehaviour
         else{
             Destroy(gameObject);
         }
-    }    
+    }
+    private void Start()
+    {
+        Screen.SetResolution(1920, 1080, true);
+    }
 }

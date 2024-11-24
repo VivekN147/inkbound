@@ -45,6 +45,7 @@ public class LevelManager : MonoBehaviour
     private void Start()
     {
         this.gameRunSpeed = this.currentLevelSpeed;
+        // Force resolution to 1920x1080 for a 16:9 aspect ratio
     }
 
     private void Update()
