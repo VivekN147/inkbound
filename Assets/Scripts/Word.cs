@@ -4,9 +4,15 @@ using PrimeTween;
 using System.Collections.Generic;
 //using System.Text.RegularExpressions;
 using System;
+<<<<<<< HEAD
 //using log4net.Core;
 //using UnityEditor.UI;
 //using PlasticPipe.PlasticProtocol.Messages;
+=======
+// using log4net.Core;
+// using UnityEditor.UI;
+// using PlasticPipe.PlasticProtocol.Messages;
+>>>>>>> main
 
 public class Word : MonoBehaviour
 {

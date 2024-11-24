@@ -3,12 +3,17 @@ using System;
 using System.Collections.Generic;*/
 using UnityEngine;
 using PrimeTween;
+<<<<<<< HEAD
 //using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 //using UnityEngine.SceneManagement;
+=======
+// using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+using UnityEngine.SceneManagement;
+>>>>>>> main
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float baseSpeed = 25f; // Speed of movement
+    [SerializeField] public float baseSpeed = 25f; // Speed of movement
     [SerializeField] private float jumpVelocity = 60f;
     [SerializeField] private float accelStrength = 5.0f;
     [SerializeField] private float jumpBoost = 0.3f;
@@ -18,6 +23,8 @@ public class Player : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
     private bool moveRight = true;
+    public bool animating = false;
+    public bool stopped = false;
 
     public bool isMoving;
     private bool touchingMap = false;
@@ -234,10 +241,10 @@ public class Player : MonoBehaviour
         //TimeKeeper();
         xPos = transform.position.x;
         currentSpeed = rb.velocity.magnitude;
-        if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
-        {
-            ReloadCurrentScene();
-        }
+        // if (canReloadScene && Input.GetKeyDown(reloadSceneButton))
+        // {
+        //     ReloadCurrentScene();
+        // }
 
         if (manualControl)
         {
@@ -275,10 +282,19 @@ public class Player : MonoBehaviour
     {
         if (IsGrounded())
         {
-            speedModifier = Mathf.Lerp(speedModifier, goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
+            if (animating && stopped) {
+                speedModifier = Mathf.Lerp(speedModifier, 0, accelStrength * Time.deltaTime);
+            } else {
+                speedModifier = Mathf.Lerp(speedModifier, goalModifier * (moveRight ? 1.0f : -1.0f), accelStrength * Time.deltaTime);
+
+            }
         }
 
 
+    }
+
+    public void SetStopped(bool on) {
+        stopped = on;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -365,6 +381,7 @@ public class Player : MonoBehaviour
 
     private void FlipDirection()
     {
+        
         // 
         //Debug.Log("flipping");
         moveRight = !moveRight;

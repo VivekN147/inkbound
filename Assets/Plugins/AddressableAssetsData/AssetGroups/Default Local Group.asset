@@ -17,6 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 847111fd59cac44458c4958cd1ddc44c
   m_SerializeEntries:
+  - m_GUID: 476c98851b993481f86581f61faa422a
+    m_Address: Assets/WordData/dict.json
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5f5fdcf429df23d40ad129cbae453770
     m_Address: Assets/Prefabs/Word.prefab
     m_ReadOnly: 0

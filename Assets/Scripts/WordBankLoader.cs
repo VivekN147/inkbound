@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class WordBankLoader : MonoBehaviour
 {
@@ -22,8 +24,35 @@ public class WordBankLoader : MonoBehaviour
     }
 
     public TextAsset wordBankJsonFile; // Drag the JSON file here in the Inspector
-    //public TextAsset dictionaryJsonFile; // Drag the JSON file here in the Inspector
+    private TextAsset dictionaryJsonFile; // Drag the JSON file here in the Inspector
     private Dictionary<Word.WordCategory, List<string>> wordBanks = new Dictionary<Word.WordCategory, List<string>>();
+
+
+    private void Start()
+    {
+        // LoadDictionaryJson();
+    }
+
+    private void LoadDictionaryJson()
+    {
+        Addressables.LoadAssetAsync<TextAsset>("Assets/WordData/dict.json").Completed += OnDictionaryLoaded;
+    }
+
+    private void OnDictionaryLoaded(AsyncOperationHandle<TextAsset> handle)
+    {
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            dictionaryJsonFile = handle.Result;
+            Debug.Log("Dictionary JSON Loaded Successfully");
+            Debug.Log(dictionaryJsonFile.text); // Optional: Display the content.
+            var dictionary = JsonUtility.FromJson<Dictionary>(dictionaryJsonFile.text);
+            wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
+        }
+        else
+        {
+            Debug.LogError("Failed to load dictionary JSON.");
+        }
+    }
 
     private void Awake()
     {
@@ -57,16 +86,16 @@ public class WordBankLoader : MonoBehaviour
             Debug.LogError("Word bank JSON file not assigned.");
         }
 
-        /*if (dictionaryJsonFile != null)
-        {
-            var dictionary = JsonUtility.FromJson<Dictionary>(dictionaryJsonFile.text);
+        // if (dictionaryJsonFile != null)
+        // {
+        //     var dictionary = JsonUtility.FromJson<Dictionary>(dictionaryJsonFile.text);
 
-            wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
-        }
-        else
-        {
-            Debug.LogError("Dictionary JSON file not assigned.");
-        }*/
+        //     wordBanks[Word.WordCategory.Normal] = dictionary.words.ConvertAll(s => s.ToLower());
+        // }
+        // else
+        // {
+        //     Debug.LogError("Dictionary JSON file not assigned.");
+        // }
     }
 
     public List<string> GetWordBank(Word.WordCategory category)
