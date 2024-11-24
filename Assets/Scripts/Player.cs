@@ -3,13 +3,10 @@ using System;
 using System.Collections.Generic;*/
 using UnityEngine;
 using PrimeTween;
-<<<<<<< HEAD
 //using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 //using UnityEngine.SceneManagement;
-=======
 // using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine.SceneManagement;
->>>>>>> main
 
 public class Player : MonoBehaviour
 {
