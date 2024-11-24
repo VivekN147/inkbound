@@ -140,7 +140,9 @@ public class LevelManager : MonoBehaviour
         // Detect if this is the last level
         // TODO: Handle scene transition first
         levelCompleted = true;
-        NarrationText.Instance.FadeText(1, 0);
+        if (NarrationText.Instance != null) {
+            NarrationText.Instance.FadeText(1, 0);
+        }
         return SceneManager.LoadSceneAsync(Instance.sceneIndex+1);
     }
 
