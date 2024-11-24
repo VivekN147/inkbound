@@ -314,7 +314,7 @@ public class Player : MonoBehaviour
         allColliders[1].enabled = false;
 
         // Play death anim and freeze player
-        OnPlayerDead?.Invoke(this);
+        //OnPlayerDead?.Invoke(this);
         animator.Play("Death");
         rb.constraints = RigidbodyConstraints2D.FreezePosition;
 
@@ -326,7 +326,7 @@ public class Player : MonoBehaviour
         );
         Tween.Delay(1.0f).OnComplete(() => 
         {
-            //OnPlayerDead?.Invoke(this);
+            OnPlayerDead?.Invoke(this);
             LevelManager.Instance.RestartLevel();
         });
     }
