@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using PrimeTween;
 
 public class NarrationText : MonoBehaviour
 {
+
+    public static NarrationText Instance { get; private set; }
 
     [SerializeField] public int currentLevel;
     public TextMeshProUGUI textComponent;
@@ -52,6 +55,21 @@ public class NarrationText : MonoBehaviour
     private int counter = 0;
     public float textSpeed;
 
+    public float fadeInDuration;
+    private GameObject[] textElements;
+
+    private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     void Start()
     {
         if (level2) {
@@ -63,6 +81,8 @@ public class NarrationText : MonoBehaviour
         // currentLevel = 0;
         endLineFlag = false;
         StartDialogue();
+
+        this.FadeText(0, 1);
     }
 
     void OnEnable()
@@ -173,11 +193,29 @@ public class NarrationText : MonoBehaviour
         }
     }
    
-   
-
-
     void ResetText()
     {
         textComponent.text = string.Empty;
-}
+    }
+
+
+
+    public void FadeText(float start, float end)
+    {
+        if(textElements == null)
+        {
+            textElements = GameObject.FindGameObjectsWithTag("NarrationText");
+        }
+
+        // Use Tween to fade-in the text
+        foreach (GameObject textGameObj in textElements)
+        {
+            TMP_Text textElement = textGameObj.GetComponent<TMP_Text>();
+
+            Tween.Custom(start, end, duration: fadeInDuration, onValueChange: newVal =>
+            {
+                textElement.alpha = newVal;
+            });
+        }
+    }
 }
