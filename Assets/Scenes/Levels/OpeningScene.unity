@@ -29298,7 +29298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Color.a
-      value: 0.47058824
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5048422772699798192, guid: e05406a9189ed2a4b96ee7a0bea33e7c, type: 3}
       propertyPath: m_Origin.x
@@ -62213,7 +62213,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1818177498}
-  - {fileID: 497446093}
   - {fileID: 3964377341081262170}
   - {fileID: 1650545492}
   - {fileID: 1144150382}
@@ -62221,5 +62220,6 @@ SceneRoots:
   - {fileID: 3675843642765208427}
   - {fileID: 1372931266}
   - {fileID: 465149161}
+  - {fileID: 497446093}
   - {fileID: 1165422517}
   - {fileID: 939136006}

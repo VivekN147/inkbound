@@ -11,6 +11,19 @@ public class OpeningCutscene : MonoBehaviour
     public float slowTextSpeed = 0.4f;
     public float fastTextSpeed = 0.01f;
 
+public static OpeningCutscene Instance { get; private set; }
+        private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     void ClearLine() {
         textComponent.text = "";
     }
