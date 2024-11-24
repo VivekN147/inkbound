@@ -123,6 +123,7 @@ public class LevelManager : MonoBehaviour
     public void RestartLevel()
     {
         // Assuming we want to load scene immediately WITHOUT player intervention
+        Debug.Log("RESTARTING");
         Player.Instance.Respawn();
         ResetCamera();
         OnLevelRestart?.Invoke(Instance);
@@ -140,6 +141,7 @@ public class LevelManager : MonoBehaviour
         // Detect if this is the last level
         // TODO: Handle scene transition first
         levelCompleted = true;
+        NarrationText.Instance.FadeText(1, 0);
         return SceneManager.LoadSceneAsync(Instance.sceneIndex+1);
     }
 
