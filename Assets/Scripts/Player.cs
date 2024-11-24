@@ -307,7 +307,7 @@ public class Player : MonoBehaviour
         spriteRenderer.color = color;
     }
 
-    private void Die()
+    public void Die()
     {
         // Deactivate Collider
         allColliders[0].enabled = false;
