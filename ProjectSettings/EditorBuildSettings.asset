@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Levels/level6.unity
     guid: cbe2055f1fc2b4dffb3f9f5211374807
+  - enabled: 1
+    path: Assets/Scenes/UI/end.unity
+    guid: 9d807646b66bf453f85e21752810d328
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: f7396e0a4a959b94caf5cf8d53dc72eb, type: 2}

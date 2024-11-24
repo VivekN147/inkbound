@@ -69,7 +69,7 @@ public class WordMonitor : MonoBehaviour
         untypableTile = FindTileBySpriteName(untypableSpriteName);
         currentTilePos = initialCursorPos;
         wordStartTilePos = initialCursorPos;
-        Debug.Log(currentTilePos);
+        //Debug.Log(currentTilePos);
         SelectTile();
     }
     
@@ -169,7 +169,7 @@ public class WordMonitor : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("Pos: " + currentTilePos);
+        // Debug.Log("Pos: " + currentTilePos);
         // Check for mouse click
         if (Input.GetMouseButtonDown(0))
         {
