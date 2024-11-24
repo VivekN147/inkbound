@@ -28,9 +28,6 @@ public class EndLevel : MonoBehaviour
 
     public void ToggleNextLevel()
     {
-        // Debug.Log(loadSceneStatus.isDone);
-        // Debug.Log(loadSceneStatus.progress);
-        // loadSceneStatus.allowSceneActivation = true;
         loadSceneStatus.allowSceneActivation = true;
     }
 }
