@@ -9,9 +9,19 @@ public class ChandelierFall : MonoBehaviour
     public Transform startPos;
     private Tween chandelierTween;
 
-    private void Update()
+    /*private void Update()
     {
         LevelManager.OnLevelRestart += LevelManager_OnLevelRestart;
+    }*/
+
+    void OnEnable()
+    {
+        LevelManager.OnLevelRestart += LevelManager_OnLevelRestart;
+    }
+
+    void OnDisable()
+    {
+        LevelManager.OnLevelRestart -= LevelManager_OnLevelRestart;
     }
 
     private void LevelManager_OnLevelRestart(LevelManager obj)
